@@ -4791,6 +4791,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sessions/billing-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Billing Reviews
+         * @description Sessions that need a billing decision before they can be paid. Needs `billiard.billing_review.view`
+         *     (admin and manager by default). Declared before /{session_id}.
+         */
+        get: operations["list_billing_reviews_sessions_billing_review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/sessions/{session_id}": {
         parameters: {
             query?: never;
@@ -4828,6 +4849,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sessions/{session_id}/billing-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Billing Review
+         * @description Resolve a flagged session: assign a valid package, or confirm normal pricing (note required).
+         *     Needs `billiard.billing_review.resolve` (admin and manager by default; a trusted cashier through a role).
+         *     The decision is recorded (who, when, what, note, before/after bill) and unblocks payment.
+         */
+        post: operations["resolve_billing_review_sessions__session_id__billing_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/sessions/{session_id}/stop": {
         parameters: {
             query?: never;
@@ -4839,6 +4882,26 @@ export interface paths {
         put?: never;
         /** Stop Session */
         post: operations["stop_session_sessions__session_id__stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sessions/{session_id}/extend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Extend Session
+         * @description Add `minutes` to the countdown (ends_at) of an ACTIVE session. Billing is not changed.
+         */
+        post: operations["extend_session_sessions__session_id__extend_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5187,6 +5250,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/billiard/packages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Packages */
+        get: operations["list_packages_billiard_packages_get"];
+        put?: never;
+        /** Create Package */
+        post: operations["create_package_billiard_packages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billiard/packages/{package_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Package */
+        get: operations["get_package_billiard_packages__package_id__get"];
+        /**
+         * Update Package
+         * @description `items` omitted keeps the list; a list replaces it. Existing bills are unaffected.
+         */
+        put: operations["update_package_billiard_packages__package_id__put"];
+        post?: never;
+        /**
+         * Deactivate Package
+         * @description Deactivates (history kept, like tables). Reactivate with PUT {"is_active": true}.
+         */
+        delete: operations["deactivate_package_billiard_packages__package_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -5235,6 +5341,28 @@ export interface components {
             current_table_fee: string;
             /** Current Product Fee */
             current_product_fee: string;
+            /** Ends At */
+            ends_at?: string | null;
+            /** Remaining Seconds */
+            remaining_seconds?: number | null;
+            /**
+             * Is Overtime
+             * @default false
+             */
+            is_overtime: boolean;
+            /** Package Name */
+            package_name?: string | null;
+            /** Overtime Minutes */
+            overtime_minutes?: number | null;
+            /**
+             * Needs Billing Review
+             * @default false
+             */
+            needs_billing_review: boolean;
+            /** Requested Package Id */
+            requested_package_id?: number | null;
+            /** Billing Review Reason */
+            billing_review_reason?: string | null;
             /**
              * Current Discount
              * @default 0
@@ -5242,6 +5370,35 @@ export interface components {
             current_discount: string;
             /** Current Total */
             current_total: string;
+        };
+        /**
+         * AddItemResponse
+         * @description POST /sessions/{id}/items. The top-level fields are the paid line when there is one (else the free line),
+         *     exactly as before. `lines` lists EVERY line the call created: one normally, two when a package gave
+         *     some units for free (free line first).
+         */
+        AddItemResponse: {
+            /** Id */
+            id: number;
+            /** Product Id */
+            product_id?: number | null;
+            /** Variant Id */
+            variant_id?: number | null;
+            /** Product Name */
+            product_name: string;
+            /** Quantity */
+            quantity: number;
+            /** Unit Price */
+            unit_price: string;
+            /** Total Price */
+            total_price: string;
+            /**
+             * From Package
+             * @default false
+             */
+            from_package: boolean;
+            /** Lines */
+            lines?: components["schemas"]["SessionItemResponse"][];
         };
         /** AddSessionItemRequest */
         AddSessionItemRequest: {
@@ -5462,6 +5619,8 @@ export interface components {
             start_time: string;
             /** End Time */
             end_time?: string | null;
+            /** Ends At */
+            ends_at?: string | null;
             /** Duration Minutes */
             duration_minutes?: number | null;
             /** Hourly Rate */
@@ -5474,6 +5633,35 @@ export interface components {
             pricing_params?: {
                 [key: string]: unknown;
             };
+            /** Package Name */
+            package_name?: string | null;
+            /** Package Price */
+            package_price?: string | null;
+            /** Package Minutes */
+            package_minutes?: number | null;
+            /** Overtime Minutes */
+            overtime_minutes?: number | null;
+            /**
+             * Needs Billing Review
+             * @default false
+             */
+            needs_billing_review: boolean;
+            /** Requested Package Id */
+            requested_package_id?: number | null;
+            /** Billing Review Reason */
+            billing_review_reason?: string | null;
+            /** Billing Review Resolution */
+            billing_review_resolution?: string | null;
+            /** Billing Review Note */
+            billing_review_note?: string | null;
+            /** Billing Review Audit */
+            billing_review_audit?: {
+                [key: string]: unknown;
+            } | null;
+            /** Billing Reviewed By */
+            billing_reviewed_by?: string | null;
+            /** Billing Reviewed At */
+            billing_reviewed_at?: string | null;
             /** Total Table Fee */
             total_table_fee: string;
             /** Total Product Fee */
@@ -5525,6 +5713,52 @@ export interface components {
             cancelled_by?: string | null;
             /** Cancel Reason */
             cancel_reason?: string | null;
+        };
+        /**
+         * BillingReviewItem
+         * @description One row of the cashier's 'needs billing review' list.
+         */
+        BillingReviewItem: {
+            /** Session Id */
+            session_id: number;
+            /** Table Id */
+            table_id: number;
+            /** Table Name */
+            table_name: string;
+            /** Status */
+            status: string;
+            /**
+             * Start Time
+             * Format: date-time
+             */
+            start_time: string;
+            /** Requested Package Id */
+            requested_package_id?: number | null;
+            /** Reason */
+            reason?: string | null;
+            /** Grand Total */
+            grand_total: string;
+        };
+        /**
+         * BillingReviewRequest
+         * @description Resolve a session whose device-requested package could not be applied.
+         */
+        BillingReviewRequest: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "assign_package" | "confirm_normal_pricing";
+            /**
+             * Package Id
+             * @description Required for assign_package
+             */
+            package_id?: number | null;
+            /**
+             * Note
+             * @description Required (3+ characters) for confirm_normal_pricing
+             */
+            note?: string | null;
         };
         /** Body_detect_objects_object_detection_detect_post */
         Body_detect_objects_object_detection_detect_post: {
@@ -6028,6 +6262,12 @@ export interface components {
             last_seen?: string | null;
             /** Last Applied Seq */
             last_applied_seq: number;
+            /** Last Error */
+            last_error?: string | null;
+            /** Last Error At */
+            last_error_at?: string | null;
+            /** Status Changed At */
+            status_changed_at?: string | null;
             /** Api Key */
             api_key: string;
         };
@@ -6049,6 +6289,12 @@ export interface components {
             last_seen?: string | null;
             /** Last Applied Seq */
             last_applied_seq: number;
+            /** Last Error */
+            last_error?: string | null;
+            /** Last Error At */
+            last_error_at?: string | null;
+            /** Status Changed At */
+            status_changed_at?: string | null;
         };
         /**
          * DiscountRequest
@@ -6136,6 +6382,11 @@ export interface components {
             event_id: string;
             /** Error */
             error: string;
+        };
+        /** ExtendSessionRequest */
+        ExtendSessionRequest: {
+            /** Minutes */
+            minutes: number;
         };
         /** FlowReadingCreate */
         FlowReadingCreate: {
@@ -7575,6 +7826,77 @@ export interface components {
             /** Payments */
             payments?: components["schemas"]["PaymentLineResponse"][];
         };
+        /** PackageCreate */
+        PackageCreate: {
+            /** Name */
+            name: string;
+            /** Duration Minutes */
+            duration_minutes: number;
+            /**
+             * Price
+             * @description Covers table time only, for the whole duration
+             */
+            price: number | string;
+            /**
+             * Items
+             * @description Products included for free
+             */
+            items?: components["schemas"]["PackageItemIn"][];
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+        };
+        /** PackageItemIn */
+        PackageItemIn: {
+            /** Product Id */
+            product_id: number;
+            /** Included Quantity */
+            included_quantity: number;
+        };
+        /** PackageItemOut */
+        PackageItemOut: {
+            /** Product Id */
+            product_id: number;
+            /** Product Name */
+            product_name?: string | null;
+            /** Included Quantity */
+            included_quantity: number;
+        };
+        /** PackageOut */
+        PackageOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Duration Minutes */
+            duration_minutes: number;
+            /** Price */
+            price: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Items */
+            items?: components["schemas"]["PackageItemOut"][];
+            /** Created At */
+            created_at?: string | null;
+        };
+        /** PackageUpdate */
+        PackageUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Duration Minutes */
+            duration_minutes?: number | null;
+            /** Price */
+            price?: number | string | null;
+            /**
+             * Items
+             * @description Omit to keep; a list REPLACES all items
+             */
+            items?: components["schemas"]["PackageItemIn"][] | null;
+            /** Is Active */
+            is_active?: boolean | null;
+        };
         /** PaginatedIrrigationSessions */
         PaginatedIrrigationSessions: {
             /** Results */
@@ -7726,6 +8048,8 @@ export interface components {
             start_time: string;
             /** End Time */
             end_time?: string | null;
+            /** Ends At */
+            ends_at?: string | null;
             /** Duration Minutes */
             duration_minutes?: number | null;
             /** Hourly Rate */
@@ -7738,6 +8062,35 @@ export interface components {
             pricing_params?: {
                 [key: string]: unknown;
             };
+            /** Package Name */
+            package_name?: string | null;
+            /** Package Price */
+            package_price?: string | null;
+            /** Package Minutes */
+            package_minutes?: number | null;
+            /** Overtime Minutes */
+            overtime_minutes?: number | null;
+            /**
+             * Needs Billing Review
+             * @default false
+             */
+            needs_billing_review: boolean;
+            /** Requested Package Id */
+            requested_package_id?: number | null;
+            /** Billing Review Reason */
+            billing_review_reason?: string | null;
+            /** Billing Review Resolution */
+            billing_review_resolution?: string | null;
+            /** Billing Review Note */
+            billing_review_note?: string | null;
+            /** Billing Review Audit */
+            billing_review_audit?: {
+                [key: string]: unknown;
+            } | null;
+            /** Billing Reviewed By */
+            billing_reviewed_by?: string | null;
+            /** Billing Reviewed At */
+            billing_reviewed_at?: string | null;
             /** Total Table Fee */
             total_table_fee: string;
             /** Total Product Fee */
@@ -8331,6 +8684,16 @@ export interface components {
             params?: {
                 [key: string]: unknown;
             };
+            /** Package Id */
+            package_id?: number | null;
+            /** Package Name */
+            package_name?: string | null;
+            /** Package Price */
+            package_price?: string | null;
+            /** Package Minutes */
+            package_minutes?: number | null;
+            /** Overtime Minutes */
+            overtime_minutes?: number | null;
             /** Fee */
             fee: string;
         };
@@ -8906,6 +9269,11 @@ export interface components {
             unit_price: string;
             /** Total Price */
             total_price: string;
+            /**
+             * From Package
+             * @default false
+             */
+            from_package: boolean;
         };
         /** ShiftResponse */
         ShiftResponse: {
@@ -8986,6 +9354,19 @@ export interface components {
             /** Movements */
             movements: components["schemas"]["CashMovementResponse"][];
         };
+        /**
+         * StartSessionRequest
+         * @description Optional body of POST /tables/{id}/start. No body (or no planned_minutes) = open play.
+         */
+        StartSessionRequest: {
+            /** Planned Minutes */
+            planned_minutes?: number | null;
+            /**
+             * Package Id
+             * @description Start with a package (its duration sets ends_at)
+             */
+            package_id?: number | null;
+        };
         /** StartSessionResponse */
         StartSessionResponse: {
             /** Session Id */
@@ -8997,6 +9378,8 @@ export interface components {
              * Format: date-time
              */
             start_time: string;
+            /** Ends At */
+            ends_at?: string | null;
             /** Opened By */
             opened_by: string;
         };
@@ -9104,6 +9487,11 @@ export interface components {
             /** Name */
             name: string;
             status: components["schemas"]["TableStatus"];
+            /**
+             * Status Version
+             * @default 0
+             */
+            status_version: number;
             /** Session Id */
             session_id?: number | null;
             /** Session Start Time */
@@ -18599,7 +18987,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StartSessionRequest"] | null;
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -18811,6 +19203,26 @@ export interface operations {
             };
         };
     };
+    list_billing_reviews_sessions_billing_review_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingReviewItem"][];
+                };
+            };
+        };
+    };
     get_bill_sessions__session_id__get: {
         parameters: {
             query?: never;
@@ -18863,7 +19275,42 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SessionItemResponse"];
+                    "application/json": components["schemas"]["AddItemResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_billing_review_sessions__session_id__billing_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BillingReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillResponse"];
                 };
             };
             /** @description Validation Error */
@@ -18887,6 +19334,41 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    extend_session_sessions__session_id__extend_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtendSessionRequest"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -19454,6 +19936,8 @@ export interface operations {
                 minutes: number;
                 /** @description Start time; naive = club-local. Default: now */
                 at?: string | null;
+                /** @description Preview with this package (table time only) */
+                package_id?: number | null;
             };
             header?: never;
             path?: never;
@@ -19534,6 +20018,168 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_packages_billiard_packages_get: {
+        parameters: {
+            query?: {
+                /** @description Managers' screen; the POS picker leaves it off */
+                include_inactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_package_billiard_packages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_package_billiard_packages__package_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                package_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_package_billiard_packages__package_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                package_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    deactivate_package_billiard_packages__package_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                package_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageOut"];
                 };
             };
             /** @description Validation Error */
