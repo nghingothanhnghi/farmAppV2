@@ -123,8 +123,10 @@ const SessionPage: React.FC = () => {
               <p className='text-sm text-gray-500 dark:text-gray-400'>{`· ${t('billiard_tables.cards.session_billiard.label')} #${bill.session_id}`}</p>
             </div>
           </div>
-          <div className="
+          <div className="text-center grid grid-cols-1">
+          <h4 className="
             number-digital 
+            min-w-[200px]
             text-4xl 
             font-semibold 
             text-cyan-950 dark:text-cyan-100
@@ -132,6 +134,8 @@ const SessionPage: React.FC = () => {
             dark:[text-shadow:0_0_5px_#22d3ee,0_0_10px_#22d3ee,0_0_20px_#22d3ee,0_0_40px_#22d3ee]
           ">
             {formatElapsed(elapsed)}
+          </h4>
+          <p>Elapsed Time</p>
           </div>
           {remainingSeconds !== null && (
             <div className={`text-xs font-medium ${remainingSeconds < 0 ? 'text-red-600 dark:text-red-300' : 'text-gray-500 dark:text-gray-300'}`}>
