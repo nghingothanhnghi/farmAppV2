@@ -2,11 +2,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
-import {IconClockPlay, IconAlertCircle, IconAlertTriangle, IconArrowLeft, IconClockPlus, IconDiscount2, IconPlus, IconPrinter, IconX } from '@tabler/icons-react';
+import { IconClockPlay, IconAlertCircle, IconAlertTriangle, IconArrowLeft, IconClockPlus, IconDiscount2, IconPlus, IconPrinter, IconX } from '@tabler/icons-react';
 import BilliardThumbnailImg from '../../assets/images/billiard_table.jpg'
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Modal from '../common/Modal';
+import Badge from '../common/Badge';
 import LinearProgress from '../common/LinearProgress';
 import { useAlert } from '../../contexts/alertContext';
 import { useSession } from '../../hooks/useSession';
@@ -131,7 +132,7 @@ const SessionPage: React.FC = () => {
             </div>
           </div>
           <div className="text-center grid grid-cols-1 space-y-2">
-          <h4 className="
+            <h4 className="
             number-digital 
             min-w-[200px]
             text-4xl 
@@ -140,19 +141,28 @@ const SessionPage: React.FC = () => {
             [text-shadow:0_0_5px_#22d3ee,0_0_10px_#22d3ee,0_0_20px_#22d3ee,0_0_40px_#22d3ee]
             dark:[text-shadow:0_0_5px_#22d3ee,0_0_10px_#22d3ee,0_0_20px_#22d3ee,0_0_40px_#22d3ee]
           ">
-            {formatElapsed(elapsed)}
-          </h4>
-          <p className='text-[0.625rem] flex align-middle gap-2 justify-center text-gray-500 dark:text-gray-400'>
-            <IconClockPlay size={12}/> 
-             Elapsed Time
-          </p>
+              {formatElapsed(elapsed)}
+            </h4>
+            <p className='text-[0.625rem] flex align-middle gap-2 justify-center text-gray-500 dark:text-gray-400'>
+              <IconClockPlay size={12} />
+              Elapsed Time
+            </p>
+            {remainingSeconds !== null && (
+              <div>
+                <Badge
+                  label={`${remainingSeconds < 0 ? 'Overtime' : 'Remaining'} ${formatElapsed(Math.abs(remainingSeconds))}`}
+                  variant={
+                    remainingSeconds < 0
+                      ? 'danger'
+                      : remainingSeconds <= 300
+                        ? 'warning'
+                        : 'info'
+                  }
+                  size="xsmall"
+                  className='text-center'
+                /></div>
+            )}
           </div>
-          {remainingSeconds !== null && (
-            <div className={`text-xs font-medium ${remainingSeconds < 0 ? 'text-red-600 dark:text-red-300' : 'text-gray-500 dark:text-gray-300'}`}>
-              {remainingSeconds < 0 ? 'Overtime ' : 'Remaining '}
-              {formatElapsed(Math.abs(remainingSeconds))}
-            </div>
-          )}
           <div className={`grid w-full grid-cols-2 gap-2 ${canVoid ? 'sm:grid-cols-5' : 'sm:grid-cols-2'
             }`}>
             {canVoid && (
