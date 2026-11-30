@@ -33,8 +33,8 @@ const DiscountModal: React.FC<Props> = ({
     onSubmit,
 }) => {
     type DiscountType = 'amount' | 'percent';
-const [discountType, setDiscountType] =
-    useState<DiscountType>('amount');
+    const [discountType, setDiscountType] =
+        useState<DiscountType>('amount');
     const [amount, setAmount] = useState('');
     const [percent, setPercent] = useState('');
     const [reason, setReason] = useState('');
@@ -81,7 +81,7 @@ const [discountType, setDiscountType] =
         setErrors({});
 
         // Removing a discount sends only `{ amount: 0 }`; a reason is not needed.
-        const payload: DiscountData = isRemoval(amount, percent)
+        const payload: SessionDiscountPayload = isRemoval(amount, percent)
             ? { amount: 0 }
             : {
                 amount: amount === '' ? undefined : Number(amount),
@@ -126,6 +126,18 @@ const [discountType, setDiscountType] =
         }));
     };
 
+    const handleTypeChange = (type: DiscountType) => {
+        setDiscountType(type);
+        setAmount('');
+        setPercent('');
+
+        setErrors((prev) => ({
+            ...prev,
+            amount: '',
+            percent: '',
+        }));
+    };
+
     return (
         <Modal
             showCloseButton={false}
@@ -140,51 +152,70 @@ const [discountType, setDiscountType] =
                         non-zero discount. Enter amount 0 to remove it.
                     </p>
 
-                    {/* Discount amount */}
+                    {/* Discount type selector */}
+                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+                        <button
+                            type="button"
+                            onClick={() => handleTypeChange('amount')}
+                            disabled={busy}
+                            className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${discountType === 'amount'
+                                ? 'bg-white text-cyan-700 shadow-sm dark:bg-gray-700 dark:text-cyan-300'
+                                : 'text-gray-500 dark:text-gray-400'
+                                }`}
+                        >
+                            Fixed amount (₫)
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => handleTypeChange('percent')}
+                            disabled={busy}
+                            className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${discountType === 'percent'
+                                ? 'bg-white text-cyan-700 shadow-sm dark:bg-gray-700 dark:text-cyan-300'
+                                : 'text-gray-500 dark:text-gray-400'
+                                }`}
+                        >
+                            Percentage (%)
+                        </button>
+                    </div>
+
+                    {/* Active discount input */}
                     <FormGroup className="space-y-1">
                         <FloatingLabelInput
-                            id="discount-amount"
-                            name="discount-amount"
+                            id="discount-value"
+                            name="discount-value"
                             type="text"
-                            inputMode="numeric"
-                            label="Discount amount (VND)"
-                            placeholder="Enter discount amount"
-                            value={amount}
-                            onChange={(e) => handleAmountChange(e.target.value)}
+                            inputMode={discountType === 'amount' ? 'numeric' : 'decimal'}
+                            label={
+                                discountType === 'amount'
+                                    ? 'Discount amount (VND)'
+                                    : 'Discount percentage (%)'
+                            }
+                            placeholder={
+                                discountType === 'amount'
+                                    ? 'Enter discount amount'
+                                    : 'Enter percentage'
+                            }
+                            value={discountType === 'amount' ? amount : percent}
+                            onChange={(e) => {
+                                if (discountType === 'amount') {
+                                    handleAmountChange(e.target.value);
+                                } else {
+                                    handlePercentChange(e.target.value);
+                                }
+                            }}
                             alwaysFloat
                             disabled={busy}
                             className="w-full"
                         />
 
-                        {errors.amount && (
+                        {errors[discountType] && (
                             <p className="text-xs text-red-500">
-                                {errors.amount}
+                                {errors[discountType]}
                             </p>
                         )}
                     </FormGroup>
 
-                    {/* Discount percentage */}
-                    <FormGroup className="space-y-1">
-                        <FloatingLabelInput
-                            id="discount-percent"
-                            name="discount-percent"
-                            type="text"
-                            inputMode="decimal"
-                            label="Discount percentage (%)"
-                            placeholder="Enter percentage"
-                            value={percent}
-                            onChange={(e) => handlePercentChange(e.target.value)}
-                            alwaysFloat
-                            disabled={busy}
-                            className="w-full"
-                        />
-
-                        {errors.percent && (
-                            <p className="text-xs text-red-500">
-                                {errors.percent}
-                            </p>
-                        )}
-                    </FormGroup>
 
                     {/* Required reason */}
                     <FormGroup className="space-y-1">
