@@ -1,6 +1,6 @@
 # Cashier Guide: Billiard Payments & Cash Drawer
 
-Oct 22, 2026 · @Someone
+Updated Nov 30, 2026 · @Someone
 
 ## Before you start
 
@@ -13,6 +13,24 @@ You can take a payment once the table's session is stopped and the bill is on sc
 
 Never type the bill total. The Pay window title shows the amount to collect, for example "Pay 310.000 ₫". If part of the bill is already paid, it shows only what is left.
 
+## Start a table
+
+On the table board, press **Start** on an available table. A window asks how the customer will play:
+
+| Choice | What it means |
+| --- | --- |
+| **Open play** | No time limit. The bill follows the real play time. |
+| **Timed play** | Type the minutes (1 to 1440). It is a countdown only: the table does not stop by itself, and the bill still follows the real play time. |
+| **Package** | Pick one of the active packages. The package price covers table time. Time beyond the package is billed by the normal rule. If the list says "No active packages", ask a manager to add one. |
+
+Press **Start session**. A table that is reserved, under maintenance or already playing has no Start button.
+
+The table tile and the session page show **Remaining mm:ss**. When the time has passed it turns red and says **Overtime**, and on a package it adds how many minutes are extra. It is only a reminder.
+
+The board updates by itself within a second or two when someone changes a table (another cashier, or the table controller). If it ever looks stuck, it still refreshes at least every 30 seconds; reload the page if it does not.
+
+**Adding drinks and food:** on a package, products the package includes show **Included** with a price of 0. If you add more than the package includes, the bill shows one free line and one paid line. That is correct.
+
 ## Stop, cancel, and table availability
 
 Use **Stop** when the customer has finished playing. It ends the timer, calculates the bill, and opens the **Pay** step.
@@ -22,6 +40,24 @@ Use **Stop** when the customer has finished playing. It ends the timer, calculat
 Managers can also mark an available table **Reserved** or **Maintenance**, then **Release** it later. Cashiers cannot start a reserved or maintenance table; ask a manager to release it when the table is ready.
 
 For timed play, a manager can press **+30 min** on an active session. The remaining-time display is a reminder only: it does not automatically stop the table, and billing still uses the actual start and stop times.
+
+## Discounts (managers only)
+
+Only managers and admins see the **Discount** button. It is available on a running or stopped bill, before any payment has started. Once a payment line exists the button is hidden.
+
+1. Press **Discount**.
+2. Type an **amount** or a **percentage**, not both, and a **reason** of at least 3 characters.
+3. Press **Save discount**.
+
+The bill shows a negative line "Discount · reason", and the printed receipt shows it too. A percentage set during play is recalculated when you press **Stop**, so the final amount can differ from the live figure. The discount never takes the bill below zero.
+
+To remove it, open **Discount**, type amount **0**, leave the reason empty and press **Remove discount**.
+
+## Needs billing review
+
+If the table controller starts a table with a package the system could not apply, the table tile shows a yellow **Needs billing review** badge with the reason. The session still runs and can be stopped, but on the bill **Pay is hidden** and the page says "Payment is blocked. Please call a manager to resolve this."
+
+A manager (or a user the club trusted with this permission) presses **Resolve** and either assigns a package, or confirms normal pricing with a note of 3 to 255 characters. After that **Pay** returns, and the bill shows who decided, when, and the note.
 
 ## Paying cash
 
@@ -43,9 +79,11 @@ The customer scans a QR code and the system usually confirms the money by itself
 3. Check that the customer's transfer has the right **amount** and the **memo** (transfer note, for example PAY7L2). The memo must stay unchanged, because the system matches the payment by it.
 4. Wait. The page refreshes every 4 seconds. When the bank reports the money, the bill turns **Paid** and the receipt appears on its own. You do not need to press anything.
 
+**Which account?** When you choose **Bank transfer**, the Pay window shows "Paying to: <account name>, ****1234". If it says "No bank account is set up, so the transfer will show no QR", stop and ask a manager to set the account up before taking a transfer.
+
 **If there is no QR code:** the page shows the bank, account number and account name instead. The customer types these in, with the amount and the memo.
 
-**If the customer shows a successful transfer but the page has not changed:** open your bank app and check that the money arrived. Only then press **Received**. Never press Received without seeing the money.
+**If the customer shows a successful transfer but the page has not changed:** open your bank app and check that the money arrived. Only then press **Received**. Never press Received without seeing the money. There is a small box for the **bank reference** you checked. Some clubs make it required, or allow only a manager to press Received. If the press is refused and the box turns red, type the reference and press again. If the page tells you to ask a manager, call one: the line stays waiting and the page keeps checking.
 
 **QR timer:** "QR valid for mm:ss" counts down. After it ends the QR is greyed out, but **Received** and **Cancel** still work, because the customer may have paid already.
 
@@ -159,7 +197,13 @@ Most problems come from a screen that is out of date. When a message appears, th
 | You see or hear | Why | What to do |
 | --- | --- | --- |
 | "This action is not allowed in the current state." | The bill changed: already paid, a payment is in progress, the session is not stopped, or no shift is open | Read the reloaded bill and continue from there |
-| "Only a manager can do this." | Void and Bank inbox are for managers | Ask a manager |
+| "Only a manager can do this." | Void, Bank inbox, Discount, Cancel session and Resolve are for managers | Ask a manager |
+| No **Start** button on a table | The table is playing, reserved or under maintenance | Wait, or ask a manager to Release it |
+| No **Pay** button, "Needs billing review" | The controller started a package the system could not apply | Ask a manager to press Resolve |
+| No **Discount** button | You are not a manager, or a payment has already started | Ask a manager. The server refuses a discount once a payment has been created |
+| Received is refused and the note box is red | The club requires the bank reference | Type the reference and press Received again |
+| "No bank account is set up" in the Pay window | The club has not saved its receiving account | Ask a manager before taking a transfer |
+| Table tile says **Overtime** | The countdown has passed | Nothing is stopped automatically. Stop the session when the customer finishes |
 | Pay is disabled in Cash | Handed-over amount is below the bill | Enter the right amount, or press Exact |
 | Pay is disabled in Split | Remaining is not 0, or a line is incomplete | Adjust amounts until Remaining is 0 |
 | "No cash shift is open" | No shift today | Press Open a shift |
@@ -173,6 +217,7 @@ Most problems come from a screen that is out of date. When a message appears, th
 
 | Customer wants to pay | Press | Then |
 | --- | --- | --- |
+| Start a table (open, timed or package) | Start → choose → Start session | Watch the Remaining time |
 | Cash, no change needed | Pay → Cash → Pay | Done |
 | Cash with a big note | Pay → Cash, enter or tap the amount | Give the change shown, press Pay |
 | Bank transfer | Pay → Bank transfer → Pay | Show the QR, wait for Paid (or press Received after checking) |
