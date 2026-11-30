@@ -4,7 +4,13 @@ import apiClient from '../api/client';
 import type {
   ActiveTable,
   AddItemPayload,
+  AddItemResponse,
+  BilliardPackage,
   BilliardTable,
+  BillingReviewItem,
+  BillingReviewRequest,
+  PackageCreatePayload,
+  PackageUpdatePayload,
   BilliardController,
   BillResponse,
   ControllerRegisterPayload,
@@ -86,7 +92,7 @@ export const billiardService = {
     return res.data;
   },
 
-  async addItem(sessionId: number, payload: AddItemPayload) {
+  async addItem(sessionId: number, payload: AddItemPayload): Promise<AddItemResponse> {
     const res = await apiClient.post(`/sessions/${sessionId}/items`, payload);
     return res.data;
   },
@@ -105,6 +111,18 @@ export const billiardService = {
   /** Manager/admin only. The backend snapshots the resolved monetary discount. */
   async setDiscount(sessionId: number, payload: SessionDiscountPayload): Promise<BillResponse> {
     const res = await apiClient.post(`/sessions/${sessionId}/discount`, payload);
+    return res.data;
+  },
+
+  /** Needs `billiard.billing_review.view`. A 403 means the user may not see the list. */
+  async getBillingReviews(): Promise<BillingReviewItem[]> {
+    const res = await apiClient.get('/sessions/billing-review');
+    return Array.isArray(res.data) ? res.data : [];
+  },
+
+  /** Needs `billiard.billing_review.resolve`. All-or-nothing: a 500 saved nothing, so a retry is safe. */
+  async resolveBillingReview(sessionId: number, payload: BillingReviewRequest): Promise<BillResponse> {
+    const res = await apiClient.post(`/sessions/${sessionId}/billing-review`, payload);
     return res.data;
   },
 
@@ -238,10 +256,35 @@ export const billiardService = {
   },
 
   /** Preview only - writes nothing. `at` without a timezone is club-local time. */
-  async getPricingQuote({ table_id, minutes, at }: PricingQuoteParams): Promise<PricingQuote> {
+  async getPricingQuote({ table_id, minutes, at, package_id }: PricingQuoteParams): Promise<PricingQuote> {
     const res = await apiClient.get('/billiard/pricing-rules/quote', {
-      params: { table_id, minutes, ...(at ? { at } : {}) },
+      params: { table_id, minutes, ...(at ? { at } : {}), ...(package_id ? { package_id } : {}) },
     });
+    return res.data;
+  },
+
+  // --- Packages (list/get: any user of the club; write: manager/admin) ---
+  async getPackages(includeInactive = false): Promise<BilliardPackage[]> {
+    const res = await apiClient.get('/billiard/packages', {
+      params: includeInactive ? { include_inactive: true } : undefined,
+    });
+    return Array.isArray(res.data) ? res.data : [];
+  },
+
+  async createPackage(data: PackageCreatePayload): Promise<BilliardPackage> {
+    const res = await apiClient.post('/billiard/packages', data);
+    return res.data;
+  },
+
+  /** Send `items` only when the list changed: a list replaces all items, omitting it keeps them. */
+  async updatePackage(id: number, data: PackageUpdatePayload): Promise<BilliardPackage> {
+    const res = await apiClient.put(`/billiard/packages/${id}`, data);
+    return res.data;
+  },
+
+  /** Deactivates only (history is kept). Reactivate with updatePackage(id, { is_active: true }). */
+  async deactivatePackage(id: number): Promise<BilliardPackage> {
+    const res = await apiClient.delete(`/billiard/packages/${id}`);
     return res.data;
   },
 };

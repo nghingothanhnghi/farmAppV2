@@ -33,6 +33,10 @@ const BillView: React.FC<Props> = ({ bill, overrides }) => {
   // The rate is the one frozen at session start, not the table's own rate. Any part may be missing.
   const pricing = getPricingSummary(bill);
   const hasPricing = pricing.rate !== null || pricing.ruleName || pricing.policyLabel || pricing.paramsText;
+  // Package snapshot frozen at start. The package price covers table time only; overtime is billed by the rule.
+  const hasPackage = !!bill.package_name;
+  const overtime = Number(bill.overtime_minutes ?? 0);
+  const reviewed = !!bill.billing_review_resolution;
 
   return (
     <div className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-4">
@@ -70,6 +74,29 @@ const BillView: React.FC<Props> = ({ bill, overrides }) => {
         </div>
       )}
 
+      {hasPackage && (
+        <div className="space-y-1.5">
+          <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+            {t('billiard_tables.billing.package', { defaultValue: 'Package' })}
+          </p>
+          <Line
+            label={bill.package_name!}
+            value={[
+              bill.package_minutes != null ? formatDuration(bill.package_minutes) : null,
+              bill.package_price != null ? formatMoneyString(bill.package_price, c) : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          />
+          {overtime > 0 && (
+            <Line
+              label={t('billiard_tables.billing.overtime', { defaultValue: 'Extra time beyond the package' })}
+              value={formatDuration(overtime)}
+            />
+          )}
+        </div>
+      )}
+
       <div className="space-y-1.5">
         <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">{t('billiard_tables.cards.items')}</p>
         {b.items.length === 0 ? (
@@ -86,6 +113,14 @@ const BillView: React.FC<Props> = ({ bill, overrides }) => {
                 <div className="min-w-0">
                   <p className="text-gray-800 dark:text-gray-100 truncate">
                     {it.product_name}
+                    {it.from_package && (
+                      <Badge
+                        label={t('billiard_tables.billing.included', { defaultValue: 'Included' })}
+                        variant="success"
+                        size="xsmall"
+                        className="ml-1.5 align-middle"
+                      />
+                    )}
                   </p>
                   <p className="text-[10px] text-gray-500 dark:text-gray-400">
                     {it.quantity} × {formatMoneyString(it.unit_price, c)}
@@ -118,6 +153,20 @@ const BillView: React.FC<Props> = ({ bill, overrides }) => {
           value={formatMoneyString(b.grand_total, c)}
           bold
         />
+        {reviewed && (
+          <div className="rounded-md bg-gray-50 p-2 text-[10px] text-gray-500 dark:bg-white/5 dark:text-gray-400">
+            <p className="font-medium uppercase tracking-wide">
+              {t('billiard_tables.review.title', { defaultValue: 'Needs billing review' })}
+            </p>
+            <p>
+              {bill.billing_review_resolution === 'assign_package' ? 'Package assigned' : 'Normal pricing confirmed'}
+              {bill.billing_reviewed_by ? ` by ${bill.billing_reviewed_by}` : ''}
+              {bill.billing_reviewed_at ? ` · ${formatDateTime(bill.billing_reviewed_at)}` : ''}
+            </p>
+            {bill.billing_review_note && <p>Note: {bill.billing_review_note}</p>}
+            {bill.requested_package_id != null && <p>Requested package: #{bill.requested_package_id}</p>}
+          </div>
+        )}
         {bill.payment_method && state === 'paid' && (
           <Line
             label={t('billiard_tables.receipt.paidBy')}

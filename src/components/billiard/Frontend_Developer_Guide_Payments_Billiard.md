@@ -1,10 +1,10 @@
 # Frontend Developer Guide: Payments & Billiard
 
-Updated Nov 25, 2026 · synchronized with the backend roadmap
+Updated Nov 30, 2026 · synchronized with the backend guide (including "What changed since Nov 26") and the Nov 25 roadmap
 
 ## Implementation status (farmAppV2)
 
-Checked against the code on Nov 23, 2026 against the Nov 19 guide below. "Done" means the code exists, and `tsc -b` and eslint pass. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios) is still to do.
+Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios plus the roadmap checks 50 to 70) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
 
 | Area | Guide section | Status | Where |
 | --- | --- | --- | --- |
@@ -16,32 +16,74 @@ Checked against the code on Nov 23, 2026 against the Nov 19 guide below. "Done" 
 | Card (Stripe): hidden after cash or transfer line; switched on by `VITE_STRIPE_ENABLED` | Screen 1 | Done | `PayModal`, `config/constants.ts` |
 | Card (Stripe): the card form itself | Screen 1 | **Not done**: no Stripe SDK or component is plugged in | `SessionPage` (`StripeCheckout` prop) |
 | Transfer waiting: QR, memo, countdown, Cancel, polling | Screen 2 | Done | `TransferWaiting`, `useSession` |
-| Transfer waiting: `Pays to: <account_name>` next to the QR; no-QR notice ("Ask a manager to set up the bank account", managers get a link to screen 11); `bank_code` never required | Screen 2 | Done (Nov 23) | `TransferWaiting` |
-| Received: optional note box, sent as `{note}`; `422` keeps the box open and marks it required; `403` shows "Ask a manager to confirm" and polling continues | Screen 2 | Done (Nov 23) | `TransferWaiting`, `useSession` (`confirmIssue`) |
+| Transfer waiting: `Pays to: <account_name>` next to the QR; no-QR notice; `bank_code` never required | Screen 2 | Done (Nov 23) | `TransferWaiting` |
+| Received: optional note box; `422` keeps the box open and marks it required; `403` shows "Ask a manager to confirm" and polling continues | Screen 2 | Done (Nov 23) | `TransferWaiting`, `useSession` (`confirmIssue`) |
 | Receipt, payment lines, void for managers, history | Screen 4, Step 10 | Done | `PaymentLines`, `PaymentHistory`, `usePaymentEvents` |
+| Receipt prints the discount line and the package (name, minutes, price, extra time) | Screen 4 | Done (Nov 30). The discount line was missing before, so the printed total did not add up on a discounted bill | `utils/receipt.ts` |
 | Event label for `line_expired` | Generic order and audit trail | Done (Nov 23) | `utils/status.ts`, `locales/*/translation.json` |
 | Cash drawer: open, close, variance, history, pay-out check | Screen 5 | Done | `ShiftsPage`, `useShifts` |
 | Bank inbox: tabs, ignore, assign with amount check, paging, `pending-lines` picker | Screen 6 | Done | `BankInboxPage`, `AssignTransactionModal`, `useBankFeed`, `bankFeedService` |
 | Manager-only buttons from `GET /auth/me` roles | Who sees which buttons | Done | `authContext`, `useHasAnyRole` |
 | Scoreboard (games in a session) | Screen 7 | Done | `GamesPanel`, `useGames` |
 | Pricing rules and price quote | Screen 8 | Done | `PricingRulesPage`, `PricingQuotePanel`, `usePricingRules` |
+| Price quote with an optional package (`package_id`); shows package name, price and extra time | Screen 8 | Done (Nov 30) | `PricingQuotePanel`, `billiardService.getPricingQuote` |
 | Table create, edit and deactivate; usage report | Screen 9 | Done | `TableFormModal`, `TablesPage`, `ReportsPage`, `useUsageReport` |
 | Controller devices: status, register, one-time `api_key` dialog | Screen 10 | Done | `ControllersPage`, `RegisterControllerModal`, `ControllerApiKeyModal`, `useBilliardControllers` |
-| Table reserve, maintenance and release | Roadmap A | **Done (Nov 25)** | `TablesPage`, `TableCard`, `useTables` |
-| Cancel an accidentally opened active session | Roadmap B | **Done (Nov 25)**; cancellation database migration applied | `SessionPage`, `useSession` |
-| Manager discount (amount or percent) | Roadmap C | **Done (Nov 25)** | `SessionPage`, `BillView`, `useSession` |
-| Timed session extension and countdown | Roadmap D | **Done (Nov 25)**; manager `+30 min` shortcut; start-time duration picker follows package work | `SessionPage`, `useSession` |
-| **Bank account set-up (manager)**: current account, QR image upload prefill, typed form, summary before save, correct name, turn off, history and events | Screen 11 | Done (Nov 23). Route `/billiard/bank-account`, reached from the manager menu on the table board | `BankAccountPage`, `bankAccountService`, `useBankAccounts`, `models/interfaces/BankAccount.ts` |
-| Bank account errors: `422` keeps the typed fields, `409` account in use, `413` (size also checked in the browser first), `501` hides the upload button | Screen 11, "Error handling" | Done (Nov 23) | `BankAccountPage`, `bankAccountErrorMessage` in `utils/billiard.ts` |
+| Controller card: "Offline since ..." from `status_changed_at`, and the latest fault (`last_error`, `last_error_at`) as a warning | Screen 10, "What changed since Nov 13" | Done (Nov 30). This backend change was in the guide but had not been built | `ControllersPage` |
+| Table reserve, maintenance and release | Roadmap A | Done (Nov 25) | `TablesPage`, `TableCard`, `useTables` |
+| Cancel an accidentally opened active session | Roadmap B | Done (Nov 25); cancellation database migration applied | `SessionPage`, `useSession` |
+| Manager discount (amount or percent) | Roadmap C | Done (Nov 25) | `SessionPage`, `BillView`, `useSession` |
+| Remove a discount with `{ "amount": 0 }`, no reason needed | Roadmap C | Done (Nov 30). Before this the form demanded a reason even for amount 0, so a discount could not be removed from the UI although the hint said "Enter amount 0 to remove it". The reason is now required only for a non-zero discount (3 to 255 characters); the button reads "Remove discount" and the request carries only `amount: 0` | `DiscountModal`, `validation/discountValidation.ts` |
+| Timed session extension and countdown | Roadmap D | Done (Nov 25); manager `+30 min` shortcut | `SessionPage`, `useSession` |
+| Start picker: open play, timed play (`planned_minutes`, 1 to 1440) or a package (`package_id`); never both | Step 4, Roadmap D/E | Done (Nov 30). Start now opens this picker, so a plain start is two taps (Start, then Start) | `StartSessionModal`, `TablesPage`, `useTables` |
+| Packages (manager): list with inactive greyed out and Reactivate, create, edit (`items` sent only when the list changed), deactivate | Screen 12, Roadmap E/F | Done (Nov 30). Route `/billiard/packages`, from the manager menu on the table board | `PackagesPage`, `PackageCard`, `PackageFormModal`, `usePackages` |
+| Package on the bill (name, minutes, price, extra time), free items marked "Included" (`from_package`), package name, countdown and extra minutes on the board tile | Steps 3, 5, 6, Roadmap E/F | Done (Nov 30) | `BillView`, `TableCard` |
+| `POST /items` typed with `lines`; the bill is still reloaded after adding an item (one call can create two lines) | Step 5 | Done (Nov 30). Reload kept on purpose: it also refreshes the discount and totals | `AddItemResponse`, `useSession` |
+| Billing review: warning badge on the tile (everyone), "Needs billing review" list with counter (permitted users only), Pay hidden and Resolve shown on the bill, audit shown after resolving | Screen 13 | Done (Nov 30) | `TableCard`, `BillingReviewPanel`, `ResolveBillingReviewModal`, `SessionPage`, `BillView`, `useBillingReviews`, `useHasPermission` |
+| Live updates: one shared `WS /ws/billiard`, 200 ms grouped refetch, refetch after every `ready`, polling kept as fallback (10 s down, 30 s up), 70 s silence watchdog, no retry loop after close code 1008 | "Live updates (WebSocket)" | Done (Nov 30), tested with a fake socket only | `services/billiardRealtime.ts`, `useBilliardLive`, `useActiveTables`, `useTables`, `useSession`, `useGames`, `useBilliardControllers`, `useBillingReviews` |
+| `status_version` on `GET /controller/state` and `expected_version` on `table_status` | "What changed since Nov 26" | Not applicable: device-only calls, no POS screen uses them | n/a |
 | `/payments/orders/...` generic routes | Start here | Not needed for billiard, left out on purpose | n/a |
-| `src/api/schema.d.ts` | Set up | **Out of date**: it has no `/payments/bank-accounts` routes. Regenerate with `npm run gen:api` against the new backend. The bank-account types are hand-written in `models/interfaces/BankAccount.ts` until then | `api/schema.d.ts` |
-| Test checklist (49 scenarios, numbers 43 to 49 are new) | Test checklist | **Not done**: needs a dev backend | n/a |
+| Bank account set-up (manager): current account, QR image upload prefill, typed form, summary before save, correct name, turn off, history and events | Screen 11 | Done (Nov 23). Route `/billiard/bank-account` | `BankAccountPage`, `bankAccountService`, `useBankAccounts`, `models/interfaces/BankAccount.ts` |
+| Bank account errors: `422` keeps the typed fields, `409` account in use, `413` (size also checked in the browser first), `501` hides the upload button | Screen 11, "Error handling" | Done (Nov 23) | `BankAccountPage`, `bankAccountErrorMessage` in `utils/billiard.ts` |
+| `src/api/schema.d.ts` | Set up | Regenerated against the new backend (Nov 30): it now has the bank-account, package, billing-review routes and the new bill fields. The billiard types in `models/interfaces` are still hand-written and match it; moving them to the generated types is optional follow-up | `api/schema.d.ts`, `npm run gen:api` |
+| Test checklist (49 scenarios, then 50 to 70 below) | Test checklist | **Not done**: needs a dev backend | n/a |
+
+### Roadmap check against the regenerated schema (Nov 30)
+
+Every `tables`, `sessions`, `games`, `reports`, `billiard/*` and `payments/(shifts|bank-accounts|bank-feed)` route in `src/api/schema.d.ts` was matched against the services: all are called, except the ones a screen must not call (`POST /payments/bank-feed/sepay`, and the device-only `POST /billiard/controller/events`, `POST /billiard/controller/sync`, `GET /billiard/controller/state`). Phase A uses one dynamic URL (`/tables/${id}/${action}`), so a text search for `/reserve` finds nothing; it is wired. Every billiard field in the schema exists in `models/interfaces`, except:
+
+- `TableUsageReport.period_start` and `period_end`: an echo of the date filter the screen already sent. Not shown on purpose.
+- `TableStateOut.status_version`, `session_start_time`, `session_ends_at` and `ControllerState.*`: device-only (`GET /controller/state`).
+- `Bill.billing_review_audit` is typed as a free-form object in the schema (`{[key: string]: unknown}`) and the guide does not describe its keys. The bill shows the decision, who, when and the note from the named fields; the raw audit object is not drawn until the backend documents its shape.
+
+The only behaviour gap found was the discount removal above.
+
+### Implementation notes (Nov 30)
+
+- **One shared socket.** `billiardRealtime.ts` opens the socket when the first screen subscribes and closes it one second after the last one leaves. Screens use `useLiveRefetch(refetch, matches)`; they never open their own socket. The server sends only ids, so every message ends in a refetch.
+- **Close code 1008** stops the retries. The socket tries again only after the stored token changes (a new login) and a screen subscribes. The REST calls still return `401`, which sends the user to login through the existing flow, so the socket does not force a logout itself (a 1008 can also mean "not allowed for that club").
+- **Billing-review permissions.** `useHasPermission(name)` passes for `super_admin`, `admin` and `manager`, or when any of the user's roles lists the permission in `permissions` (cashiers with a trusted role). It only hides buttons; a `403` on the list hides the list for the rest of the visit, and a `403` on Resolve shows "Only a manager can do this."
+- **Resolve** is not offered on a cancelled session, and Pay stays hidden while `needs_billing_review` is true, in the stopped and in the pending states.
+- **Packages are read by everyone, written by managers.** The picker and the quote use the active list only; the manager page asks for `include_inactive=true`.
+- **Menu for packages.** `GET /products` is not scoped to the club (see "Backend gaps"), so the package form offers only `is_active` products and shows a reload-the-menu path on `400`.
 
 ## Start here
 
 The frontend needs about 30 endpoints to run a billiard table from start to payment: open a table, add drinks, stop the session, take payment, run the cash drawer and review bank transfers. Generate types from the backend's OpenAPI file, and use this guide for the screens and rules the schema cannot tell you.
 
 New to the project? Read "The whole process, start to finish" first. It follows one session from the first tap to the receipt, then the screen-by-screen sections explain each part in detail.
+
+### What changed since Nov 26
+
+| Change | What to do in the frontend |
+| --- | --- |
+| New `WS /ws/billiard?token=<JWT>`: the server tells the POS when a table, session, game or controller status changed (a type and ids only). Polling still works | Open one socket after login, refetch what a message names, and keep a slow poll as fallback. See "Live updates (WebSocket)" under Polling |
+| Billing review is now role-based: `GET /sessions/billing-review` needs `billiard.billing_review.view` and `POST /sessions/{id}/billing-review` needs `billiard.billing_review.resolve` (managers and admins by default; a trusted cashier gets them from the role's permissions). Others get `403`. The bill has a new `billing_review_audit`. `GET /controller/state` tables have `status_version`; controllers must send it as `expected_version` on `table_status` | Show the review list and the Resolve button only to users who may use them (a `403` means hide them, do not retry). Everyone still sees the badge and the Pay lock. Poll the list every 10 to 15 s |
+| A table started from the controller with a package the server cannot apply now opens the session and is flagged for **billing review**. New fields on the board (`needs_billing_review`, `requested_package_id`, `billing_review_reason`) and on the bill (those plus `billing_review_resolution`, `billing_review_note`, `billing_reviewed_by`, `billing_reviewed_at`). New `GET /sessions/billing-review` and `POST /sessions/{id}/billing-review`. Payment returns `409` until it is resolved | Show a warning badge on the board tile and a "Needs billing review" list. On the bill, hide Pay while `needs_billing_review` is true and show a Resolve button (see screen 13) |
+| `POST /sessions/{id}/items` also returns `lines` (every line created, free first). The old top-level fields are unchanged | Optional: use `lines` instead of reloading the bill. Reloading still works |
+| `minimum_hour` overtime on a package is prorated (no second minimum) | None. The totals come from the server |
+| New package endpoints `/billiard/packages` (list, get, create, change, deactivate) | New manager screen 12 (packages). The POS picker lists them with `GET /billiard/packages` and starts a session with `package_id` (see Step 4) |
+| Sessions can start with a package: `POST /tables/{id}/start` accepts `package_id`; the bill gets `package_name`, `package_price`, `package_minutes`, `overtime_minutes`; items have `from_package`; the board has `package_name` and `overtime_minutes`; the quote accepts `package_id` | Add a package picker to Start (next to the timed-play choice). On the bill show the package as the table-time line and `overtime_minutes` as extra time. Show free items with their `(package)` name and a price of 0. After `POST /items` reload the bill, because one call can create two lines |
 
 ### What changed since Nov 20
 
@@ -59,6 +101,8 @@ New to the project? Read "The whole process, start to finish" first. It follows 
 | --- | --- |
 | `PATCH /tables/{id}` edits a table's name or hourly rate, and `DELETE /tables/{id}` deactivates it | New: see screen 9 (manager set-up). `GET /tables` now returns only active tables, so a deactivated table disappears from the board |
 | Manual "Received" can be restricted by the club: manager only, and/or a note is required | The Received call can now return `403` or `422`. Always offer a note field and handle both (see screen 2). No endpoint tells you which rule is on |
+| `GET /billiard/controller/status` rows have `status_changed_at` (when the controller last went online or offline; `null` if never recorded). The server now records these changes itself, so `status` is no longer only a guess from `last_seen` | On the controller card (screen 10) show "Offline since 14:32" from `status_changed_at` when `status` is `offline`. Keep polling the status as before; no new calls |
+| `GET /billiard/controller/status` rows have `last_error` and `last_error_at` (latest fault the controller reported). The controller can now also send `time_extend`, `table_status`, `button_press` and `device_error` events, which change `ends_at`, the table status and the scoreboard | Show the fault as a warning on the controller card (screen 10). The board needs no new fields: poll `GET /tables/active` and `ends_at` / `remaining_seconds` / `status` already reflect these events |
 | Controller device admin endpoints: `GET /billiard/controller/status`, `GET /billiard/controller/hydro-candidates`, `POST /billiard/controller/register` | New manager screen 10. The other `/controller/...` calls stay device-only |
 | New audit event type `line_expired` | Add it to your event labels (see "Generic order and audit trail") |
 | Several error messages were corrected | Starting a busy table answers `409 Table is playing`, not "already has an active session"; starting a game in a stopped session answers `409 Games can only be started in an active session` (see "Error handling") |
@@ -86,7 +130,7 @@ New to the project? Read "The whole process, start to finish" first. It follows 
 | The amount | Never send the bill total. For a single payment the server uses `grand_total`. In a split you send how the total is divided, and the lines must add up exactly to `balance_due` |
 | Your club | Every call is limited to the logged-in user's club. An id that belongs to another club returns `404`, not `403` |
 | Trailing slash | Use the paths exactly as written here. `/tables`, `/products` and `/payments/shifts` have no trailing slash |
-| Live updates | There is no WebSocket yet. Poll: `GET /tables/active` about every 30 seconds, and a waiting bill every 3 to 5 seconds (see "Polling, errors and edge cases") |
+| Live updates | `WS /ws/billiard?token=<JWT>` (same host, `wss://` in production) sends "something changed" messages. Keep polling `GET /tables/active` about every 30 seconds as the fallback, and a waiting bill every 3 to 5 seconds (see "Polling, errors and edge cases") |
 
 ### Which URLs to call
 
@@ -99,6 +143,7 @@ New to the project? Read "The whole process, start to finish" first. It follows 
 | Manager bank inbox | `/payments/bank-feed/transactions...`, `/payments/bank-feed/pending-lines` | `BankTransaction`, `PendingTransferLine` |
 | Another business later | `/payments/orders/{source_type}/{source_id}/...` | `Order` (same lines as the bill) |
 | Scoreboard | `/sessions/{id}/games`, `/games/{id}/score`, `/games/{id}/reset`, `/games/{id}/new`, `/games/{id}/finish` | `Game`, `NewGameResponse` |
+| Packages | `/billiard/packages`, `/billiard/packages/{id}` | `Package[]`, `Package` |
 | Pricing rules and quote | `/billiard/pricing-rules`, `/billiard/pricing-rules/quote` | `PricingRule[]`, `PricingQuote` |
 | Manager reports and set-up | `/reports/tables/usage`, `POST /tables`, `PATCH /tables/{id}`, `DELETE /tables/{id}` | `TableUsageReport`, `Table`, `DeactivateTableResponse` |
 | Manager controller devices | `/billiard/controller/status`, `/billiard/controller/hydro-candidates`, `/billiard/controller/register` | `ControllerDevice[]`, `HydroCandidate[]`, `RegisterControllerResponse` |
@@ -167,23 +212,26 @@ A shift is the cash drawer for the club: one open shift per club, not per cashie
     "hourly_rate": "100000.00",
     "current_table_fee": "225000.00",
     "current_product_fee": "85000.00",
+    "ends_at": null,
+    "remaining_seconds": null,
+    "is_overtime": false,
     "current_discount": "0.00",
     "current_total": "310000.00"
   }
 ]
 ```
 
-Keep `session_id` on the tile. Every later call uses it. `current_total` is a running estimate for display; the real bill comes from the stop call. It follows the same pricing rule as the final bill, so it should match what Stop returns. When `current_discount` is greater than zero, render it as a separate negative line; it is already subtracted from `current_total`.
+Keep `session_id` on the tile. Every later call uses it. `current_total` is a running estimate for display; the real bill comes from the stop call. It follows the same pricing rule as the final bill, so it should match what Stop returns.
 
 ### Step 4. Start a session
 
-`POST /tables/{id}/start` has no body. It returns the new session:
+`POST /tables/{id}/start` takes an optional body: `{"planned_minutes": 90}` (1 to 1440) for timed play, `{"package_id": 3}` to start with a package (the package's duration becomes `ends_at`), or no body for open play. Never send both `planned_minutes` and `package_id` (`422`). It returns the new session:
 
 ```json
-{ "session_id": 42, "table_id": 1, "start_time": "2026-10-24T02:00:00", "opened_by": "cashier1" }
+{ "session_id": 42, "table_id": 1, "start_time": "2026-10-24T02:00:00", "ends_at": "2026-10-24T03:30:00", "opened_by": "cashier1" }
 ```
 
-If the table cannot be started the server answers `409` with the reason: `Table is playing` (somebody else started it first), `Table is reserved`, `Table is maintenance`, `Table is inactive`, or, if two people start it at the same instant, `Table already has an active session`. Reload the board and open the running session if there is one.
+A package must be active (`400 Package is not available`) and belong to the club (`404 Package not found`): reload `GET /billiard/packages` when you see either. If the table cannot be started the server answers `409` with the reason: `Table is playing` (somebody else started it first), `Table is reserved`, `Table is maintenance`, `Table is inactive`, or, if two people start it at the same instant, `Table already has an active session`. Reload the board and open the running session if there is one.
 
 ### Step 5. Add drinks and food
 
@@ -198,11 +246,17 @@ If the table cannot be started the server answers `409` with the reason: `Table 
 }
 ```
 
+If the session was started with a package that includes this product, the first units are free: the call can create **two** lines, a free one (`from_package: true`, `unit_price` `"0.00"`, name ending in `(package)`) and a paid one for the rest. The response's own fields are the paid line when there is one (otherwise the free line), and `lines` lists every line this call created, free first. You can draw from `lines` or reload `GET /sessions/{id}`; both work.
+
 Errors: `404 Product not found`, `400 Product is not available`, `400 Variant does not belong to this product`, and `409 Items can only be added to an active session` once the session is stopped. To show the current list, call `GET /sessions/{id}`: `items` is the full list and `grand_total` is up to date.
 
 ### Step 6. Stop the session
 
 `POST /sessions/{id}/stop` ends the clock, closes the running game (if any), frees the table and returns the bill. A second stop returns `409 Session is already completed`, so on that error just load the bill with `GET /sessions/{id}`.
+
+`POST /sessions/{id}/discount` (managers only) gives a discount on the table fee plus products. Send **either** `{"amount": 5000, "reason": "Regular customer"}` **or** `{"percent": 10, "reason": "Birthday"}` (never both; the reason is required, 3 to 255 characters) and show the returned `Bill`: `discount`, `grand_total` and, for a percent, `discount_percent`. `{"amount": 0}` removes it. It works while the session is playing (the board's `current_total` already includes it) and after Stop, but only until a payment is started: then it returns `409 A payment was already started...`, so hide the button once the bill has payment lines or is `pending` or `paid`. A percent follows the total as items are added and at Stop; a fixed amount never makes the total negative. Always show `discount` as its own line above `grand_total`, and charge `grand_total` (the server already subtracts the discount).
+
+`POST /sessions/{id}/cancel` (managers only) cancels a session that was opened by mistake. Send `{"reason": "Opened on the wrong table"}` (3 to 255 characters, required: ask the manager for it). It frees the table, ends the running game as cancelled and returns the same `Bill` with `status: "cancelled"`, `cancel_reason`, `cancelled_by` and `cancelled_at`, and every total `0`. Only an **active** session can be cancelled: `409` for a completed or already cancelled one (a paid session is reversed with a payment void, not a cancel). Ask for confirmation first, drop the session from the board afterwards, and never show a Pay button for `status: "cancelled"` (`POST /pay` returns `409`).
 
 ```json
 {
@@ -429,7 +483,8 @@ The table fee on the bill comes from the pricing rules; the bill shows the rule 
 - `POST /tables` with `{"name": "T05", "hourly_rate": 100000}` adds a table (managers only, `201`). The name is 1 to 50 characters and the rate must be above 0. `409` if the club already has a table with that name.
 - `PATCH /tables/{id}` with `{"name": "T05 VIP"}` and/or `{"hourly_rate": 120000}` edits a table (managers only). Send only the fields you change. `409` if the new name is taken. A new rate applies to **new** sessions only; a running session and old bills keep the rate they started with.
 - `DELETE /tables/{id}` **deactivates** a table (managers only); it does not erase it, so history and reports stay. It returns `{"message": "Billiard table deactivated successfully", "id": 5, "is_active": false}`. `409` if the table has a running session (stop it first) or is already inactive. Ask for confirmation before you call it, and drop the table from the board afterwards. There is no endpoint to reactivate a table yet.
-- `GET /reports/tables/usage?start_date=...&end_date=...` returns one row per table and a `totals` row. The dates filter on the session's end time and are read in the club's time zone; a date-only `end_date` includes that whole day. Revenue columns count paid sessions only, and `unpaid_total` is money for sessions that were stopped but not yet paid.
+- `POST /tables/{id}/reserve`, `POST /tables/{id}/maintenance` and `POST /tables/{id}/release` (managers only, no body) change a free table's status and return the `Table`. Rules: `reserve` works only on an `available` table, `maintenance` on an `available` or `reserved` one (a broken reserved table can go straight to maintenance), and `release` only on a `reserved` or `maintenance` one. A `playing` table is always `409` ("Table is playing, stop its session first"); any other wrong status is `409` too (the message says the current status). It is a status only: the table shows `reserved` or `maintenance` on the board and cannot be started until it is released.
+- `GET /reports/tables/usage?start_date=...&end_date=...` returns one row per table and a `totals` row. The dates filter on the session's end time and are read in the club's time zone; a date-only `end_date` includes that whole day. Revenue columns count paid sessions only, `discount_total` is the discounts on those paid sessions (`table_revenue + product_revenue - discount_total = total_revenue`), and `unpaid_total` is money for sessions that were stopped but not yet paid.
 
 ### 10. Controller devices (manager)
 
@@ -437,7 +492,7 @@ The club's physical scoreboards are run by one central controller (ESP32). A man
 
 | Action | Call | Notes |
 | --- | --- | --- |
-| List controllers | `GET /billiard/controller/status` | `ControllerDevice[]`. `status` is `online`, `offline`, `syncing` or `error`. A controller that has been silent for 90 seconds shows `offline` |
+| List controllers | `GET /billiard/controller/status` | `ControllerDevice[]`. `status` is `online`, `offline`, `syncing` or `error`. A controller that has been silent for 90 seconds shows `offline`; `status_changed_at` says since when. `last_error` / `last_error_at` hold the latest fault it reported (`null` if none): show it as a warning with the time |
 | Find devices to register | `GET /billiard/controller/hydro-candidates` | Existing devices of the club that are not yet a controller, so the manager can pick one instead of typing an id |
 | Register | `POST /billiard/controller/register` with `{"device_id": "BILLIARD-CONTROLLER-01", "name": "Main hall"}` or `{"hydro_device_id": 3}` | `201`. Returns the device **and its `api_key`, shown once**. `409` if the id is already registered, `404` if the hydro device is not found, `422` if neither `device_id` nor `hydro_device_id` is sent |
 
@@ -464,6 +519,31 @@ Build the form like this:
 4. After saving, reload `current` and show the account. Do not store it in local storage.
 
 Handle the errors in the form: `422` for a bad field or a QR that is not an account QR (show the message and keep the typed fields), `409` when the account is already used by another club, `413` for a large image (check the size in the browser first), and `501` when the server cannot read QR images (hide the upload button after the first `501` and keep typing).
+
+### 12. Packages (manager)
+
+A package is a fixed price for a number of minutes of table time, with some products included free (for example "2 hours, 150,000, 2 beers"). The package price covers table time only; products are charged separately except the included ones, and time beyond the duration is billed by the normal rule (see "Packages" in the README).
+
+- List with `GET /billiard/packages?include_inactive=true`; show inactive rows greyed out with a Reactivate button (`PUT` with `{"is_active": true}`).
+- The form has `name`, `duration_minutes` (1 to 1440), `price` (0 or more, 2 decimals) and a product list. Build the product list from `GET /products`, only products with `is_active`, and each product once.
+- Save with `POST` (new) or `PUT` (change). On `PUT`, send `items` only when the list changed: a list replaces all items, omitting it keeps them.
+- Errors: `409` name already used in this club (inactive packages keep their name), `400` a product is missing or inactive (reload the menu), `422` a bad value, `403` for staff.
+- "Delete" calls `DELETE`, which only deactivates. Old bills are not affected.
+
+### 13. Billing review (cashier)
+
+When a controller starts a table with a package the server cannot apply, the session still opens (the game is real) and is flagged. Show it in three places:
+
+- **Board:** a badge on tiles with `needs_billing_review: true` and the reason (`billing_review_reason`). Refresh `GET /tables/active` on `session.changed` (or poll it as usual). Every user sees this badge, whatever their permissions.
+- **List:** `GET /sessions/billing-review` returns the sessions that still need a decision (`session_id`, `table_name`, `requested_package_id`, `reason`, `grand_total`). It needs the `billiard.billing_review.view` permission. **Refreshing:** refetch it when a `session.changed` arrives and also every 10 to 15 seconds while the screen is open (the fallback), and show a counter on the board. On the first `403` stop and hide the list (the user has no permission); the board badge still works.
+- **Bill:** while `needs_billing_review` is true, hide Pay (the server answers `409 Billing review required before payment`) and show **Resolve**.
+
+Resolve offers two choices, both through `POST /sessions/{id}/billing-review`:
+
+1. **Assign a package:** pick from `GET /billiard/packages` and send `{"action": "assign_package", "package_id": 3}`. The server applies the package, turns the units of included products that were already added into free ones, recomputes the fee if the session is stopped, and returns the new `Bill`. Redraw from it.
+2. **Confirm normal pricing:** send `{"action": "confirm_normal_pricing", "note": "Customer did not buy a package"}`. The note is required (3 to 255 characters) and is kept for audit. Amounts do not change.
+
+Only users with `billiard.billing_review.resolve` (managers, admins, and cashiers whose role was given it) can resolve; others get `403 Permission 'billiard.billing_review.resolve' required`, so show Resolve only to them and tell other cashiers to call a manager. The change is all-or-nothing: if the server fails (`500`), nothing was saved and the review is still pending, so it is safe to retry. After it is resolved show who decided and when (`billing_reviewed_by`, `billing_reviewed_at`, `billing_review_resolution`, `billing_review_note`; `billing_review_audit` has the bill before and after) and keep `requested_package_id` visible as history. Errors: `403` no permission, `409` already resolved, payment already started, or the session was cancelled; `400` the package is inactive; `404` the package or session is not found; `422` a missing package id or note.
 
 ## State to UI rules
 
@@ -510,6 +590,8 @@ Cash lines are `completed` as soon as they are created, so a pending cash line o
 | Received (confirm a transfer by hand) | Any logged-in user of the club, unless the club limits it to managers; the club may also require a note |
 | Scoreboard (start a game, change score, reset, new game, finish) | Any logged-in user of the club |
 | Price quote, list pricing rules | Any logged-in user of the club |
+| List or read packages | Any logged-in user of the club |
+| Create, change or deactivate a package | Manager or admin |
 | Void a line | Manager or admin |
 | List, assign or ignore bank transactions, list pending transfer lines | Manager or admin |
 | Save, correct or turn off the club's bank account, read its history, upload a QR image | Manager or admin |
@@ -609,13 +691,23 @@ interface ActiveTable {              // GET /tables/active (only tables being pl
   hourly_rate: Money;
   current_table_fee: Money;          // running estimate, for display only
   current_product_fee: Money;
-  current_total: Money;
+  ends_at: ISODate | null;           // timed play only
+  remaining_seconds: number | null;  // negative once past ends_at; null for open play
+  is_overtime: boolean;              // flag only: the server never stops a session by itself
+  package_name: string | null;       // session started with a package
+  overtime_minutes: number | null;   // minutes beyond the package so far
+  needs_billing_review: boolean;     // controller asked for a package the server could not apply
+  requested_package_id: number | null;
+  billing_review_reason: string | null;
+  current_discount: Money;           // 0 when there is no discount
+  current_total: Money;              // table fee + products - discount
 }
 
 interface StartSessionResponse {     // POST /tables/{id}/start
   session_id: number;
   table_id: number;
   start_time: ISODate;
+  ends_at: ISODate | null;           // null for open play
   opened_by: string;
 }
 
@@ -699,6 +791,28 @@ interface PricingRuleRequest {       // POST (all needed fields) and PUT (any fi
   priority?: number;
   is_active?: boolean;
 }
+interface PackageItem {
+  product_id: number;
+  product_name: string | null;
+  included_quantity: number;         // units given free
+}
+interface Package {                  // GET /billiard/packages, GET/PUT/DELETE /billiard/packages/{id}
+  id: number;
+  name: string;                      // unique per club
+  duration_minutes: number;          // 1 to 1440
+  price: Money;                      // covers table time only
+  is_active: boolean;
+  items: PackageItem[];
+  created_at: ISODate | null;
+}
+interface PackageRequest {           // POST (all of name, duration_minutes, price); PUT (all optional)
+  name: string;
+  duration_minutes: number;
+  price: Money;
+  items?: { product_id: number; included_quantity: number }[];   // PUT: a list REPLACES, omit to keep
+  is_active?: boolean;
+}
+
 interface PricingQuote {             // GET /billiard/pricing-rules/quote
   table_id: number;
   at: ISODate;
@@ -708,7 +822,12 @@ interface PricingQuote {             // GET /billiard/pricing-rules/quote
   rule_type: string;
   hourly_rate: Money;
   params: Record<string, unknown>;
-  fee: Money;
+  package_id: number | null;         // only when the request had package_id
+  package_name: string | null;
+  package_price: Money | null;
+  package_minutes: number | null;
+  overtime_minutes: number | null;
+  fee: Money;                        // table time only (package price + overtime with a package)
 }
 
 interface TableUsageRow {
@@ -720,6 +839,7 @@ interface TableUsageRow {
   product_revenue: Money;            // paid sessions only
   total_revenue: Money;              // paid sessions only
   unpaid_total: Money;               // stopped but not yet paid
+  discount_total: Money;             // discounts on paid sessions; table_revenue + product_revenue - discount_total = total_revenue
 }
 interface TableUsageReport {         // GET /reports/tables/usage
   period_start: ISODate | null;
@@ -741,6 +861,9 @@ interface ControllerDevice {         // GET /billiard/controller/status
   firmware_version: string | null;
   last_seen: ISODate | null;
   last_applied_seq: number;          // highest contiguous device event the server applied
+  last_error: string | null;         // latest device_error, "code: message"
+  last_error_at: ISODate | null;     // when the server received it
+  status_changed_at: ISODate | null; // last online/offline change recorded by the server
 }
 
 interface HydroCandidate {           // GET /billiard/controller/hydro-candidates
@@ -763,6 +886,10 @@ interface RegisterControllerResponse extends ControllerDevice {
 ### Billiard bill
 
 ```ts
+interface AddItemResponse extends SessionItem {   // POST /sessions/{id}/items
+  lines: SessionItem[];              // every line this call created: one, or two (free first, then paid)
+}
+
 interface SessionItem {
   id: number;
   product_id: number | null;
@@ -771,23 +898,58 @@ interface SessionItem {
   quantity: number;
   unit_price: Money;
   total_price: Money;
+  from_package: boolean;             // free units included by the package (unit_price 0)
 }
+
+interface BillSummary {              // inside billing_review_audit
+  total_table_fee: Money; total_product_fee: Money; discount: Money; grand_total: Money; free_units: number;
+  package: { package_id: number; name: string; price: Money; duration_minutes: number } | null;
+}
+interface BillingReviewItem {        // GET /sessions/billing-review
+  session_id: number; table_id: number; table_name: string; status: string; start_time: ISODate;
+  requested_package_id: number | null; reason: string | null; grand_total: Money;
+}
+type BillingReviewRequest =          // POST /sessions/{id}/billing-review
+  | { action: "assign_package"; package_id: number }
+  | { action: "confirm_normal_pricing"; note: string };   // note: 3 to 255 characters
 
 interface Bill {                     // GET /sessions/{id}, /stop, and every /pay... response
   session_id: number;
   table_id: number;
   table_name: string;
   currency: string;                  // "VND"
+  status: "active" | "completed" | "cancelled";
   start_time: ISODate;
+  ends_at: ISODate | null;           // timed play countdown target
   end_time: ISODate | null;
   duration_minutes: number | null;
   hourly_rate: Money;
   billing_policy: string;            // per_minute | hourly | block | minimum_hour (old bills: rounded_hour)
   pricing_rule_name: string | null;
   pricing_params: Record<string, unknown>;
+  package_name: string | null;       // session started with a package
+  package_price: Money | null;
+  package_minutes: number | null;
+  overtime_minutes: number | null;   // beyond the package, billed by the rule; null until stopped
+  needs_billing_review: boolean;     // true: payment is blocked until resolved
+  requested_package_id: number | null;   // what the controller asked for (history, never overwritten)
+  billing_review_reason: string | null;
+  billing_review_resolution: "assign_package" | "confirm_normal_pricing" | null;
+  billing_review_note: string | null;
+  billing_reviewed_by: string | null;
+  billing_reviewed_at: ISODate | null;
+  billing_review_audit: {            // set once the review is resolved; null before
+    action: "assign_package" | "confirm_normal_pricing"; resolver_roles: string[];
+    requested_package_id: number | null; reason: string | null;
+    before: BillSummary; after: BillSummary;
+  } | null;
   total_table_fee: Money;
   total_product_fee: Money;
-  grand_total: Money;
+  discount: Money;                   // amount taken off (table fee + products); 0 = none
+  discount_percent: Money | null;    // set when it was given as a percent
+  discount_reason: string | null;
+  discounted_by: string | null;
+  grand_total: Money;                // table fee + products - discount
   items: SessionItem[];
   payment_state: PaymentState;
   payment_method: BillPaymentMethod | null;
@@ -799,6 +961,9 @@ interface Bill {                     // GET /sessions/{id}, /stop, and every /pa
   opened_by: string | null;          // null when the table controller started the session
   stopped_by: string | null;         // null when the table controller stopped it
   paid_by: string | null;            // null = confirmed by the bank feed (or not paid)
+  cancelled_at: ISODate | null;      // only when status = "cancelled"
+  cancelled_by: string | null;
+  cancel_reason: string | null;
 }
 
 interface PayResponse extends Bill {  // POST /sessions/{id}/pay
@@ -916,7 +1081,7 @@ interface CloseShiftRequest { counted_cash: number; note?: string }       // >= 
 ```ts
 interface BankAccount {              // GET /payments/bank-accounts/current (or null)
   id: number;
-  client_id: number;
+  client_id: string;                 // UUID string
   bank_bin: string;                  // 6 digits
   bank_code: string | null;          // e.g. "VCB"
   account_no: string;
@@ -1047,9 +1212,13 @@ export async function login(username: string, password: string) {
 export const api = {
   tables:       () => request<Table[]>("GET", "/tables"),
   activeTables: () => request<ActiveTable[]>("GET", "/tables/active"),
-  startTable:   (tableId: number) => request<StartSessionResponse>("POST", `/tables/${tableId}/start`),
+  startTable:   (tableId: number, opts?: { planned_minutes?: number; package_id?: number }) =>   // not both
+    request<StartSessionResponse>("POST", `/tables/${tableId}/start`, opts),
+  extendSession: (id: number, minutes: number) => request<Bill>("POST", `/sessions/${id}/extend`, { minutes }),
   products:     () => request<Product[]>("GET", "/products"),
-  addItem:      (id: number, b: AddItemRequest) => request<SessionItem>("POST", `/sessions/${id}/items`, b),
+  addItem:      (id: number, b: AddItemRequest) => request<AddItemResponse>("POST", `/sessions/${id}/items`, b),
+  billingReviews: () => request<BillingReviewItem[]>("GET", "/sessions/billing-review"),
+  resolveBillingReview: (id: number, b: BillingReviewRequest) => request<Bill>("POST", `/sessions/${id}/billing-review`, b),
 
   bill:  (id: number) => request<Bill>("GET", `/sessions/${id}`),
   stop:  (id: number) => request<Bill>("POST", `/sessions/${id}/stop`),
@@ -1083,9 +1252,14 @@ export const api = {
   finishGame:  (gameId: number) => request<Game>("POST", `/games/${gameId}/finish`),
 
   pricingRules: () => request<PricingRule[]>("GET", "/billiard/pricing-rules"),
-  quote: (tableId: number, minutes: number, at?: string) =>
-    request<PricingQuote>("GET", `/billiard/pricing-rules/quote?table_id=${tableId}&minutes=${minutes}${at ? `&at=${encodeURIComponent(at)}` : ""}`),
+  quote: (tableId: number, minutes: number, at?: string, packageId?: number) =>
+    request<PricingQuote>("GET", `/billiard/pricing-rules/quote?table_id=${tableId}&minutes=${minutes}${at ? `&at=${encodeURIComponent(at)}` : ""}${packageId ? `&package_id=${packageId}` : ""}`),
   createRule: (b: PricingRuleRequest) => request<PricingRule>("POST", "/billiard/pricing-rules", b),             // manager
+  packages: (includeInactive = false) => request<Package[]>("GET", `/billiard/packages${includeInactive ? "?include_inactive=true" : ""}`),
+  package: (id: number) => request<Package>("GET", `/billiard/packages/${id}`),
+  createPackage: (b: PackageRequest) => request<Package>("POST", "/billiard/packages", b),                          // manager
+  updatePackage: (id: number, b: Partial<PackageRequest>) => request<Package>("PUT", `/billiard/packages/${id}`, b),   // manager
+  deactivatePackage: (id: number) => request<Package>("DELETE", `/billiard/packages/${id}`),                         // manager
   updateRule: (id: number, b: Partial<PricingRuleRequest>) => request<PricingRule>("PUT", `/billiard/pricing-rules/${id}`, b),  // manager
   createTable: (b: CreateTableRequest) => request<Table>("POST", "/tables", b),                                  // manager
   updateTable: (id: number, b: UpdateTableRequest) => request<Table>("PATCH", `/tables/${id}`, b),               // manager
@@ -1189,6 +1363,46 @@ await api.confirmCard(42);
 ## Polling, errors and edge cases
 
 A transfer can be confirmed by the bank feed (or cancelled by the server) at any moment, so the transfer-waiting screen must refresh itself. Every other failure should reload the bill and redraw it.
+
+### Live updates (WebSocket)
+
+Open one socket after login: `wss://<host>/ws/billiard?token=<JWT>`. The messages say **what** changed, never the data, so refetch and redraw:
+
+```ts
+type RealtimeMessage =
+  | { type: "ready"; client_id: string; ping_seconds: number }
+  | { type: "ping" }
+  | { type: "table.changed"; table_id: number; version: number }
+  | { type: "session.changed"; session_id: number; table_id: number }
+  | { type: "game.changed"; game_id: number; session_id: number }
+  | { type: "device.status"; device_id: string; status: "online" | "offline" };
+
+export function connectLive(onChange: (m: RealtimeMessage) => void, onState: (live: boolean) => void) {
+  let ws: WebSocket | null = null, retry = 0, closed = false, timer: number | undefined;
+  const open = () => {
+    ws = new WebSocket(`${WS_BASE}/ws/billiard?token=${encodeURIComponent(token)}`);
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data) as RealtimeMessage;
+      if (m.type === "ready") { retry = 0; onState(true); onChange(m); return; }   // refetch once: you may have missed some
+      if (m.type !== "ping") onChange(m);                                          // unknown types: ignore
+    };
+    ws.onclose = (e) => {
+      onState(false);                                                              // use the slow poll while down
+      if (closed || e.code === 1008) return;                                       // 1008: bad token, log in again
+      timer = window.setTimeout(open, Math.min(30000, 1000 * 2 ** retry++));       // 1 s, 2 s, 4 s ... 30 s
+    };
+  };
+  open();
+  return () => { closed = true; clearTimeout(timer); ws?.close(); };
+}
+```
+
+- **Refetch, do not patch.** One message can stand for several changes, and the same change may be announced twice. On `table.changed` or `session.changed` call `GET /tables/active`; on `session.changed` also reload the open bill; on `game.changed` reload the scoreboard; on `device.status` reload `GET /billiard/controller/status`. Group bursts: wait about 200 ms and refetch once.
+- **Reconnect and catch up.** After every `ready` (first connect or reconnect) refetch the board once, because messages sent while the socket was down are not replayed.
+- **Keep the fallback.** While the socket is down, poll `GET /tables/active` about every 10 seconds; while it is up, a slow poll (30 seconds) is enough as a safety net. A socket can die without telling the browser, which is what the server's `ping` is for: if no message (not even a ping) arrives for about 70 seconds, close and reconnect.
+- **Close code 1008** means the token is missing, invalid or the user cannot listen to that club: go back to login, do not retry in a loop.
+- **Only your club.** The server decides the room from the token. A super admin may add `&client_id=<club>`.
+- **Several server workers.** The server pushes only to sockets of the same process, so a POS may miss a message made in another worker. The polling fallback covers it.
 
 ### Poll a pending bill
 
@@ -1330,14 +1544,15 @@ It answers `{"success": true}` even when the transfer is not matched, so check t
 - No endpoint says whether Stripe is configured, so the Card button has to be switched on in the frontend.
 - No endpoint says whether the club's bank account is set before a transfer is started: a missing account shows up as a transfer line with no QR. Call `GET /payments/bank-accounts/current` on the pay screen if you want to warn the cashier first.
 - No endpoint says whether manual confirmation needs a note or a manager, so the Received button has to react to the `403` and `422` responses.
-- No WebSocket yet: the board and the scoreboard have to poll. Real-time updates are on the backend roadmap.
-- A deactivated table cannot be reactivated. Reserve/maintenance/release are now covered by the roadmap contract below; the backend deployment must include their lifecycle implementation.
+- The WebSocket only says *what* changed; it carries no data. Always refetch, and keep the fallback poll: a socket can drop silently and the server runs the sockets of one process only.
+- A deactivated table cannot be reactivated.
+- Packages can list any active product, because `GET /products` and the product catalogue are not scoped to the club (see the first point).
 
 Fixed since Oct 24 (kept here so old notes make sense): `GET /auth/me` now returns `roles`, `POST /payments/` and `PATCH /payments/{id}` are admin only, `GET /payments/bank-feed/pending-lines` lists the waiting transfer lines, and stale transfer lines are cancelled automatically.
 
 ## Backend roadmap extension (Nov 25)
 
-This section is the frontend contract for roadmap phases A–F. It extends the payment guide above; it does not change the existing payment lifecycle. Phases A–D are implemented in the POS UI and available once the backend migration/deployment is current. Packages (phases E/F) remain the next UI increment.
+This section is the frontend contract and status for roadmap phases A to F. The Nov 26 guide above now carries the same endpoints inside the steps and screens; the notes below keep what only the roadmap says. **Phases A to F are all implemented in the POS UI** (A to D on Nov 25, E and F on Nov 30). They need a backend with the roadmap migration and deployment.
 
 ### Phase A — table availability controls
 
@@ -1368,6 +1583,8 @@ Never offer cancellation after Stop or after any payment action. That is a payme
 
 The backend stores the applied monetary amount, clamps it to the bill subtotal, and returns `discount`, `discount_percent`, `discount_reason`, `discounted_by`, and recalculated totals. `discount` is the amount currently applied, not necessarily the amount originally requested: when an active session has no table fee or items yet, a saved fixed/percent discount correctly returns `discount: "0"` and begins applying as soon as there is a subtotal. `discount_percent` identifies a percentage discount; the backend does not currently expose the original fixed amount in the Bill response, so the frontend must not invent a persistent fixed-discount label after reload. A non-zero discount needs a 3–255 character reason. Sending `{ "amount": 0 }` removes it and does not require a reason. Discounts are manager/admin only; they are allowed while active or stopped and unpaid, but are refused after a payment order is created. For a percentage set during play, the backend recalculates it whenever the subtotal changes and at Stop; always replace local bill state with the response.
 
+**Removing a discount:** enter amount `0` (percent empty) and press "Remove discount". The request is `{ "amount": 0 }` with no reason. A percent of 0 is not accepted by the form; use amount 0 to remove either kind. Any non-zero amount or percent still needs a 3 to 255 character reason, and amount and percent together are blocked in the form (the server would answer `422`).
+
 The live table total already includes `discount` when the backend supplies it. On a bill, show the discount as a negative line between the product subtotal and grand total. Do not calculate or persist discounts in the browser.
 
 ### Discount-aware usage report
@@ -1384,13 +1601,26 @@ table_revenue + product_revenue - discount_total = total_revenue
 
 `POST /tables/{id}/start` can now receive an optional `{ "planned_minutes": 60 }` body. `POST /sessions/{id}/extend` accepts `{ "minutes": 30 }`, where a request value must be 1–480. The backend returns `ends_at`; active-table responses additionally expose `remaining_seconds` and `is_overtime`.
 
-Timed play is a countdown, not automatic stopping or a prepaid price: actual start/stop times still decide billing. Show a countdown while `remaining_seconds >= 0`, an overtime warning afterwards, and make extension manager/admin-only. The current POS supplies a manager `+30 min` shortcut. A planned-duration selector belongs alongside package selection in the next POS iteration.
+Timed play is a countdown, not automatic stopping or a prepaid price: actual start/stop times still decide billing. Show a countdown while `remaining_seconds >= 0`, an overtime warning afterwards, and make extension manager/admin-only. The POS has a manager `+30 min` shortcut, and the Start picker (open play, timed play or package) sends `planned_minutes` for timed play. The board tile and the session page both show the countdown or the overtime warning.
 
-### Phase E/F — package catalogue and package starts (next UI increment)
+### Phase E/F — package catalogue and package starts (implemented Nov 30)
 
-The backend contract introduces `GET/POST /billiard/packages`, `GET/PUT/DELETE /billiard/packages/{id}`. Delete deactivates the package; it never deletes history. A start request may include `{ "package_id": 12 }` (and may also include `planned_minutes`).
+The backend contract is `GET/POST /billiard/packages` and `GET/PUT/DELETE /billiard/packages/{id}`. Delete deactivates the package; it never deletes history, and `PUT {"is_active": true}` reactivates it. A start request may include `{ "package_id": 12 }`. The guide's Step 4 says never to send `package_id` together with `planned_minutes` (`422`); the picker sends only the mode that was chosen.
 
-Package sessions return a frozen package snapshot and bill fields such as `package_name`, `package_price`, `package_minutes`, and `overtime_minutes`. Included products appear as zero-priced item lines up to their included quantity. Do not re-price existing lines when a package is edited. The dedicated package-management and package-picker screens are deliberately the next step, after the CRUD endpoints have landed and their OpenAPI schema has been generated.
+Package sessions return a frozen package snapshot and bill fields `package_name`, `package_price`, `package_minutes` and `overtime_minutes`. Included products appear as zero-priced item lines (`from_package`) up to their included quantity; one `POST /items` can create a free line and a paid one. Existing lines are never re-priced when a package is edited.
+
+| Piece | Where |
+| --- | --- |
+| Package list, create, edit, deactivate, reactivate (manager) | `PackagesPage`, `PackageCard`, `PackageFormModal`, `usePackages` |
+| Picker on Start (open play, timed play, package) | `StartSessionModal`, opened from `TablesPage` |
+| Package lines and "Included" items on the bill, package name and extra minutes on the tile, package on the receipt | `BillView`, `TableCard`, `utils/receipt.ts` |
+| Quote with `package_id` | `PricingQuotePanel` |
+
+Error handling on package calls: `409` name already used in this club (shown on the name field; inactive packages keep their name), `400` a product is missing or inactive (the menu is reloaded and the message shown), `422` a bad value, `403` "Only admins and managers can change packages.", `400` / `404` on start with a package (the package list is reloaded and the picker drops the missing one).
+
+### Billing review (from the Nov 26 guide)
+
+A table started from the controller with a package the server cannot apply opens the session and is flagged. The board tile shows a warning badge and the reason for every user. Users with `billiard.billing_review.view` also get the "Needs billing review" list (refetched on `session.changed` and every 12 s) with a counter. The bill hides Pay and shows Resolve to users with `billiard.billing_review.resolve`; the other users see "Please call a manager". Resolve either assigns a package or confirms normal pricing with a note of 3 to 255 characters. After resolving, the bill shows who decided, when, and the note; `requested_package_id` stays visible as history.
 
 ### Added acceptance checks
 
@@ -1402,3 +1632,18 @@ Package sessions return a frozen package snapshot and bill fields such as `packa
 | 53 | Try cancelling a stopped/paid session or without a reason | `409`/`422`; retain and refresh the displayed bill |
 | 54 | Apply an amount discount and a percent discount | Returned `grand_total` changes; both fields together are rejected with `422` |
 | 55 | Extend a timed active session | `ends_at` advances; completed/cancelled sessions return `409` |
+| 56 | Start a table with a package from the picker | The tile shows the package name and a countdown to `ends_at`; the bill shows the package name, minutes and price; the request has `package_id` and no `planned_minutes` |
+| 57 | Add an included product with more units than the package includes | The bill shows a free "Included" line (price 0) and a paid line for the rest |
+| 58 | Deactivate a package in another browser, then start with it | `400`/`404` is shown, the package list reloads and the package is gone from the picker |
+| 59 | Choose timed play and pick 90 minutes | The request has `planned_minutes: 90` and no `package_id`; the countdown shows; the table does not stop by itself |
+| 60 | Create a package with a name already used, then edit only its price | The first shows `409` on the name field; the edit sends only `price` and no `items` |
+| 61 | Deactivate a package, then reactivate it | The card is greyed with Reactivate; after Reactivate it is active again and is offered in the picker |
+| 62 | A controller starts a table with a package the server cannot apply | Every user sees the badge and reason on the tile; a user without the view permission sees no list; Pay is hidden on the bill |
+| 63 | As a permitted user, resolve it with "Assign a package", then with "Confirm normal pricing" on another one | The first redraws the bill with the package; the second needs a note of at least 3 characters and leaves amounts unchanged; Pay returns; the audit line shows who and when |
+| 64 | Resolve as a cashier without the permission | Resolve is not shown. If forced, the `403` shows "Only a manager can do this." and the review stays pending |
+| 65 | Open the board, then stop the network for the socket only | Within one minute the board falls back to a 10 s poll; when the socket returns, one refetch catches up and the poll slows to 30 s |
+| 66 | Change a table from another browser while this board is open | The board updates within about a second without a manual refresh |
+| 67 | Open the price preview and choose a package | The result shows the package name, minutes, price and any extra time |
+| 68 | Take a controller offline for over 90 seconds, then trigger a device error | The controller card shows "Offline since ..." and the latest fault with its time |
+| 69 | Print the bill of a discounted package session | The receipt shows the package line, the discount line, and a total that adds up |
+| 70 | Apply a 10% discount, then open Discount again, type amount `0` with no reason and press "Remove discount" | The request is `{ "amount": 0 }`; the bill returns with `discount` 0 and the discount line disappears. A non-zero amount with no reason still shows "Discount reason is required." |

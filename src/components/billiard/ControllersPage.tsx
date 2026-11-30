@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { IconArrowLeft, IconPlus, IconRefresh, IconServer } from '@tabler/icons-react';
+import { IconAlertTriangle, IconArrowLeft, IconPlus, IconRefresh, IconServer } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Badge from '../common/Badge';
@@ -85,9 +85,21 @@ const ControllersPage: React.FC = () => {
               </div>
               <dl className="space-y-2 border-t border-gray-200 pt-3 text-xs dark:border-white/5">
                 <div className="flex justify-between gap-4"><dt className="text-gray-500 dark:text-gray-400">Firmware</dt><dd className="text-right text-gray-800 dark:text-gray-200">{controller.firmware_version || '—'}</dd></div>
+                {controller.status === 'offline' && controller.status_changed_at && (
+                  <div className="flex justify-between gap-4"><dt className="text-gray-500 dark:text-gray-400">Offline since</dt><dd className="text-right font-medium text-amber-700 dark:text-amber-300">{formatDateTime(controller.status_changed_at)}</dd></div>
+                )}
                 <div className="flex justify-between gap-4"><dt className="text-gray-500 dark:text-gray-400">Last seen</dt><dd className="text-right text-gray-800 dark:text-gray-200">{formatDateTime(controller.last_seen)}</dd></div>
                 <div className="flex justify-between gap-4"><dt className="text-gray-500 dark:text-gray-400">Synced event</dt><dd className="text-right font-medium text-gray-800 dark:text-gray-200">#{controller.last_applied_seq}</dd></div>
               </dl>
+              {controller.last_error && (
+                <div role="alert" className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                  <IconAlertTriangle size={14} className="mt-0.5 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="break-words">{controller.last_error}</p>
+                    {controller.last_error_at && <p className="text-[0.625rem] opacity-80">{formatDateTime(controller.last_error_at)}</p>}
+                  </div>
+                </div>
+              )}
             </article>
           ))}
         </div>

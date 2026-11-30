@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { billiardService } from '../services/billiard_service';
 import { billiardErrorMessage } from '../utils/billiard';
+import { useLiveRefetch } from './useBilliardLive';
 import type { BilliardController } from '../models/interfaces/Billiard';
 
 /** Polls GET /billiard/controller/status (every 30s by default; keep it within 30-60s). */
@@ -19,6 +20,9 @@ export function useBilliardControllers(pollMs = 30000) {
       setLoading(false);
     }
   }, []);
+
+  // device.status says a controller went online/offline: reload the status list (the poll stays as fallback).
+  useLiveRefetch(refetch, (m) => m.type === 'device.status');
 
   useEffect(() => {
     refetch();

@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
-import { IconAlertCircle, IconArrowLeft, IconClockPlus, IconDiscount2, IconPlus, IconPrinter, IconX } from '@tabler/icons-react';
+import { IconAlertCircle, IconAlertTriangle, IconArrowLeft, IconClockPlus, IconDiscount2, IconPlus, IconPrinter, IconX } from '@tabler/icons-react';
 import BilliardThumbnailImg from '../../assets/images/billiard_table.jpg'
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
@@ -14,6 +14,7 @@ import { useGames } from '../../hooks/useGames';
 import { useActiveTables } from '../../hooks/useActiveTables';
 import { useNow } from '../../hooks/useNow';
 import DiscountModal from './components/DiscountModal';
+import ResolveBillingReviewModal from './components/ResolveBillingReviewModal';
 import StartStopButtons from './components/StartStopButtons';
 import AddItemModal from './components/AddItemModal';
 import GamesPanel from './components/GamesPanel';
@@ -25,6 +26,7 @@ import PaymentLines from './components/PaymentLines';
 import PaymentHistory from './components/PaymentHistory';
 import { STRIPE_ENABLED } from '../../config/constants';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { useCurrentShift } from '../../hooks/useShifts';
 import { parseUtc } from '../../utils/formatters';
 import { formatElapsed, getBillState, getWaitingTransferLine, isAwaitingCard } from '../../utils/billiard';
@@ -42,6 +44,8 @@ const SessionPage: React.FC = () => {
   const state = bill ? getBillState(bill) : null;
   const waitingLine = bill ? getWaitingTransferLine(bill) : null;
   const canVoid = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  // Resolve needs `billiard.billing_review.resolve`; other users are told to call a manager (a 403 is handled too).
+  const canResolve = useHasPermission('billiard.billing_review.resolve');
   const canAdjustDiscount = !!bill && canVoid && (state === 'active' || state === 'stopped') && !(bill.payments?.length);
   const gamesApi = useGames(id, { enabled: state === 'active' });
   const now = useNow(1000, state === 'active');
@@ -52,6 +56,7 @@ const SessionPage: React.FC = () => {
   const [printOpen, setPrintOpen] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [discountOpen, setDiscountOpen] = useState(false);
+  const [resolveOpen, setResolveOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState('');
   const { current: openShift, checked: shiftChecked } = useCurrentShift(payOpen);
 
@@ -82,6 +87,8 @@ const SessionPage: React.FC = () => {
     );
   }
 
+  // A controller asked for a package the server could not apply: payment returns 409 until it is resolved.
+  const reviewPending = !!bill.needs_billing_review && state !== 'cancelled';
   const live = bySessionId.get(id);
   const elapsed = Math.max(0, Math.floor((now - parseUtc(bill.start_time)) / 1000));
   const remainingSeconds = bill.ends_at
@@ -190,6 +197,41 @@ const SessionPage: React.FC = () => {
         />
       )}
 
+      {reviewPending && (
+        <div
+          role="alert"
+          className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-start gap-2">
+              <IconAlertTriangle size={20} className="mt-0.5 shrink-0" />
+              <div>
+                <p className="font-medium">{t('billiard_tables.review.title', { defaultValue: 'Needs billing review' })}</p>
+                <p className="text-xs">
+                  {bill.billing_review_reason ??
+                    t('billiard_tables.review.default_reason', { defaultValue: 'The requested package could not be applied.' })}
+                  {bill.requested_package_id != null ? ` · requested package #${bill.requested_package_id}` : ''}
+                </p>
+                <p className="mt-1 text-xs">
+                  {canResolve
+                    ? t('billiard_tables.review.payment_blocked', { defaultValue: 'Payment is blocked until this is resolved.' })
+                    : t('billiard_tables.review.call_manager', { defaultValue: 'Payment is blocked. Please call a manager to resolve this.' })}
+                </p>
+              </div>
+            </div>
+            {canResolve && (
+              <Button
+                label={t('billiard_tables.review.resolve', { defaultValue: 'Resolve' })}
+                variant="secondary"
+                rounded="lg"
+                disabled={busy}
+                onClick={() => setResolveOpen(true)}
+              />
+            )}
+          </div>
+        </div>
+      )}
+
       <BillView
         bill={bill}
         overrides={
@@ -216,7 +258,9 @@ const SessionPage: React.FC = () => {
               icon={<IconDiscount2 size={16} />} iconPosition="left"
               onClick={() => setDiscountOpen(true)} />
           )}
-          <Button label={t("btn.pay")} rounded="lg" disabled={busy} onClick={() => setPayOpen(true)} />
+          {!reviewPending && (
+            <Button label={t("btn.pay")} rounded="lg" disabled={busy} onClick={() => setPayOpen(true)} />
+          )}
         </div>
       )}
       {/* pending + waiting transfer line -> screen 2 (polled by useSession) */}
@@ -256,7 +300,9 @@ const SessionPage: React.FC = () => {
                 if (res) setAlert({ type: 'success', message: 'Payment recorded.' });
               }} />
           ) : (
-            <Button label={t("btn.pay")} rounded="lg" disabled={busy} onClick={() => setPayOpen(true)} />
+            !reviewPending && (
+              <Button label={t("btn.pay")} rounded="lg" disabled={busy} onClick={() => setPayOpen(true)} />
+            )
           )}
         </div>
       )}
@@ -336,8 +382,20 @@ const SessionPage: React.FC = () => {
         onSubmit={actions.setDiscount}
       />
 
+      <ResolveBillingReviewModal
+        isOpen={resolveOpen && canResolve}
+        onClose={() => setResolveOpen(false)}
+        bill={bill}
+        busy={busy}
+        onSubmit={async (payload) => {
+          const res = await actions.resolveReview(payload);
+          if (res) refetchLive();
+          return res;
+        }}
+      />
+
       <PayModal
-        isOpen={payOpen}
+        isOpen={payOpen && !reviewPending}
         onClose={() => setPayOpen(false)}
         bill={bill}
         busy={busy}

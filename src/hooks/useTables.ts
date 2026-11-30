@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { billiardService } from '../services/billiard_service';
 import { useAlert } from '../contexts/alertContext';
 import { billiardErrorMessage, getStatus } from '../utils/billiard';
+import { useLiveRefetch } from './useBilliardLive';
 import type { BilliardTable, SessionStart, StartTablePayload, TableCreate, TableStatusAction, TableUpdate } from '../models/interfaces/Billiard';
 
 export type CreateTableError = { status?: number; message: string };
@@ -36,6 +37,9 @@ export function useTables() {
   useEffect(() => {
     fetchTables();
   }, [fetchTables]);
+
+  // A table was reserved, released, started or stopped elsewhere: reload the list.
+  useLiveRefetch(fetchTables, (m) => m.type === 'table.changed' || m.type === 'session.changed');
 
   const createTable = async (data: TableCreate): Promise<true | CreateTableError> => {
     if (guard.current) return { message: '' };

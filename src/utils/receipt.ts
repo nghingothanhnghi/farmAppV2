@@ -40,6 +40,24 @@ export function buildReceiptHtml(bill: BillResponse, t: TFunction, shopName = 'B
       : '';
 
 
+  // Package snapshot (the package price covers table time only; extra time is billed by the rule).
+  const packageHtml = bill.package_name
+    ? `<div class="muted">
+      ${esc(t('billiard_tables.receipt.package', { defaultValue: 'Package' }))}: ${esc(bill.package_name)}${
+        bill.package_minutes != null ? ` (${esc(formatDuration(bill.package_minutes))})` : ''
+      }${bill.package_price != null ? ` · ${esc(formatMoneyString(bill.package_price, c))}` : ''}<br>
+      ${
+        Number(bill.overtime_minutes ?? 0) > 0
+          ? `${esc(t('billiard_tables.receipt.overtime', { defaultValue: 'Extra time' }))}: ${esc(formatDuration(Number(bill.overtime_minutes)))}<br>`
+          : ''
+      }</div>`
+    : '';
+
+  const discountRow =
+    Number(bill.discount ?? 0) > 0
+      ? `<tr><td>${esc(t('billiard_tables.receipt.discount', { defaultValue: 'Discount' }))}</td><td class="r">−${esc(formatMoneyString(bill.discount, c))}</td></tr>`
+      : '';
+
   const rows = bill.items
     .map(
       (it) => `
@@ -79,6 +97,7 @@ export function buildReceiptHtml(bill: BillResponse, t: TFunction, shopName = 'B
     }
   </div>
   ${pricingHtml}
+  ${packageHtml}
   <hr>
   <table>
     <tr><td>${esc(t('billiard_tables.receipt.tableFee'))}</td><td class="r">${esc(formatMoneyString(bill.total_table_fee, c))}</td></tr>
@@ -87,6 +106,7 @@ export function buildReceiptHtml(bill: BillResponse, t: TFunction, shopName = 'B
   <hr>
   <table>
     <tr><td>${esc(t('billiard_tables.receipt.products'))}</td><td class="r">${esc(formatMoneyString(bill.total_product_fee, c))}</td></tr>
+    ${discountRow}
     <tr class="total"><td>${esc(t('billiard_tables.receipt.total'))}</td><td class="r">${esc(formatMoneyString(bill.grand_total, c))}</td></tr>
     ${state === 'paid' && bill.payment_method
       ? `<tr><td>${esc(t('billiard_tables.receipt.paidBy'))}</td><td class="r">${esc(bill.payment_method.replace('_', ' '))}</td></tr>` : ''}
