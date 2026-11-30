@@ -2,6 +2,68 @@
 
 Updated Nov 30, 2026 · synchronized with the backend guide (including "What changed since Nov 26") and the Nov 25 roadmap
 
+## Done / Not yet tracker
+
+**Rule for this guide:** every item is marked only **Done** or **Not yet**. "Done" means the code is merged in farmAppV2 and `tsc -b` and eslint pass. It does not mean tested against a live backend; that is a separate item at the bottom. When something ships, change its mark to Done and add the date. Do not add other labels.
+
+Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "What changed since ..." table) and the backend `ROADMAP_PLAN.md` ("Billiard Roadmap: Implementation Plan", items P0 and A to K, plus its "Follow-up"). Both were compared with the code on Nov 30, 2026, after the roadmap pull request was merged. P0 (a backend refactor) has no POS screen and is not listed. The plan's own "built" marks (H and I) match what the POS uses.
+
+### Backend guide
+
+| Backend change | Mark | Date / note |
+| --- | --- | --- |
+| WebSocket `WS /ws/billiard` (one shared socket, grouped refetch, fallback poll) | Done | Nov 30 |
+| Billing review: role-based list and Resolve, Pay lock, badge for everyone | Done | Nov 30 |
+| Controller package that cannot be applied: board and bill review fields | Done | Nov 30 |
+| `POST /items` returns `lines` | Done | Nov 30. The bill is still reloaded on purpose |
+| `minimum_hour` overtime on a package | Done | Server totals, nothing to build |
+| Package endpoints and manager screen 12 | Done | Nov 30 |
+| Start a session with a package, package fields on bill, board, receipt and quote | Done | Nov 30 |
+| `status_version` / `expected_version` (controller device calls) | Done | Not a POS screen: device-only, nothing to build |
+| Bank account set-up (screen 11), QR from the club account, `bank_code` never required | Done | Nov 23 |
+| Bank account errors `413`, `501`, `409` | Done | Nov 23 |
+| `PATCH` and `DELETE /tables/{id}`, active-only board | Done | |
+| Manual Received: optional note, `403` and `422` handled | Done | Nov 23 |
+| Controller card: `status_changed_at`, `last_error`, `last_error_at` | Done | Nov 30 |
+| Controller admin screen: status, hydro candidates, register | Done | |
+| Audit event `line_expired` | Done | Nov 23 |
+| Corrected error messages (`Table is playing`, games in a stopped session) | Done | The server `detail` is shown as it comes |
+| `GET /auth/me` roles, manager-only buttons | Done | |
+| Bank inbox paging | Done | |
+| Scoreboard, pricing rules and quote, table usage report, table creation | Done | |
+| Card (Stripe) payment form | Not yet | No Stripe SDK or component is plugged in. The Card button is gated by `VITE_STRIPE_ENABLED` |
+
+### Roadmap (`ROADMAP_PLAN.md`)
+
+| Item | Mark | Date / note |
+| --- | --- | --- |
+| A. Reserve, maintenance, release a table (manager only, status only, no body) | Done | Nov 25. The plan stores no reservation data, so there is no note or name field; the schema has no request body for these three calls |
+| B. Cancel an active session (manager only, reason of 3+ characters, read-only bill) | Done | Nov 25 |
+| C. Discount by amount or percent (manager only, active or stopped and unpaid) | Done | Nov 25 |
+| C. Remove a discount with `{ "amount": 0 }`, no reason | Done | Nov 30 (was blocked before) |
+| C. Usage report with `discount_total` | Done | Nov 25 |
+| D. Timed play (`planned_minutes`), countdown on tile and session, overtime flag, never auto-stops | Done | Nov 25 |
+| D. Extend with a manager `+30 min` button | Done | Nov 25 |
+| D. Extend by a free number of minutes (1 to 480, `POST /sessions/{id}/extend`) | Not yet | The call accepts any value in range, but the POS offers only `+30 min` |
+| E. Package catalogue: list, get, create, change, deactivate, reactivate (manager) | Done | Nov 30 |
+| F. Start with a package, package fields on bill, board tile and receipt, included items free, quote with `package_id` | Done | Nov 30 |
+| G. Device events `time_extend`, `table_status`, `button_press`, `device_error` | Done | Nov 30. Device-side only. The POS sees the effect through the live socket and the poll, and `device_error` on the controller card |
+| H. Offline heartbeat job: "Offline since ..." on the controller card | Done | Nov 30 |
+| I. WebSocket POS updates (`ready`, `table.changed`, `session.changed`, `game.changed`, `device.status`, ping, close code 1008) | Done | Nov 30. Single server worker for now, so the fallback poll stays |
+| J. Split bills across rate windows: bill shows segment lines | Not yet | Backend is waiting for a design decision and the schema has no `segments` field. Add the lines once the backend ships them |
+| K. RS485 firmware spec, simulator and contract tests | Not yet | Backend and firmware work, with no POS screen |
+| Follow-up: full reservations (customer name, phone, time, hold period) | Not yet | Not scheduled by the backend. It will need its own screen |
+
+### Still to do
+
+| Item | Mark | Note |
+| --- | --- | --- |
+| Test checklist, scenarios 1 to 70, on a dev backend | Not yet | Needs a dev server with the roadmap migration |
+| WebSocket against a real server | Not yet | Only tested with a fake socket |
+| Draw `billing_review_audit` | Not yet | The schema gives no keys for it. Wait for the backend to document them |
+| Move the hand-written billiard types to the generated `schema.d.ts` types | Not yet | Optional. The two match today |
+| Backend gaps (menu not scoped to the club, no Stripe or bank-account flag, no manual-confirm rule endpoint, no table reactivation) | Not yet | Backend work, listed in "Backend gaps to track" |
+
 ## Implementation status (farmAppV2)
 
 Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios plus the roadmap checks 50 to 70) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
@@ -14,7 +76,7 @@ Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc
 | Pay screen: cash, change, quick amounts, split | Screens 1, 3 | Done | `PayModal` |
 | Pay screen: "Paying to: CLUB A, ****6789" line, or a warning when no bank account is saved | Screen 1, "Backend gaps" | Done (Nov 23) | `PayModal`, `useCurrentBankAccount` |
 | Card (Stripe): hidden after cash or transfer line; switched on by `VITE_STRIPE_ENABLED` | Screen 1 | Done | `PayModal`, `config/constants.ts` |
-| Card (Stripe): the card form itself | Screen 1 | **Not done**: no Stripe SDK or component is plugged in | `SessionPage` (`StripeCheckout` prop) |
+| Card (Stripe): the card form itself | Screen 1 | **Not yet**: no Stripe SDK or component is plugged in | `SessionPage` (`StripeCheckout` prop) |
 | Transfer waiting: QR, memo, countdown, Cancel, polling | Screen 2 | Done | `TransferWaiting`, `useSession` |
 | Transfer waiting: `Pays to: <account_name>` next to the QR; no-QR notice; `bank_code` never required | Screen 2 | Done (Nov 23) | `TransferWaiting` |
 | Received: optional note box; `422` keeps the box open and marks it required; `403` shows "Ask a manager to confirm" and polling continues | Screen 2 | Done (Nov 23) | `TransferWaiting`, `useSession` (`confirmIssue`) |
@@ -46,7 +108,7 @@ Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc
 | Bank account set-up (manager): current account, QR image upload prefill, typed form, summary before save, correct name, turn off, history and events | Screen 11 | Done (Nov 23). Route `/billiard/bank-account` | `BankAccountPage`, `bankAccountService`, `useBankAccounts`, `models/interfaces/BankAccount.ts` |
 | Bank account errors: `422` keeps the typed fields, `409` account in use, `413` (size also checked in the browser first), `501` hides the upload button | Screen 11, "Error handling" | Done (Nov 23) | `BankAccountPage`, `bankAccountErrorMessage` in `utils/billiard.ts` |
 | `src/api/schema.d.ts` | Set up | Regenerated against the new backend (Nov 30): it now has the bank-account, package, billing-review routes and the new bill fields. The billiard types in `models/interfaces` are still hand-written and match it; moving them to the generated types is optional follow-up | `api/schema.d.ts`, `npm run gen:api` |
-| Test checklist (49 scenarios, then 50 to 70 below) | Test checklist | **Not done**: needs a dev backend | n/a |
+| Test checklist (49 scenarios, then 50 to 70 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
 
 ### Roadmap check against the regenerated schema (Nov 30)
 
