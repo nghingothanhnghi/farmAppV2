@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
-import { IconAlertCircle, IconAlertTriangle, IconArrowLeft, IconClockPlus, IconDiscount2, IconPlus, IconPrinter, IconX } from '@tabler/icons-react';
+import {IconClockPlay, IconAlertCircle, IconAlertTriangle, IconArrowLeft, IconClockPlus, IconDiscount2, IconPlus, IconPrinter, IconX } from '@tabler/icons-react';
 import BilliardThumbnailImg from '../../assets/images/billiard_table.jpg'
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
@@ -130,7 +130,7 @@ const SessionPage: React.FC = () => {
               <p className='text-sm text-gray-500 dark:text-gray-400'>{`· ${t('billiard_tables.cards.session_billiard.label')} #${bill.session_id}`}</p>
             </div>
           </div>
-          <div className="text-center grid grid-cols-1">
+          <div className="text-center grid grid-cols-1 space-y-2">
           <h4 className="
             number-digital 
             min-w-[200px]
@@ -142,7 +142,10 @@ const SessionPage: React.FC = () => {
           ">
             {formatElapsed(elapsed)}
           </h4>
-          <p>Elapsed Time</p>
+          <p className='text-[0.625rem] flex align-middle gap-2 justify-center text-gray-500 dark:text-gray-400'>
+            <IconClockPlay size={12}/> 
+             Elapsed Time
+          </p>
           </div>
           {remainingSeconds !== null && (
             <div className={`text-xs font-medium ${remainingSeconds < 0 ? 'text-red-600 dark:text-red-300' : 'text-gray-500 dark:text-gray-300'}`}>

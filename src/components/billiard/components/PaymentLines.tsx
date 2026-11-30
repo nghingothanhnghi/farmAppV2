@@ -43,7 +43,6 @@ const LineItem: React.FC<{
   onVoid: (line: PaymentLine) => void;
 }> = ({ line, currency, canVoid, busy, onVoid }) => {
   const { t } = useTranslation();
-  // const badge = STATUS_BADGE[line.status] ?? { label: line.status, variant: 'gray' as const };
   const statusLabel = getPaymentLineStatusLabel(line.status);
   const statusVariant = getPaymentLineStatusVariant(line.status);
 
