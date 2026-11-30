@@ -6,7 +6,7 @@ Updated Nov 30, 2026 · synchronized with the backend guide (including "What cha
 
 **Rule for this guide:** every item is marked only **Done** or **Not yet**. "Done" means the code is merged in farmAppV2 and `tsc -b` and eslint pass. It does not mean tested against a live backend; that is a separate item at the bottom. When something ships, change its mark to Done and add the date. Do not add other labels.
 
-Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "What changed since ..." table) and the Nov 25 roadmap, phases A to F. `ROADMAP_PLAN.md` from the backend repo was not available when this tracker was written (Nov 30), so anything it lists beyond phases A to F is **Not yet** checked. Merged Nov 30.
+Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "What changed since ..." table) and the backend `ROADMAP_PLAN.md` ("Billiard Roadmap: Implementation Plan", items P0 and A to K, plus its "Follow-up"). Both were compared with the code on Nov 30, 2026, after the roadmap pull request was merged. P0 (a backend refactor) has no POS screen and is not listed. The plan's own "built" marks (H and I) match what the POS uses.
 
 ### Backend guide
 
@@ -33,19 +33,26 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 | Scoreboard, pricing rules and quote, table usage report, table creation | Done | |
 | Card (Stripe) payment form | Not yet | No Stripe SDK or component is plugged in. The Card button is gated by `VITE_STRIPE_ENABLED` |
 
-### Roadmap (Nov 25)
+### Roadmap (`ROADMAP_PLAN.md`)
 
-| Phase | Mark | Date / note |
+| Item | Mark | Date / note |
 | --- | --- | --- |
-| A. Reserve, maintenance, release a table | Done | Nov 25 |
-| B. Cancel an active session (manager, reason of 3+ characters, read-only bill) | Done | Nov 25 |
-| C. Discount by amount or percent | Done | Nov 25 |
+| A. Reserve, maintenance, release a table (manager only, status only, no body) | Done | Nov 25. The plan stores no reservation data, so there is no note or name field; the schema has no request body for these three calls |
+| B. Cancel an active session (manager only, reason of 3+ characters, read-only bill) | Done | Nov 25 |
+| C. Discount by amount or percent (manager only, active or stopped and unpaid) | Done | Nov 25 |
 | C. Remove a discount with `{ "amount": 0 }`, no reason | Done | Nov 30 (was blocked before) |
-| C. Discount-aware usage report (`table_revenue`, `product_revenue`, `discount_total`) | Done | Nov 25 |
-| D. Timed play (`planned_minutes`), countdown, overtime, manager `+30 min` | Done | Nov 25 |
-| D. Extend by a free number of minutes (1 to 480) | Not yet | Only the `+30 min` shortcut exists |
-| E and F. Package catalogue and package starts | Done | Nov 30 |
-| Anything in `ROADMAP_PLAN.md` after phase F | Not yet | File not available, so not compared |
+| C. Usage report with `discount_total` | Done | Nov 25 |
+| D. Timed play (`planned_minutes`), countdown on tile and session, overtime flag, never auto-stops | Done | Nov 25 |
+| D. Extend with a manager `+30 min` button | Done | Nov 25 |
+| D. Extend by a free number of minutes (1 to 480, `POST /sessions/{id}/extend`) | Not yet | The call accepts any value in range, but the POS offers only `+30 min` |
+| E. Package catalogue: list, get, create, change, deactivate, reactivate (manager) | Done | Nov 30 |
+| F. Start with a package, package fields on bill, board tile and receipt, included items free, quote with `package_id` | Done | Nov 30 |
+| G. Device events `time_extend`, `table_status`, `button_press`, `device_error` | Done | Nov 30. Device-side only. The POS sees the effect through the live socket and the poll, and `device_error` on the controller card |
+| H. Offline heartbeat job: "Offline since ..." on the controller card | Done | Nov 30 |
+| I. WebSocket POS updates (`ready`, `table.changed`, `session.changed`, `game.changed`, `device.status`, ping, close code 1008) | Done | Nov 30. Single server worker for now, so the fallback poll stays |
+| J. Split bills across rate windows: bill shows segment lines | Not yet | Backend is waiting for a design decision and the schema has no `segments` field. Add the lines once the backend ships them |
+| K. RS485 firmware spec, simulator and contract tests | Not yet | Backend and firmware work, with no POS screen |
+| Follow-up: full reservations (customer name, phone, time, hold period) | Not yet | Not scheduled by the backend. It will need its own screen |
 
 ### Still to do
 
