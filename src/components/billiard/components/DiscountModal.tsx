@@ -10,24 +10,20 @@ import {
     FloatingLabelInput,
     FloatingLabelTextarea,
 } from '../../common/Form';
+import type { SessionDiscountPayload } from '../../../models/interfaces/Billiard';
 import {
     discountSchema,
     type DiscountFormValues,
 } from '../../../validation/discountValidation';
 
-interface DiscountData {
-    amount?: number;
-    percent?: number;
-    reason?: string;
-}
+
 
 interface Props {
     isOpen: boolean;
     onClose: () => void;
     busy: boolean;
-    onSubmit: (data: DiscountData) => Promise<unknown>;
+    onSubmit: (data: SessionDiscountPayload) => Promise<unknown>;
 }
-
 
 const DiscountModal: React.FC<Props> = ({
     isOpen,
@@ -35,6 +31,9 @@ const DiscountModal: React.FC<Props> = ({
     busy,
     onSubmit,
 }) => {
+    type DiscountType = 'amount' | 'percent';
+const [discountType, setDiscountType] =
+    useState<DiscountType>('amount');
     const [amount, setAmount] = useState('');
     const [percent, setPercent] = useState('');
     const [reason, setReason] = useState('');
@@ -45,45 +44,11 @@ const DiscountModal: React.FC<Props> = ({
         if (isOpen) {
             setAmount('');
             setPercent('');
+            setDiscountType('amount');
             setReason('');
             setErrors({});
         }
     }, [isOpen]);
-
-    //   const handleSubmit = async () => {
-    //     try {
-    //       await schema.validate(
-    //         { amount, percent, reason },
-    //         { abortEarly: false },
-    //       );
-    //     } catch (err) {
-    //       if (err instanceof Yup.ValidationError) {
-    //         const validationErrors: Record<string, string> = {};
-
-    //         err.inner.forEach((item) => {
-    //           if (item.path && !validationErrors[item.path]) {
-    //             validationErrors[item.path] = item.message;
-    //           }
-    //         });
-
-    //         setErrors(validationErrors);
-    //       }
-
-    //       return;
-    //     }
-
-    //     setErrors({});
-
-    //     const result = await onSubmit({
-    //       amount: amount === '' ? undefined : Number(amount),
-    //       percent: percent === '' ? undefined : Number(percent),
-    //       reason: reason.trim(),
-    //     });
-
-    //     if (result) {
-    //       onClose();
-    //     }
-    //   };
 
     const handleSubmit = async () => {
         const values: DiscountFormValues = {
@@ -114,7 +79,7 @@ const DiscountModal: React.FC<Props> = ({
 
         setErrors({});
 
-        const payload: DiscountData = {
+        const payload: SessionDiscountPayload = {
             amount: amount === '' ? undefined : Number(amount),
             percent: percent === '' ? undefined : Number(percent),
             reason: reason.trim(),
