@@ -3,7 +3,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { billiardService } from '../services/billiard_service';
 import { useAlert } from '../contexts/alertContext';
 import { billiardErrorMessage, getStatus, getWaitingTransferLine } from '../utils/billiard';
-import type { AddItemPayload, BillResponse, PayPayload, PayResponse, SessionDiscountPayload } from '../models/interfaces/Billiard';
+import { useLiveRefetch } from './useBilliardLive';
+import type {
+  AddItemPayload,
+  BillResponse,
+  BillingReviewRequest,
+  PayPayload,
+  PayResponse,
+  SessionDiscountPayload,
+} from '../models/interfaces/Billiard';
 
 const POLL_MS = 4000;
 
@@ -37,6 +45,16 @@ export function useSession(sessionId: number) {
     setLoading(true);
     fetchBill();
   }, [fetchBill]);
+
+  // Someone else (or the table controller) changed this session: reload the bill. Skipped while one
+  // of our own calls is running, because its response is already the newest truth.
+  useLiveRefetch(
+    () => {
+      if (!inflight.current) fetchBill();
+    },
+    (m) => m.type === 'session.changed' && m.session_id === sessionId,
+    Number.isFinite(sessionId),
+  );
 
   // A transfer can be confirmed by the bank feed at any moment: while a transfer line is
   // waiting, refresh the bill every few seconds (visible tab only, never during a mutation).
@@ -123,6 +141,15 @@ export function useSession(sessionId: number) {
     return result;
   };
 
+  // Needs `billiard.billing_review.resolve`: a 403 is shown as "Only a manager can do this." The call is
+  // all-or-nothing, so after a 500 the review is still pending and a retry is safe. Redraw from the bill.
+  const resolveReview = (payload: BillingReviewRequest): Promise<BillResponse | null> =>
+    run(async () => {
+      const res = await billiardService.resolveBillingReview(sessionId, payload);
+      setBill(res);
+      return res;
+    }, 'Billing review resolved.');
+
   const extend = (minutes: number): Promise<BillResponse | null> =>
     run(async () => {
       const res = await billiardService.extendSession(sessionId, minutes);
@@ -181,6 +208,6 @@ export function useSession(sessionId: number) {
     error,
     busy,
     confirmIssue,
-    actions: { fetchBill, addItem, stop, cancel, setDiscount, extend, pay, confirmPay, confirmLine, cancelLine, voidLine },
+    actions: { fetchBill, addItem, stop, cancel, setDiscount, resolveReview, extend, pay, confirmPay, confirmLine, cancelLine, voidLine },
   };
 }

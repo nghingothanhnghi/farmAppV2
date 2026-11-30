@@ -12,6 +12,7 @@ import {
 } from '../../common/Form';
 import {
     discountSchema,
+    isRemoval,
     type DiscountFormValues,
 } from '../../../validation/discountValidation';
 
@@ -114,11 +115,14 @@ const DiscountModal: React.FC<Props> = ({
 
         setErrors({});
 
-        const payload: DiscountData = {
-            amount: amount === '' ? undefined : Number(amount),
-            percent: percent === '' ? undefined : Number(percent),
-            reason: reason.trim(),
-        };
+        // Removing a discount sends only `{ amount: 0 }`; a reason is not needed.
+        const payload: DiscountData = isRemoval(amount, percent)
+            ? { amount: 0 }
+            : {
+                amount: amount === '' ? undefined : Number(amount),
+                percent: percent === '' ? undefined : Number(percent),
+                reason: reason.trim(),
+            };
 
         const result = await onSubmit(payload);
 
@@ -221,7 +225,7 @@ const DiscountModal: React.FC<Props> = ({
                     <FormGroup className="space-y-1">
                         <FloatingLabelTextarea
                             id="discount-reason"
-                            label="Discount reason"
+                            label={isRemoval(amount, percent) ? 'Discount reason (not needed to remove)' : 'Discount reason'}
                             placeholder="Enter reason for discount"
                             value={reason}
                             onChange={(e) => {
@@ -249,7 +253,7 @@ const DiscountModal: React.FC<Props> = ({
             actions={
                 <div className="flex gap-3">
                     <Button
-                        label={busy ? 'Saving...' : 'Save discount'}
+                        label={busy ? 'Saving...' : isRemoval(amount, percent) ? 'Remove discount' : 'Save discount'}
                         rounded="lg"
                         disabled={busy || (!amount && !percent)}
                         onClick={handleSubmit}

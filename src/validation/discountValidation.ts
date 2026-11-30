@@ -1,6 +1,10 @@
 
 import * as Yup from 'yup';
 
+/** True when the form asks to remove the discount: amount is all zeros and no percent. */
+export const isRemoval = (amount?: string, percent?: string): boolean =>
+  !!amount && /^0+$/.test(amount) && !percent;
+
 export const discountSchema = Yup.object({
   amount: Yup.string()
     .defined()
@@ -24,10 +28,18 @@ export const discountSchema = Yup.object({
           Number(value) <= 100),
     ),
 
+  // A reason (3 to 255 characters) is needed for a non-zero discount only.
+  // `{ amount: 0 }` removes the discount and needs no reason (backend guide, Phase C).
   reason: Yup.string()
     .trim()
-    .required('Discount reason is required.')
-    .min(3, 'Reason must be at least 3 characters.'),
+    .max(255, 'Reason must be at most 255 characters.')
+    .when(['amount', 'percent'], ([amount, percent], schema) =>
+      isRemoval(amount, percent)
+        ? schema
+        : schema
+            .required('Discount reason is required.')
+            .min(3, 'Reason must be at least 3 characters.'),
+    ),
 }).test('discount-required', function (values) {
   if (!values?.amount && !values?.percent) {
     return this.createError({

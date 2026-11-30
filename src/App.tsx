@@ -67,6 +67,7 @@ const BilliardTablesPage = lazy(() => import("./components/billiard").then(m => 
 const BilliardSessionPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardSessionPage })));
 const BilliardReportsPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardReportsPage })));
 const BilliardPricingRulesPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardPricingRulesPage })));
+const BilliardPackagesPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardPackagesPage })));
 const BilliardControllersPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardControllersPage })));
 const BilliardShiftsPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardShiftsPage })));
 const BilliardBankInboxPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardBankInboxPage })));
@@ -303,6 +304,7 @@ function App() {
             <Route path="/billiard/sessions/:sessionId" element={<PrivateRoute><BilliardSessionPage /></PrivateRoute>} />
             <Route path="/billiard/reports" element={<PrivateRoute><BilliardReportsPage /></PrivateRoute>} />
             <Route path="/billiard/pricing-rules" element={<PrivateRoute><BilliardPricingRulesPage /></PrivateRoute>} />
+            <Route path="/billiard/packages" element={<PrivateRoute><BilliardPackagesPage /></PrivateRoute>} />
             <Route path="/billiard/controllers" element={<PrivateRoute><BilliardControllersPage /></PrivateRoute>} />
             <Route path="/billiard/shifts" element={<PrivateRoute><BilliardShiftsPage /></PrivateRoute>} />
             <Route path="/billiard/bank-inbox" element={<PrivateRoute><BilliardBankInboxPage /></PrivateRoute>} />

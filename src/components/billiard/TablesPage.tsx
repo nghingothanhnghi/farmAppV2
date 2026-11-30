@@ -1,5 +1,5 @@
 // src/components/billiard/TablesPage.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -11,7 +11,8 @@ import {
   IconCirclePlus,
   IconCashRegister,
   IconBuildingBank,
-  IconAlertCircle
+  IconAlertCircle,
+  IconPackage,
 } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
 import Modal from '../common/Modal';
@@ -19,12 +20,16 @@ import Button from '../common/Button';
 import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
+import { useBillingReviews } from '../../hooks/useBillingReviews';
 import { useTables } from '../../hooks/useTables';
 import { useActiveTables } from '../../hooks/useActiveTables';
 import { useNow } from '../../hooks/useNow';
 import TableCard from './components/TableCard';
 import TableFormModal from './components/TableFormModal';
-import type { BilliardTable, TableCreate, TableStatus } from '../../models/interfaces/Billiard';
+import StartSessionModal from './components/StartSessionModal';
+import BillingReviewPanel from './components/BillingReviewPanel';
+import type { BilliardTable, StartTablePayload, TableCreate, TableStatus } from '../../models/interfaces/Billiard';
 import DropdownButton from '../common/DropdownButton';
 
 const GROUPS: { status: TableStatus; label: string }[] = [
@@ -52,11 +57,23 @@ const TablesPage: React.FC = () => {
   } = useTables();
 
   const { byTableId, error: liveError, refetch: refetchLive } = useActiveTables(30000);
+  // The list needs `billiard.billing_review.view`; on the first 403 the hook stops and the list stays hidden.
+  // The per-tile badge (needs_billing_review on /tables/active) is for everyone.
+  const canViewReviews = useHasPermission('billiard.billing_review.view');
+  const reviews = useBillingReviews(canViewReviews);
   const now = useNow(1000); // local 1s tick for elapsed timers
   const [formOpen, setFormOpen] = useState(false);
   const [editingTable, setEditingTable] = useState<BilliardTable | null>(null);
   const [tableToDeactivate, setTableToDeactivate] =
     useState<BilliardTable | null>(null);
+  const [tableToStart, setTableToStart] = useState<BilliardTable | null>(null);
+
+  // Someone else took the table while the picker was open: close it (the board reloads itself).
+  useEffect(() => {
+    if (!tableToStart) return;
+    const fresh = tables.find((t) => t.id === tableToStart.id);
+    if (!fresh || fresh.status !== 'available') setTableToStart(null);
+  }, [tables, tableToStart]);
 
   const openCreateForm = () => {
     setEditingTable(null);
@@ -81,14 +98,19 @@ const TablesPage: React.FC = () => {
     return actions.createTable(data);
   };
 
-  const handleStart = async (table: BilliardTable) => {
-    const session = await actions.startTable(table.id);
+  // Start opens the picker (open play, timed play or a package); it sends only what was chosen.
+  const handleStart = (table: BilliardTable) => setTableToStart(table);
+
+  const confirmStart = async (table: BilliardTable, payload?: StartTablePayload): Promise<boolean> => {
+    const session = await actions.startTable(table.id, payload);
 
     if (session) {
+      setTableToStart(null);
       navigate(`/billiard/sessions/${session.session_id}`);
-    } else {
-      refetchLive();
+      return true;
     }
+    refetchLive();
+    return false;
   };
 
   const openDeactivateConfirmation = (table: BilliardTable) => {
@@ -186,6 +208,11 @@ const TablesPage: React.FC = () => {
                     icon: <IconTag size={16} />,
                   },
                   {
+                    label: t('btn.packages', { defaultValue: 'Packages' }),
+                    value: 'packages',
+                    icon: <IconPackage size={16} />,
+                  },
+                  {
                     label: t('btn.billiard_controllers'),
                     value: 'controllers',
                     icon: <IconDeviceDesktopAnalytics size={16} />,
@@ -205,6 +232,9 @@ const TablesPage: React.FC = () => {
                     case 'pricing-rules':
                       navigate('/billiard/pricing-rules');
                       break;
+                    case 'packages':
+                      navigate('/billiard/packages');
+                      break;
                     case 'controllers':
                       navigate('/billiard/controllers');
                       break;
@@ -215,6 +245,15 @@ const TablesPage: React.FC = () => {
           </>
         }
       />
+
+      {!reviews.forbidden && (
+        <div className="mb-6 empty:hidden">
+          <BillingReviewPanel
+            items={reviews.items}
+            onOpen={(sessionId) => navigate(`/billiard/sessions/${sessionId}`)}
+          />
+        </div>
+      )}
 
       {liveError && !loading && (
         <p className="mb-4 text-xs text-amber-600 dark:text-amber-400">
@@ -282,6 +321,14 @@ const TablesPage: React.FC = () => {
           onSubmit={handleFormSubmit}
         />
       )}
+
+      <StartSessionModal
+        isOpen={tableToStart !== null}
+        onClose={() => startingId === null && setTableToStart(null)}
+        table={tableToStart}
+        busy={startingId !== null}
+        onConfirm={confirmStart}
+      />
 
       <Modal
         isOpen={canManage && tableToDeactivate !== null}

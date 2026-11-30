@@ -5,8 +5,9 @@ import { IconSportBillard, IconTimeDuration30 } from '@tabler/icons-react';
 import Button from '../../common/Button';
 import { FormGroup, FloatingLabelInput, FloatingLabelSelect } from '../../common/Form';
 import { billiardService } from '../../../services/billiard_service';
+import { usePackages } from '../../../hooks/usePackages';
 import { formatDateTime } from '../../../utils/formatters';
-import { DEFAULT_CURRENCY, billiardErrorMessage, formatMoneyString } from '../../../utils/billiard';
+import { DEFAULT_CURRENCY, billiardErrorMessage, formatDuration, formatMoneyString } from '../../../utils/billiard';
 import { describePricingParams, getBillingPolicyLabel } from '../../../utils/pricing';
 import type { BilliardTable, PricingQuote } from '../../../models/interfaces/Billiard';
 
@@ -26,6 +27,8 @@ const Row: React.FC<{ label: string; value: React.ReactNode; bold?: boolean }> =
 const PricingQuotePanel: React.FC<Props> = ({ tables }) => {
   const [tableId, setTableId] = useState('');
   const [minutes, setMinutes] = useState('60');
+  const [packageId, setPackageId] = useState(''); // '' = priced by the rule, no package
+  const { packages } = usePackages();
   const [at, setAt] = useState(''); // datetime-local, no timezone = club-local
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +41,12 @@ const PricingQuotePanel: React.FC<Props> = ({ tables }) => {
     setLoading(true);
     setError(null);
     try {
-      setQuote(await billiardService.getPricingQuote({ table_id: tid, minutes: Number(minutes), at: at || undefined }));
+      setQuote(await billiardService.getPricingQuote({
+        table_id: tid,
+        minutes: Number(minutes),
+        at: at || undefined,
+        package_id: packageId ? Number(packageId) : undefined,
+      }));
     } catch (err) {
       setQuote(null);
       setError(billiardErrorMessage(err, 'Could not get a price preview'));
@@ -84,6 +92,23 @@ const PricingQuotePanel: React.FC<Props> = ({ tables }) => {
           icon={<IconTimeDuration30 size={18} />}
           iconPosition="left"
         />
+        {packages.length > 0 && (
+          <FloatingLabelSelect
+            id="quote_package"
+            name="quote_package"
+            label="Package (optional)"
+            value={packageId}
+            className="w-full sm:col-span-2"
+            onChange={(e) => setPackageId(e.target.value)}
+          >
+            <option value="">No package (price by rule)</option>
+            {packages.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} — {formatDuration(p.duration_minutes)}
+              </option>
+            ))}
+          </FloatingLabelSelect>
+        )}
         <FormGroup className="space-y-1 sm:col-span-2">
           <FloatingLabelInput
             id="quote_at"
@@ -113,6 +138,17 @@ const PricingQuotePanel: React.FC<Props> = ({ tables }) => {
           )}
           {quote.hourly_rate != null && quote.hourly_rate !== '' && (
             <Row label="Rate" value={`${formatMoneyString(quote.hourly_rate, currency)} / h`} />
+          )}
+          {quote.package_name && (
+            <Row
+              label="Package"
+              value={`${quote.package_name}${quote.package_minutes != null ? ` · ${formatDuration(quote.package_minutes)}` : ''}${
+                quote.package_price != null ? ` · ${formatMoneyString(quote.package_price, currency)}` : ''
+              }`}
+            />
+          )}
+          {Number(quote.overtime_minutes ?? 0) > 0 && (
+            <Row label="Extra time (billed by the rule)" value={formatDuration(Number(quote.overtime_minutes))} />
           )}
           <Row label={`Table fee (${quote.minutes} min)`} value={formatMoneyString(quote.fee, currency)} bold />
         </dl>

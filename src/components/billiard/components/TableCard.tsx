@@ -81,6 +81,11 @@ const TableCard: React.FC<Props> = ({
       ? live.hourly_rate
       : table.hourly_rate;
 
+  // Timed play / package: countdown from the server's ends_at, overtime once it has passed.
+  const remaining =
+    live?.ends_at != null ? Math.floor((parseUtc(live.ends_at) - now) / 1000) : null;
+  const overtimeMinutes = Number(live?.overtime_minutes ?? 0);
+
   const variant = getTableStatusVariant(table.status);
   const isPlaying = table.status === 'playing';
   const actionsDisabled = isPlaying || disabled || deactivating || statusChanging;
@@ -114,6 +119,34 @@ const TableCard: React.FC<Props> = ({
               <div className="number-digital text-2xl font-semibold text-gray-900 dark:text-yellow-200">
                 {formatElapsed(elapsed)}
               </div>
+
+              {live.package_name && (
+                <p className="text-[0.625rem] text-gray-500 dark:text-gray-400">
+                  {t('billiard_tables.cards.package', { defaultValue: 'Package' })}: {live.package_name}
+                </p>
+              )}
+
+              {remaining !== null && (
+                <p
+                  className={`text-xs font-medium ${
+                    remaining < 0 ? 'text-red-600 dark:text-red-300' : 'text-gray-500 dark:text-gray-300'
+                  }`}
+                >
+                  {remaining < 0 ? 'Overtime ' : 'Remaining '}
+                  {formatElapsed(Math.abs(remaining))}
+                  {overtimeMinutes > 0 ? ` · ${overtimeMinutes} min extra` : ''}
+                </p>
+              )}
+
+              {live.needs_billing_review && (
+                <div
+                  role="status"
+                  className="rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-[0.625rem] text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200"
+                >
+                  <Badge label="Needs billing review" variant="warning" size="xsmall" />
+                  {live.billing_review_reason && <p className="mt-0.5">{live.billing_review_reason}</p>}
+                </div>
+              )}
 
               <div className="space-y-1 border-t border-gray-200 dark:border-white/5 pt-2">
                 <Row

@@ -97,9 +97,9 @@ export interface TableDeactivateResponse {
 
 /** Optional controls accepted when a cashier opens a table. */
 export interface StartTablePayload {
-  /** Countdown only; billing continues to use the real elapsed time. */
+  /** Countdown only (1-1440); billing continues to use the real elapsed time. */
   planned_minutes?: number;
-  /** An active package owned by this club. */
+  /** An active package owned by this club. Never send together with planned_minutes (422). */
   package_id?: number;
 }
 
@@ -137,6 +137,14 @@ export interface ActiveTable {
   ends_at?: string | null;
   remaining_seconds?: number | null;
   is_overtime?: boolean;
+  /** Session started with a package (frozen name). */
+  package_name?: string | null;
+  /** Minutes beyond the package so far. */
+  overtime_minutes?: number | null;
+  /** A controller asked for a package the server could not apply: payment is blocked until resolved. */
+  needs_billing_review?: boolean;
+  requested_package_id?: number | null;
+  billing_review_reason?: string | null;
   currency?: string; // not sent; falls back to DEFAULT_CURRENCY
 }
 
@@ -144,6 +152,8 @@ export interface SessionStart {
   session_id: number;
   table_id: number;
   start_time: string;
+  /** Set for timed play and package starts. */
+  ends_at?: string | null;
   opened_by: number | string;
 }
 
@@ -155,6 +165,8 @@ export interface BillItem {
   quantity: number;
   unit_price: string;
   total_price: string;
+  /** Free units included by the session's package (unit_price "0.00"). */
+  from_package?: boolean;
 }
 
 /** Known billing policies. Old bills may carry `rounded_hour`; unknown values must still render. */
@@ -200,6 +212,23 @@ export interface BillResponse {
   cancelled_by?: string | null;
   ends_at?: string | null;
   planned_minutes?: number | null;
+  /** Package snapshot frozen at start. The package price covers table time only. */
+  package_name?: string | null;
+  package_price?: string | null;
+  package_minutes?: number | null;
+  /** Minutes beyond the package, billed by the normal rule. null until stopped. */
+  overtime_minutes?: number | null;
+  /** true: payment is blocked (409) until a user with the resolve permission decides. */
+  needs_billing_review?: boolean;
+  /** What the controller asked for. History: never overwritten. */
+  requested_package_id?: number | null;
+  billing_review_reason?: string | null;
+  billing_review_resolution?: BillingReviewAction | null;
+  billing_review_note?: string | null;
+  billing_reviewed_by?: string | null;
+  billing_reviewed_at?: string | null;
+  /** Set once resolved: the bill before and after the decision. */
+  billing_review_audit?: BillingReviewAudit | null;
   currency: string;
   payment_state?: string; // "unpaid" | "pending" | "paid"
   payment_method?: BillPaymentMethod | null;
@@ -252,6 +281,85 @@ export interface AddItemPayload {
   quantity: number;
 }
 
+/**
+ * POST /sessions/{id}/items. The top-level fields are the paid line when there is one (else the free
+ * line); `lines` lists every line the call created, free first.
+ */
+export interface AddItemResponse extends BillItem {
+  lines?: BillItem[];
+}
+
+// --- Packages (/billiard/packages) -------------------------------------------
+
+export interface PackageItem {
+  product_id: number;
+  product_name?: string | null;
+  /** Free units per session. */
+  included_quantity: number;
+}
+
+export interface BilliardPackage {
+  id: number;
+  name: string;
+  duration_minutes: number; // 1..1440
+  /** Table time only, for the whole duration. Decimal string. */
+  price: string;
+  is_active: boolean;
+  items: PackageItem[];
+  created_at?: string | null;
+}
+
+/** POST body. */
+export interface PackageCreatePayload {
+  name: string;
+  duration_minutes: number;
+  price: number;
+  items: Array<Pick<PackageItem, 'product_id' | 'included_quantity'>>;
+  is_active?: boolean;
+}
+
+/** PUT body. `items` omitted keeps the list; a list REPLACES all items. */
+export type PackageUpdatePayload = Partial<PackageCreatePayload>;
+
+// --- Billing review (/sessions/billing-review) -------------------------------
+
+export type BillingReviewAction = 'assign_package' | 'confirm_normal_pricing';
+
+export interface BillingReviewAudit {
+  action: BillingReviewAction;
+  resolver_roles?: string[];
+  requested_package_id?: number | null;
+  reason?: string | null;
+  [key: string]: unknown;
+}
+
+/** GET /sessions/billing-review row. */
+export interface BillingReviewItem {
+  session_id: number;
+  table_id: number;
+  table_name: string;
+  status: string;
+  start_time: string;
+  requested_package_id?: number | null;
+  reason?: string | null;
+  grand_total: string;
+}
+
+/** POST /sessions/{id}/billing-review. */
+export type BillingReviewRequest =
+  | { action: 'assign_package'; package_id: number }
+  | { action: 'confirm_normal_pricing'; note: string };
+
+// --- Live updates (WS /ws/billiard) ------------------------------------------
+
+export type RealtimeMessage =
+  | { type: 'ready'; client_id: string; ping_seconds: number }
+  | { type: 'ping' }
+  | { type: 'table.changed'; table_id: number; version: number }
+  | { type: 'session.changed'; session_id: number; table_id: number }
+  | { type: 'game.changed'; game_id: number; session_id: number }
+  | { type: 'device.status'; device_id: string; status: 'online' | 'offline' };
+
 export interface UsageRow {
   table_id?: number;
   table_name: string;
@@ -298,6 +406,11 @@ export interface BilliardController {
   last_seen?: string | null;
   /** Highest controller event sequence already applied by the server. */
   last_applied_seq: number;
+  /** When the server last recorded the controller going online or offline; null if never recorded. */
+  status_changed_at?: string | null;
+  /** Latest fault the controller reported ("code: message"); null if none. */
+  last_error?: string | null;
+  last_error_at?: string | null;
 }
 
 /**
@@ -359,6 +472,8 @@ export interface PricingQuoteParams {
   minutes: number;
   /** Optional. No timezone = club-local time. */
   at?: string;
+  /** Optional: price the table time with this package instead. */
+  package_id?: number;
 }
 
 /** GET /billiard/pricing-rules/quote - confirmed against a real response. */
@@ -373,7 +488,14 @@ export interface PricingQuote {
   rule_type?: string | null;
   hourly_rate?: string | null;
   params?: PricingRuleParams | null;
-  /** Table fee for `minutes` (decimal string). */
+  /** Only when the request had package_id. */
+  package_id?: number | null;
+  package_name?: string | null;
+  package_price?: string | null;
+  package_minutes?: number | null;
+  /** Minutes beyond the package, billed by the rule. */
+  overtime_minutes?: number | null;
+  /** Table time only (package price + overtime when a package was priced). */
   fee: string;
   currency?: string; // not sent today; falls back to DEFAULT_CURRENCY
 }

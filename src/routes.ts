@@ -23,6 +23,7 @@ export default [
     route("billiard/sessions/:sessionId", "components/billiard/SessionPage.tsx"),
     route("billiard/reports", "components/billiard/ReportsPage.tsx"),
     route("billiard/pricing-rules", "components/billiard/PricingRulesPage.tsx"),
+    route("billiard/packages", "components/billiard/PackagesPage.tsx"),
     route("billiard/controllers", "components/billiard/ControllersPage.tsx"),
     route("billiard/shifts", "components/billiard/ShiftsPage.tsx"),
     route("billiard/bank-inbox", "components/billiard/BankInboxPage.tsx"),

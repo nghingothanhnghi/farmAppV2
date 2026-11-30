@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { billiardService } from '../services/billiard_service';
 import { useAlert } from '../contexts/alertContext';
 import { billiardErrorMessage, getStatus } from '../utils/billiard';
+import { useLiveRefetch } from './useBilliardLive';
 import type { Game, ScorePlayer } from '../models/interfaces/Billiard';
 
 interface Options {
@@ -41,10 +42,19 @@ export function useGames(sessionId: number, { enabled = true, pollMs = 5000 }: O
     fetchGames();
   }, [fetchGames]);
 
-  // No WebSocket: poll, and refetch when the tab regains focus (device may change scores).
+  // The WebSocket says when the scoreboard changed (the device can change scores too); the poll
+  // stays as the fallback: `pollMs` while the socket is down, a slow safety net while it is up.
+  const live = useLiveRefetch(
+    fetchGames,
+    (m) => m.type === 'game.changed' && m.session_id === sessionId,
+    enabled && Number.isFinite(sessionId),
+  );
+  const effectivePollMs = live ? Math.max(pollMs, 30000) : pollMs;
+
+  // Poll, and refetch when the tab regains focus (device may change scores).
   useEffect(() => {
     if (!enabled) return;
-    const timer = setInterval(fetchGames, pollMs);
+    const timer = setInterval(fetchGames, effectivePollMs);
     const onVisible = () => document.visibilityState === 'visible' && fetchGames();
     window.addEventListener('focus', onVisible);
     document.addEventListener('visibilitychange', onVisible);
@@ -53,7 +63,7 @@ export function useGames(sessionId: number, { enabled = true, pollMs = 5000 }: O
       window.removeEventListener('focus', onVisible);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [enabled, pollMs, fetchGames]);
+  }, [enabled, effectivePollMs, fetchGames]);
 
   const upsert = (g: Game) =>
     setGames((prev) =>

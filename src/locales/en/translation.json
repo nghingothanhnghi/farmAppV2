@@ -106,6 +106,8 @@
         "yes_stop_session": "Yes, Stop",
         "stopping": "Stopping...",
         "add_rule": "Add rule",
+        "packages": "Packages",
+        "add_package": "Add package",
         "cash_drawer": "Cash Drawer",
         "bank_inbox": "Bank Inbox",
         "bank_account": "Bank Account",
@@ -680,6 +682,8 @@
         "table_usage_report_title": "Table Usage Report",
         "table_usage_report_description": "Play count, time and revenue per table.",
         "pricing_rules_title": "Pricing rules",
+        "packages_title": "Packages",
+        "packages_description": "A fixed price for a number of minutes of table time, with some products included free. Time beyond the package is billed by the normal pricing rule.",
         "pricing_rules_description": "Happy hours, peak rates, block and minimum billing. A session keeps the rule that matched when it started.",        
         "games": {
             "title": "Games",
