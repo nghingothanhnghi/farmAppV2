@@ -30,18 +30,20 @@ const Choice: React.FC<{ active: boolean; onClick: () => void; children: React.R
   children,
   disabled,
 }) => (
-  <button
+  <Button
     type="button"
-    disabled={disabled}
     onClick={onClick}
-    className={`rounded-lg border px-3 py-1.5 text-sm transition-colors disabled:opacity-50 ${
-      active
+    disabled={disabled}
+    variant="outline"
+    size="sm"
+    rounded="lg"
+    className={`transition-colors ${active
         ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-200'
         : 'border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-white/10 dark:text-gray-200 dark:hover:bg-white/5'
-    }`}
+      }`}
   >
     {children}
-  </button>
+  </Button>
 );
 
 const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onConfirm }) => {
@@ -142,30 +144,36 @@ const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onCo
                 const selected = packageId === p.id;
                 return (
                   <li key={p.id}>
-                    <button
+                    <Button
                       type="button"
                       disabled={busy}
                       onClick={() => setPackageId(p.id)}
-                      aria-pressed={selected}
-                      className={`w-full text-left rounded-lg border p-3 transition-colors disabled:opacity-50 ${
-                        selected
+                      variant="outline"
+                      rounded="lg"
+                      fullWidth
+                      className={`h-auto justify-start p-3 text-left transition-colors ${selected
                           ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40'
                           : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/5'
-                      }`}
+                        }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium text-gray-800 dark:text-gray-100">{p.name}</span>
-                        <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                          {formatMoneyString(p.price, DEFAULT_CURRENCY)}
-                        </span>
+                      <div className="w-full space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-medium text-gray-800 dark:text-gray-100">
+                            {p.name}
+                          </span>
+                          <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                            {formatMoneyString(p.price, DEFAULT_CURRENCY)}
+                          </span>
+                        </div>
+
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          {formatDuration(p.duration_minutes)}
+                          {p.items?.length
+                            ? ` · ${p.items.map((i) => `${i.included_quantity} × ${i.product_name ?? `#${i.product_id}`}`).join(', ')}`
+                            : ''}
+                        </p>
                       </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
-                        {formatDuration(p.duration_minutes)}
-                        {p.items?.length
-                          ? ` · ${p.items.map((i) => `${i.included_quantity} × ${i.product_name ?? `#${i.product_id}`}`).join(', ')}`
-                          : ''}
-                      </p>
-                    </button>
+                    </Button>
                   </li>
                 );
               })}
@@ -184,7 +192,7 @@ const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onCo
   return (
     <Modal
       isOpen={isOpen}
-      onClose={busy ? () => {} : onClose}
+      onClose={busy ? () => { } : onClose}
       title={`${t('btn.start_session')}${table ? ` · ${table.name}` : ''}`}
       size="small"
       content={body}

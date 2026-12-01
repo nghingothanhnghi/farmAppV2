@@ -164,3 +164,16 @@ export const formatValue = (value: unknown): string => {
 };
 
 
+/**
+ * Formats duration in seconds into compact hours and minutes.
+ * Examples: 1005 min -> "16h 45m", 45 min -> "45m"
+ */
+export const formatCompactDuration = (seconds: number): string => {
+    if (!Number.isFinite(seconds)) return "—";
+
+    const totalMinutes = Math.floor(Math.abs(seconds) / 60);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+
+    return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+};

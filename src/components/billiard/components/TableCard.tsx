@@ -5,7 +5,7 @@ import Badge from '../../common/Badge';
 import Button from '../../common/Button';
 import StartStopButtons from './StartStopButtons';
 import { useTranslation } from 'react-i18next';
-import { parseUtc } from '../../../utils/formatters';
+import { parseUtc, formatCompactDuration } from '../../../utils/formatters';
 import {
   DEFAULT_CURRENCY,
   formatElapsed,
@@ -84,7 +84,8 @@ const TableCard: React.FC<Props> = ({
   // Timed play / package: countdown from the server's ends_at, overtime once it has passed.
   const remaining =
     live?.ends_at != null ? Math.floor((parseUtc(live.ends_at) - now) / 1000) : null;
-  const overtimeMinutes = Number(live?.overtime_minutes ?? 0);
+    
+  // const overtimeMinutes = Number(live?.overtime_minutes ?? 0);
 
   const variant = getTableStatusVariant(table.status);
   const isPlaying = table.status === 'playing';
@@ -133,8 +134,9 @@ const TableCard: React.FC<Props> = ({
                   }`}
                 >
                   {remaining < 0 ? 'Overtime ' : 'Remaining '}
-                  {formatElapsed(Math.abs(remaining))}
-                  {overtimeMinutes > 0 ? ` · ${overtimeMinutes} min extra` : ''}
+                  {/* {formatElapsed(Math.abs(remaining))} */}
+                  {/* {overtimeMinutes > 0 ? ` · ${overtimeMinutes} min extra` : ''} */}
+                  {formatCompactDuration(Math.abs(remaining))}
                 </p>
               )}
 

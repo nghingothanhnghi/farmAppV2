@@ -2,6 +2,7 @@ import React from 'react';
 
 interface ButtonProps {
   label?: string;
+  children?: React.ReactNode;
   onClick?: () => void;
   onMouseEnter?: () => void; // ✅ add this
   onMouseLeave?: () => void; // ✅ add this
@@ -21,6 +22,7 @@ interface ButtonProps {
 
 const Button: React.FC<ButtonProps> = ({
   label,
+  children,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -128,7 +130,7 @@ const Button: React.FC<ButtonProps> = ({
       title={iconOnly && typeof label === 'string' ? label : undefined}
     >
       {icon && iconPosition === 'left' && <span className="flex-shrink-0">{icon}</span>}
-      {!iconOnly && label}
+      {!iconOnly && (children ?? label)}
       {icon && iconPosition === 'right' && <span className="flex-shrink-0">{icon}</span>}
     </button>
   );
