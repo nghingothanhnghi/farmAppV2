@@ -31,12 +31,13 @@ import StartSessionModal from './components/StartSessionModal';
 import BillingReviewPanel from './components/BillingReviewPanel';
 import type { BilliardTable, StartTablePayload, TableCreate, TableStatus } from '../../models/interfaces/Billiard';
 import DropdownButton from '../common/DropdownButton';
+import { getTableStatusLabel } from '../../utils/status';
 
-const GROUPS: { status: TableStatus; label: string }[] = [
-  { status: 'available', label: 'Available' },
-  { status: 'playing', label: 'Playing' },
-  { status: 'reserved', label: 'Reserved' },
-  { status: 'maintenance', label: 'Maintenance' },
+const GROUPS: TableStatus[] = [
+  'available',
+  'playing',
+  'reserved',
+  'maintenance',
 ];
 
 const TablesPage: React.FC = () => {
@@ -140,18 +141,22 @@ const TablesPage: React.FC = () => {
     if (changed) refetchLive();
   };
 
-  const knownStatuses = GROUPS.map((g) => g.status as string);
+
+
+  const knownStatuses = GROUPS as string[];
 
   const sections = [
-    ...GROUPS.map((g) => ({
-      label: g.label,
-      items: tables.filter((t) => t.status === g.status),
+    ...GROUPS.map((status) => ({
+      status,
+      label: getTableStatusLabel(status),
+      items: tables.filter((table) => table.status === status),
     })),
     {
-      label: 'Other',
-      items: tables.filter((t) => !knownStatuses.includes(t.status)),
+      status: null,
+      label: t('badge_status.other', { defaultValue: 'Other' }),
+      items: tables.filter((table) => !knownStatuses.includes(table.status)),
     },
-  ].filter((s) => s.items.length > 0);
+  ].filter((section) => section.items.length > 0);
 
   return (
     <div>
