@@ -5,6 +5,8 @@ import React, { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import Modal from '../../common/Modal';
 import Button from '../../common/Button';
+import Tabs from '../../common/Tabs';
+import { IconCurrencyDong, IconPercentage } from '@tabler/icons-react';
 import {
     FormGroup,
     FloatingLabelInput,
@@ -153,7 +155,7 @@ const DiscountModal: React.FC<Props> = ({
                     </p>
 
                     {/* Discount type selector */}
-                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
+                    {/* <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
                         <button
                             type="button"
                             onClick={() => handleTypeChange('amount')}
@@ -177,7 +179,27 @@ const DiscountModal: React.FC<Props> = ({
                         >
                             Percentage (%)
                         </button>
-                    </div>
+                    </div> */}
+                    <Tabs
+                        variant="pill"
+                        activeTab={discountType}
+                        onTabChange={(id) => handleTypeChange(id as DiscountType)}
+                        className="w-full"
+                        tabs={[
+                            {
+                                id: 'amount',
+                                label: 'Fixed amount',
+                                icon: <IconCurrencyDong size={18} />,
+                                content: null,
+                            },
+                            {
+                                id: 'percent',
+                                label: 'Percentage',
+                                icon: <IconPercentage size={18} />,
+                                content: null,
+                            },
+                        ]}
+                    />
 
                     {/* Active discount input */}
                     <FormGroup className="space-y-1">

@@ -1,6 +1,7 @@
-import React, { useRef, useState, useEffect } from "react";
-import { useSearchParams } from "react-router";
-import { motion } from "framer-motion";
+// src/components/common/Tabs.tsx
+import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
+import { useSearchParams } from 'react-router';
+import { motion } from 'framer-motion';
 
 interface Tab {
   id: string;
@@ -14,33 +15,41 @@ interface TabsProps {
   activeTab: string;
   onTabChange: (id: string) => void;
   className?: string;
+  variant?: 'underline' | 'pill';
 }
 
-const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onTabChange, className = "" }) => {
+const Tabs: React.FC<TabsProps> = ({
+  tabs,
+  activeTab,
+  onTabChange,
+  className = '',
+  variant = 'underline',
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [indicatorProps, setIndicatorProps] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
+  const [indicatorProps, setIndicatorProps] = useState({
+    left: 0,
+    width: 0,
+  });
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Read ?tab= from URL on mount and sync with parent
   useEffect(() => {
-    const tabFromUrl = searchParams.get("tab");
-    if (tabFromUrl && tabFromUrl !== activeTab) {
+    const tabFromUrl = searchParams.get('tab');
+
+    if (tabFromUrl && tabs.some((tab) => tab.id === tabFromUrl) && tabFromUrl !== activeTab) {
       onTabChange(tabFromUrl);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Update URL when activeTab changes
   useEffect(() => {
     setSearchParams((prev) => {
       const newParams = new URLSearchParams(prev);
-      newParams.set("tab", activeTab);
+      newParams.set('tab', activeTab);
       return newParams;
     });
   }, [activeTab, setSearchParams]);
 
-  // Recalculate indicator position when activeTab changes
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!containerRef.current) return;
 
     const activeButton = containerRef.current.querySelector<HTMLButtonElement>(
@@ -48,51 +57,78 @@ const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onTabChange, className = "
     );
 
     if (activeButton) {
-      const { offsetLeft, offsetWidth } = activeButton;
-      setIndicatorProps({ left: offsetLeft, width: offsetWidth });
+      setIndicatorProps({
+        left: activeButton.offsetLeft,
+        width: activeButton.offsetWidth,
+      });
     }
-  }, [activeTab, tabs]);
+  }, [activeTab, tabs, variant]);
+
+  const isPill = variant === 'pill';
+
   return (
-    <React.Fragment>
-      {/* Tab navigation */}
-      <div className={`border-b border-gray-200 dark:border-white/5 ${className}`}>
-        <nav ref={containerRef} className="relative -mb-px flex space-x-8">
+    <>
+      <div className={className}>
+        <nav
+          ref={containerRef}
+          className={`relative flex items-center ${isPill
+              ? 'w-full gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800'
+              : 'gap-8 border-b border-gray-200 dark:border-white/5'
+            }`}
+        >
           {tabs.map((tab) => (
             <button
               key={tab.id}
               data-id={tab.id}
+              type="button"
               onClick={() => onTabChange(tab.id)}
-              className={`relative py-2 px-1 font-medium text-sm cursor-pointer focus:outline-none flex flex-col sm:flex-row items-center sm:gap-2 gap-1 transition-colors ${activeTab === tab.id
-                ? "text-orange-600 dark:text-gray-100"
-                : "text-gray-500 hover:text-gray-700"
-                }`}
+              className={`
+                relative z-10 flex flex-1 cursor-pointer items-center justify-center
+                gap-2 whitespace-nowrap font-medium text-sm
+                transition-colors duration-200 focus:outline-none
+                ${isPill
+                  ? `rounded-lg px-4 py-2 ${activeTab === tab.id
+                    ? 'text-orange-700 dark:text-orange-300'
+                    : 'text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100'
+                  }`
+                  : `px-1 py-2 ${activeTab === tab.id
+                    ? 'text-orange-600 dark:text-gray-100'
+                    : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                  }`
+                }
+              `}
             >
-              {tab.icon && <span>{tab.icon}</span>}
+              {tab.icon && <span className="flex-shrink-0">{tab.icon}</span>}
               {tab.label}
             </button>
           ))}
-          {/* Animated border indicator */}
+
           <motion.div
-            className="absolute bottom-0 h-0.5 bg-orange-600 rounded-full"
-            layout
+            className={
+              isPill
+                ? 'absolute inset-y-1 rounded-lg bg-white shadow-sm dark:bg-gray-700'
+                : 'absolute bottom-0 h-0.5 rounded-full bg-orange-600'
+            }
             animate={{
               left: indicatorProps.left,
               width: indicatorProps.width,
             }}
             transition={{
-              type: "spring",
-              stiffness: 300,
+              type: 'spring',
+              stiffness: 350,
               damping: 30,
             }}
           />
         </nav>
       </div>
-      {/* Tab content */}
-      <div className="mt-4">
-        {tabs.find((tab) => tab.id === activeTab)?.content}
-      </div>
-    </React.Fragment>
+      {tabs.find((tab) => tab.id === activeTab)?.content != null && (
+        <div className="mt-4">
+          {tabs.find((tab) => tab.id === activeTab)?.content}
+        </div>
+      )}
+    </>
   );
 };
 
 export default Tabs;
+

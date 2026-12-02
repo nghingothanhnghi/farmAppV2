@@ -121,28 +121,29 @@ const TableCard: React.FC<Props> = ({
       </div>
 
       {table.status === 'playing' && (
-        <div className="space-y-2 flex-1">
+        <div className="space-y-1 flex-1">
           {live ? (
             <>
-              <div className="number-digital text-2xl font-semibold text-gray-900 dark:text-yellow-200">
+              <div className="text-center number-digital text-2xl font-semibold text-gray-900 dark:text-yellow-200">
                 {formatElapsed(elapsed)}
               </div>
 
-              {live.package_name && (
-                <p className="text-[0.625rem] text-gray-500 dark:text-gray-400">
-                  {t('billiard_tables.cards.package', { defaultValue: 'Package' })}: {live.package_name}
-                </p>
+              {remaining !== null && (
+                <div
+                  className="flex items-center justify-center gap-2 "
+                >
+                  <Badge
+                    label={remaining < 0 ? t('billiard_tables.cards.overtime') : t('billiard_tables.cards.remaining')}
+                    variant={remaining < 0 ? 'danger' : 'success'}
+                  />
+                  <span className={`text-xs font-medium ${remaining < 0 ? 'text-red-600 dark:text-red-300' : 'text-gray-500 dark:text-gray-300'
+                    }`}>{formatCompactDuration(Math.abs(remaining))}</span>
+                </div>
               )}
 
-              {remaining !== null && (
-                <p
-                  className={`text-xs font-medium ${remaining < 0 ? 'text-red-600 dark:text-red-300' : 'text-gray-500 dark:text-gray-300'
-                    }`}
-                >
-                  {remaining < 0 ? 'Overtime ' : 'Remaining '}
-                  {/* {formatElapsed(Math.abs(remaining))} */}
-                  {/* {overtimeMinutes > 0 ? ` · ${overtimeMinutes} min extra` : ''} */}
-                  {formatCompactDuration(Math.abs(remaining))}
+              {live.package_name && (
+                <p className="text-[0.625rem] text-gray-500 dark:text-gray-400 text-center">
+                  {t('billiard_tables.cards.package', { defaultValue: 'Package' })}: {live.package_name}
                 </p>
               )}
 
@@ -167,7 +168,7 @@ const TableCard: React.FC<Props> = ({
                 />
                 {Number(live.current_discount ?? 0) > 0 && (
                   <Row
-                    label="Discount"
+                    label={t('billiard_tables.cards.discount')}
                     value={`−${formatMoneyString(live.current_discount!, currency)}`}
                   />
                 )}
@@ -208,75 +209,72 @@ const TableCard: React.FC<Props> = ({
               />
             )}
 
-
           </div>
-                           {(onEdit || onDeactivate) && (
-          <HoverSlideIn
-            isHovered={isHovered}
-            from="right"
-            className="flex shrink-0 items-center gap-1"
-          >
-            
-            {onEdit && (
-              <Button
-                label={t('btn.edit')}
-                variant="secondary"
-                rounded="full"
-                disabled={actionsDisabled}
-                onClick={() => onEdit(table)}
-                icon={<IconPencil size={15} />}
-                iconOnly
-              />
-            )}
+          {(onEdit || onDeactivate) && (
+            <HoverSlideIn
+              isHovered={isHovered}
+              from="right"
+              className="flex shrink-0 items-center gap-1"
+            >
 
-            {onDeactivate && (
-              <Button
-                label={t('btn.deactivate', { defaultValue: 'Deactivate' })}
-                variant="danger"
-                rounded="full"
-                disabled={actionsDisabled}
-                onClick={() => onDeactivate(table)}
-                icon={<IconTrash size={15} />}
-                iconOnly
-              />
-            )}
-          </HoverSlideIn>
-        )}
+              {onEdit && (
+                <Button
+                  label={t('btn.edit')}
+                  variant="secondary"
+                  rounded="full"
+                  disabled={actionsDisabled}
+                  onClick={() => onEdit(table)}
+                  icon={<IconPencil size={15} />}
+                  iconOnly
+                />
+              )}
 
-               
+              {onDeactivate && (
+                <Button
+                  label={t('btn.deactivate', { defaultValue: 'Deactivate' })}
+                  variant="danger"
+                  rounded="full"
+                  disabled={actionsDisabled}
+                  onClick={() => onDeactivate(table)}
+                  icon={<IconTrash size={15} />}
+                  iconOnly
+                />
+              )}
+            </HoverSlideIn>
+          )}
         </div>
 
-             {table.status === 'reserved' && (
-              onStatusChange ? (
-                <div className="flex gap-2">
-                  <Button label="Maintenance" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-                    icon={<IconTool size={15} />} iconPosition="left"
-                    onClick={() => onStatusChange(table, 'maintenance')} />
-                  <Button label="Release" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-                    icon={<IconLockOpen size={15} />} iconPosition="left"
-                    onClick={() => onStatusChange(table, 'release')} />
-                </div>
-              ) : <p className="text-xs text-gray-400 text-center py-2">Reserved</p>
-            )}
+        {table.status === 'reserved' && (
+          onStatusChange ? (
+            <div className="flex gap-2">
+              <Button label="Maintenance" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
+                icon={<IconTool size={15} />} iconPosition="left"
+                onClick={() => onStatusChange(table, 'maintenance')} />
+              <Button label="Release" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
+                icon={<IconLockOpen size={15} />} iconPosition="left"
+                onClick={() => onStatusChange(table, 'release')} />
+            </div>
+          ) : <p className="text-xs text-gray-400 text-center py-2">Reserved</p>
+        )}
 
-            {table.status === 'maintenance' && (
-              onStatusChange ? (
-                <Button label="Release" variant="secondary" rounded="lg" fullWidth disabled={actionsDisabled}
-                  icon={<IconLockOpen size={16} />} iconPosition="left"
-                  onClick={() => onStatusChange(table, 'release')} />
-              ) : <p className="text-xs text-gray-400 text-center py-2">Under maintenance</p>
-            )}
+        {table.status === 'maintenance' && (
+          onStatusChange ? (
+            <Button label="Release" variant="secondary" rounded="lg" fullWidth disabled={actionsDisabled}
+              icon={<IconLockOpen size={16} />} iconPosition="left"
+              onClick={() => onStatusChange(table, 'release')} />
+          ) : <p className="text-xs text-gray-400 text-center py-2">Under maintenance</p>
+        )}
 
-            {onStatusChange && table.status === 'available' && (
-              <div className="flex gap-2 border-t border-gray-100 dark:border-white/10 pt-3">
-                <Button label="Reserve" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-                  icon={<IconBookmark size={15} />} iconPosition="left"
-                  onClick={() => onStatusChange(table, 'reserve')} />
-                <Button label="Maintenance" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-                  icon={<IconTool size={15} />} iconPosition="left"
-                  onClick={() => onStatusChange(table, 'maintenance')} />
-              </div>
-            )}
+        {onStatusChange && table.status === 'available' && (
+          <div className="flex gap-2 border-t border-gray-100 dark:border-white/10 pt-3">
+            <Button label="Reserve" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
+              icon={<IconBookmark size={15} />} iconPosition="left"
+              onClick={() => onStatusChange(table, 'reserve')} />
+            <Button label="Maintenance" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
+              icon={<IconTool size={15} />} iconPosition="left"
+              onClick={() => onStatusChange(table, 'maintenance')} />
+          </div>
+        )}
       </div>
     </div>
   );

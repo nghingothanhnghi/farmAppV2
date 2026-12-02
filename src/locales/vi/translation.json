@@ -759,7 +759,11 @@
             "fee_total": "Tổng cộng",
             "items_content":{
                 "noData": "Chưa có món gọi thêm."
-            }            
+            },
+            "package": "Gói",
+            "discount": "Giảm giá",
+            "overtime": "Quá giờ",
+            "remaining":"Còn"
         },
         "modals": {
             "items": {

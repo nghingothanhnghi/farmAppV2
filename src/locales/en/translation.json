@@ -759,7 +759,11 @@
             "fee_total": "Total",
             "items_content":{
                 "noData": "No recent alerts"
-            }
+            },
+            "package": "Package",
+            "discount": "Discount",
+            "overtime": "Overtime ",
+            "remaining":"Remaining "
         },
         "modals": {
             "items": {
