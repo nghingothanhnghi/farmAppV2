@@ -18,10 +18,16 @@ export function HoverSlideIn({
   const variants = {
     hidden: {
       opacity: 0,
-      x: from === "left" ? -80 : from === "right" ? 80 : 0,
-      y: from === "top" ? -80 : from === "bottom" ? 80 : 0,
+      scale: 0.85,
+      x: from === "left" ? -12 : from === "right" ? 12 : 0,
+      y: from === "top" ? -12 : from === "bottom" ? 12 : 0,
     },
-    visible: { opacity: 1, x: 0, y: 0 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      x: 0,
+      y: 0,
+    },
   };
 
   return (
@@ -32,7 +38,7 @@ export function HoverSlideIn({
           animate="visible"
           exit="hidden"
           variants={variants}
-          transition={{ type: "spring", stiffness: 200, damping: 20 }}
+          transition={{ type: "spring", stiffness: 350, damping: 25 }}
           className={className}
         >
           {children}
