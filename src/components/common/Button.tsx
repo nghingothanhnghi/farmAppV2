@@ -39,8 +39,9 @@ const Button: React.FC<ButtonProps> = ({
   linkColor = 'blue',
   shadow = 'none',
 }) => {
+
   const baseStyles =
-    'inline-flex items-center justify-center font-medium focus:outline-none transition-colors gap-2';
+  'inline-flex items-center justify-center font-medium focus:outline-none transition-all duration-200 gap-2';  
 
   const sizeStyles = {
     xxs: 'text-[10px] py-1 px-2',

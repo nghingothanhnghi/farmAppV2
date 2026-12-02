@@ -96,7 +96,7 @@ const TableCard: React.FC<Props> = ({
 
   return (
     <div
-      className="relative overflow-hidden bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-3 flex flex-col"
+      className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-3 flex flex-col"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -193,6 +193,7 @@ const TableCard: React.FC<Props> = ({
                 disabled={disabled}
                 onStart={() => onStart(table)}
                 fullWidth
+                iconOnly={isHovered}
               />
             )}
 
@@ -207,7 +208,45 @@ const TableCard: React.FC<Props> = ({
               />
             )}
 
-            {table.status === 'reserved' && (
+
+          </div>
+                           {(onEdit || onDeactivate) && (
+          <HoverSlideIn
+            isHovered={isHovered}
+            from="right"
+            className="flex shrink-0 items-center gap-1"
+          >
+            
+            {onEdit && (
+              <Button
+                label={t('btn.edit')}
+                variant="secondary"
+                rounded="full"
+                disabled={actionsDisabled}
+                onClick={() => onEdit(table)}
+                icon={<IconPencil size={15} />}
+                iconOnly
+              />
+            )}
+
+            {onDeactivate && (
+              <Button
+                label={t('btn.deactivate', { defaultValue: 'Deactivate' })}
+                variant="danger"
+                rounded="full"
+                disabled={actionsDisabled}
+                onClick={() => onDeactivate(table)}
+                icon={<IconTrash size={15} />}
+                iconOnly
+              />
+            )}
+          </HoverSlideIn>
+        )}
+
+               
+        </div>
+
+             {table.status === 'reserved' && (
               onStatusChange ? (
                 <div className="flex gap-2">
                   <Button label="Maintenance" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
@@ -238,45 +277,6 @@ const TableCard: React.FC<Props> = ({
                   onClick={() => onStatusChange(table, 'maintenance')} />
               </div>
             )}
-
-          </div>
-        </div>
-        {(onEdit || onDeactivate) && (
-
-          <HoverSlideIn
-            isHovered={isHovered}
-            from="right"
-            className="absolute inset-0 z-20 flex items-center justify-center
-      rounded-lg bg-black/40 backdrop-blur-[2px]"
-          >
-            <div className="flex items-center justify-center gap-4">
-            {onEdit && (
-              <Button
-                label={t('btn.edit')}
-                variant="secondary"
-                rounded="full"
-                disabled={actionsDisabled}
-                onClick={() => onEdit(table)}
-                icon={<IconPencil size={15} />}
-                iconOnly
-              />
-            )}
-
-            {onDeactivate && (
-              <Button
-                label={t('btn.deactivate', { defaultValue: 'Deactivate' })}
-                variant="danger"
-                rounded="full"
-                disabled={actionsDisabled}
-                onClick={() => onDeactivate(table)}
-                icon={<IconTrash size={15} />}
-                iconOnly
-              />
-            )}
-            </div>
-          </HoverSlideIn>
-
-        )}
       </div>
     </div>
   );
