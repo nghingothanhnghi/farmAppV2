@@ -208,8 +208,68 @@ const TableCard: React.FC<Props> = ({
                 onClick={() => live && onOpen(live.session_id)}
               />
             )}
+            {table.status === 'reserved' && onStatusChange && (
+              <Button
+                label="Release"
+                variant="secondary"
+                rounded="lg"
+                fullWidth
+                disabled={actionsDisabled}
+                icon={<IconLockOpen size={15} />}
+                iconPosition="left"
+                onClick={() => onStatusChange(table, 'release')}
+              />
+            )}
 
+            {table.status === 'maintenance' && onStatusChange && (
+              <Button
+                label="Release"
+                variant="secondary"
+                rounded="lg"
+                fullWidth
+                disabled={actionsDisabled}
+                icon={<IconLockOpen size={15} />}
+                iconPosition="left"
+                onClick={() => onStatusChange(table, 'release')}
+              />
+            )}
           </div>
+          {/* Status actions */}
+          {onStatusChange && table.status === 'available' && (
+            <>
+              <Button
+                label="Reserve"
+                variant="secondary"
+                rounded="full"
+                disabled={actionsDisabled}
+                icon={<IconBookmark size={15} />}
+                iconOnly
+                onClick={() => onStatusChange(table, 'reserve')}
+              />
+              <Button
+                label="Maintenance"
+                variant="secondary"
+                rounded="full"
+                disabled={actionsDisabled}
+                icon={<IconTool size={15} />}
+                iconOnly
+                onClick={() => onStatusChange(table, 'maintenance')}
+              />
+            </>
+          )}
+
+          {onStatusChange && table.status === 'reserved' && (
+            <Button
+              label="Maintenance"
+              variant="secondary"
+              rounded="full"
+              disabled={actionsDisabled}
+              icon={<IconTool size={15} />}
+              iconOnly
+              onClick={() => onStatusChange(table, 'maintenance')}
+            />
+          )}
+          {/* Edit / Delete */}
           {(onEdit || onDeactivate) && (
             <HoverSlideIn
               isHovered={isHovered}
@@ -243,38 +303,6 @@ const TableCard: React.FC<Props> = ({
             </HoverSlideIn>
           )}
         </div>
-
-        {table.status === 'reserved' && (
-          onStatusChange ? (
-            <div className="flex gap-2">
-              <Button label="Maintenance" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-                icon={<IconTool size={15} />} iconPosition="left"
-                onClick={() => onStatusChange(table, 'maintenance')} />
-              <Button label="Release" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-                icon={<IconLockOpen size={15} />} iconPosition="left"
-                onClick={() => onStatusChange(table, 'release')} />
-            </div>
-          ) : <p className="text-xs text-gray-400 text-center py-2">Reserved</p>
-        )}
-
-        {table.status === 'maintenance' && (
-          onStatusChange ? (
-            <Button label="Release" variant="secondary" rounded="lg" fullWidth disabled={actionsDisabled}
-              icon={<IconLockOpen size={16} />} iconPosition="left"
-              onClick={() => onStatusChange(table, 'release')} />
-          ) : <p className="text-xs text-gray-400 text-center py-2">Under maintenance</p>
-        )}
-
-        {onStatusChange && table.status === 'available' && (
-          <div className="flex gap-2 border-t border-gray-100 dark:border-white/10 pt-3">
-            <Button label="Reserve" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-              icon={<IconBookmark size={15} />} iconPosition="left"
-              onClick={() => onStatusChange(table, 'reserve')} />
-            <Button label="Maintenance" variant="secondary" rounded="lg" size="sm" fullWidth disabled={actionsDisabled}
-              icon={<IconTool size={15} />} iconPosition="left"
-              onClick={() => onStatusChange(table, 'maintenance')} />
-          </div>
-        )}
       </div>
     </div>
   );

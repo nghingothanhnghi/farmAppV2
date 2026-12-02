@@ -5,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import Modal from '../../common/Modal';
 import Button from '../../common/Button';
+import InlineNotice from '../../common/InlineNotice';
 import Tabs from '../../common/Tabs';
 import { IconCurrencyDong, IconPercentage } from '@tabler/icons-react';
 import {
@@ -143,43 +144,18 @@ const DiscountModal: React.FC<Props> = ({
     return (
         <Modal
             showCloseButton={false}
-            size="xsmall"
+            size="small"
             isOpen={isOpen}
             onClose={busy ? () => { } : onClose}
             title="Apply discount"
             content={
-                <div className="space-y-3 px-6 py-5 text-sm">
-                    <p>
+                <div className="space-y-3 px-6 pb-5 text-sm">
+                    <InlineNotice variant="info">
                         Enter an amount or percent, not both. A reason is required for a
                         non-zero discount. Enter amount 0 to remove it.
-                    </p>
+                    </InlineNotice>
 
                     {/* Discount type selector */}
-                    {/* <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-100 p-1 dark:bg-gray-800">
-                        <button
-                            type="button"
-                            onClick={() => handleTypeChange('amount')}
-                            disabled={busy}
-                            className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${discountType === 'amount'
-                                ? 'bg-white text-cyan-700 shadow-sm dark:bg-gray-700 dark:text-cyan-300'
-                                : 'text-gray-500 dark:text-gray-400'
-                                }`}
-                        >
-                            Fixed amount (₫)
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() => handleTypeChange('percent')}
-                            disabled={busy}
-                            className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${discountType === 'percent'
-                                ? 'bg-white text-cyan-700 shadow-sm dark:bg-gray-700 dark:text-cyan-300'
-                                : 'text-gray-500 dark:text-gray-400'
-                                }`}
-                        >
-                            Percentage (%)
-                        </button>
-                    </div> */}
                     <Tabs
                         variant="pill"
                         activeTab={discountType}
@@ -283,6 +259,7 @@ const DiscountModal: React.FC<Props> = ({
                         rounded="lg"
                         disabled={busy}
                         onClick={onClose}
+                        className="min-w-[150px]"
                     />
                 </div>
             }

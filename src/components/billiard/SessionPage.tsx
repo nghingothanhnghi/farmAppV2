@@ -115,7 +115,7 @@ const SessionPage: React.FC = () => {
     <div className="space-y-6 mx-auto max-w-3xl">
       <PageTitle
         title={`${bill.table_name ?? `${t('billiard_tables.cards.session_billiard.table')} #${bill.table_id}`} · ${t('billiard_tables.cards.session_billiard.label')} #${bill.session_id}`}
-        hideTitle={state === 'active'}
+        hideTitle={state === 'active' || state === 'stopped' || state === 'pending' || state === 'paid' || state === 'cancelled'}
         actions={backButton}
       />
       {state === 'active' && (
