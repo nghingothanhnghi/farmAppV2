@@ -292,7 +292,7 @@ const TableCard: React.FC<Props> = ({
               {onDeactivate && (
                 <Button
                   label={t('btn.deactivate', { defaultValue: 'Deactivate' })}
-                  variant="danger"
+                  variant="secondary"
                   rounded="full"
                   disabled={actionsDisabled}
                   onClick={() => onDeactivate(table)}
