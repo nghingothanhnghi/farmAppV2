@@ -16,6 +16,7 @@ interface TabsProps {
   onTabChange: (id: string) => void;
   className?: string;
   variant?: 'underline' | 'pill';
+  equalWidth?: boolean;
 }
 
 const Tabs: React.FC<TabsProps> = ({
@@ -24,6 +25,7 @@ const Tabs: React.FC<TabsProps> = ({
   onTabChange,
   className = '',
   variant = 'underline',
+  equalWidth = true,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [indicatorProps, setIndicatorProps] = useState({
@@ -83,7 +85,7 @@ const Tabs: React.FC<TabsProps> = ({
               type="button"
               onClick={() => onTabChange(tab.id)}
               className={`
-                relative z-10 flex flex-1 cursor-pointer items-center justify-center
+                relative z-10 flex ${equalWidth ? 'flex-1' : 'flex-none'} cursor-pointer items-center justify-center
                 gap-2 whitespace-nowrap font-medium text-sm
                 transition-colors duration-200 focus:outline-none
                 ${isPill

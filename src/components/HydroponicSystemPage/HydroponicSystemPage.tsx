@@ -505,8 +505,8 @@ const HydroponicSystemPage: React.FC = () => {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         variant="pill"
+        equalWidth={false}
       />
-
       {/* Refresh Button */}
       <div className="fixed bottom-50 lg:bottom-6 right-6">
         <Button
