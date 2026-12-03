@@ -22,7 +22,10 @@ import {
   IconTag,
   IconCategory2,
   IconPhotoVideo,
-  IconListTree
+  IconListTree,
+  IconBuildingBank,
+  IconPackage,
+  IconChartBar,
 } from '@tabler/icons-react';
 
 export interface MenuItem {
@@ -82,7 +85,7 @@ export const menuItems: MenuItem[] = [
         id: 'hydro-actuators',
         label: 'menu.portal.hydro_system.actuators',
         icon: IconGitCherryPick,
-      },      
+      },
       {
         id: 'hydro-sensors',
         label: 'menu.portal.hydro_system.sensors',
@@ -93,7 +96,7 @@ export const menuItems: MenuItem[] = [
         label: 'menu.portal.hydro_system.batches',
         icon: IconCarrot,
         to: '/dashboard/batches',
-      },      
+      },
     ],
   },
 
@@ -127,13 +130,13 @@ export const menuItems: MenuItem[] = [
         label: 'menu.portal.cms.categories',
         icon: IconCategory2,
         to: '/dashboard/cms/categories',
-      },   
+      },
       {
         id: 'cms-tags',
         label: 'menu.portal.cms.tags',
         icon: IconTag,
         to: '/dashboard/cms/tags',
-      },  
+      },
       {
         id: 'cms-media',
         label: 'menu.portal.cms.media',
@@ -145,13 +148,57 @@ export const menuItems: MenuItem[] = [
         label: 'menu.portal.cms.menus',
         icon: IconListTree,
         to: '/dashboard/cms/menus',
-      },                
-    ],    
+      },
+    ],
   },
-  { id: 'billiard', 
-    label: 'Billiard', 
-    icon: IconSportBillard, 
-    to: '/billiard' 
+  {
+    id: 'billiard',
+    label: 'Billiard',
+    icon: IconSportBillard,
+    children: [
+      {
+        id: 'billiard-tables',
+        label: 'menu.portal.billiard.tables',
+        icon: IconArticle,
+        to: '/billiard',
+      },
+      {
+        id: 'billiard-bank-inbox',
+        label: 'menu.portal.billiard.bank_inbox',
+        icon: IconCategory2,
+        to: '/billiard/bank-inbox',
+      },
+      {
+        id: 'billiard-bank-account',
+        label: 'menu.portal.billiard.bank_account',
+        icon: IconBuildingBank,
+        to: '/billiard/bank-account',
+      },
+      {
+        id: 'billiard-reports',
+        label: 'menu.portal.billiard.reports',
+        icon: IconChartBar,
+        to: '/billiard/reports',
+      },
+      {
+        id: 'billiard-pricing-rules',
+        label: 'menu.portal.billiard.pricing_rules',
+        icon: IconTag,
+        to: '/billiard/pricing-rules',
+      },
+      {
+        id: 'billiard-packages',
+        label: 'menu.portal.billiard.packages',
+        icon: IconPackage,
+        to: '/billiard/packages',
+      },
+      {
+        id: 'billiard-shifts',
+        label: 'menu.portal.billiard.shifts',
+        icon: IconCashRegister,
+        to: '/billiard/shifts',
+      }
+    ],
   },
   {
     id: 'users',

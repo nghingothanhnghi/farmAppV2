@@ -26,6 +26,16 @@
                 "tags": "Thẻ",
                 "media": "Phương tiện",
                 "menus": "Menu"
+            },
+            "billiard": {
+                "billiard_label":"Quản lý Bida",
+                "bank_inbox":"Đối soát chuyển khoản",
+                "bank_account":"Tài khoản ngân hàng",
+                "tables":"Bàn Bida",
+                "reports":"Báo cáo",
+                "pricing_rules":"Quy tắc tính giá",
+                "packages":"Gói chơi",
+                "shifts":"Ca thu ngân"
             }
         }
       },

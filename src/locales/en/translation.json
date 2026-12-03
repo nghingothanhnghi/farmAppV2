@@ -26,6 +26,16 @@
                 "tags": "Tags",
                 "media": "Media",
                 "menus": "Menus"
+            },
+            "billiard": {
+                "billiard_label":"Billiard Management",
+                "bank_inbox":"Bank Inbox",
+                "bank_account":"Bank Account",
+                "tables":"Tables",
+                "reports":"Reports",
+                "pricing_rules":"Pricing Rules",
+                "packages":"Packages",
+                "shifts":"Shifts"
             }
         }
       },
