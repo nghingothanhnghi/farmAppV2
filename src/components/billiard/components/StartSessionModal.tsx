@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import Modal from '../../common/Modal';
 import Button from '../../common/Button';
 import Spinner from '../../common/Spinner';
+import Tabs from '../../common/Tabs';
+import AnimatedSelector from '../../common/AnimatedSelector';
 import NumberInput from '../../common/NumberInput';
 import { FormGroup, FormLabel } from '../../common/Form';
 import { usePackages } from '../../../hooks/usePackages';
@@ -23,28 +25,6 @@ interface Props {
   /** Resolves true when the session started (the page navigates away). */
   onConfirm: (table: BilliardTable, payload?: StartTablePayload) => Promise<boolean>;
 }
-
-const Choice: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }> = ({
-  active,
-  onClick,
-  children,
-  disabled,
-}) => (
-  <Button
-    type="button"
-    onClick={onClick}
-    disabled={disabled}
-    variant="outline"
-    size="sm"
-    rounded="lg"
-    className={`transition-colors ${active
-        ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-200'
-        : 'border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-white/10 dark:text-gray-200 dark:hover:bg-white/5'
-      }`}
-  >
-    {children}
-  </Button>
-);
 
 const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onConfirm }) => {
   const { t } = useTranslation();
@@ -82,18 +62,37 @@ const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onCo
 
   const body = (
     <div className="px-7 pb-4 space-y-4 min-h-[220px]">
-      <div className="flex flex-wrap gap-2">
-        <Choice active={mode === 'open'} disabled={busy} onClick={() => setMode('open')}>
-          {t('billiard_tables.start.open', { defaultValue: 'Open play' })}
-        </Choice>
-        <Choice active={mode === 'timed'} disabled={busy} onClick={() => setMode('timed')}>
-          {t('billiard_tables.start.timed', { defaultValue: 'Timed play' })}
-        </Choice>
-        <Choice active={mode === 'package'} disabled={busy} onClick={() => setMode('package')}>
-          {t('billiard_tables.start.package', { defaultValue: 'Package' })}
-        </Choice>
-      </div>
-
+      <Tabs
+        variant="pill"
+        disabled={busy}
+        syncWithUrl={false}
+        equalWidth
+        activeTab={mode}
+        onTabChange={(id) => setMode(id as Mode)}
+        tabs={[
+          {
+            id: 'open',
+            label: t('billiard_tables.start.open', {
+              defaultValue: 'Open play',
+            }),
+            content: null,
+          },
+          {
+            id: 'timed',
+            label: t('billiard_tables.start.timed', {
+              defaultValue: 'Timed play',
+            }),
+            content: null,
+          },
+          {
+            id: 'package',
+            label: t('billiard_tables.start.package', {
+              defaultValue: 'Package',
+            }),
+            content: null,
+          },
+        ]}
+      />
       {mode === 'open' && (
         <p className="text-sm text-gray-600 dark:text-gray-300">
           {t('billiard_tables.start.open_note', { defaultValue: 'No time limit. The bill follows the real play time.' })}
@@ -107,13 +106,16 @@ const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onCo
               defaultValue: 'A countdown only. The table does not stop by itself and the bill still follows the real play time.',
             })}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {PRESETS.map((m) => (
-              <Choice key={m} active={minutes === m} disabled={busy} onClick={() => setMinutes(m)}>
-                {formatDuration(m)}
-              </Choice>
-            ))}
-          </div>
+          <AnimatedSelector
+            value={minutes}
+            onChange={setMinutes}
+            disabled={busy}
+            columns={4}
+            options={PRESETS.map((m) => ({
+              value: m,
+              label: formatDuration(m),
+            }))}
+          />
           <FormGroup className="space-y-1">
             <FormLabel htmlFor="start_minutes">
               {t('billiard_tables.start.minutes', { defaultValue: 'Minutes (1 to 1440)' })}
@@ -152,8 +154,8 @@ const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onCo
                       rounded="lg"
                       fullWidth
                       className={`h-auto justify-start p-3 text-left transition-colors ${selected
-                          ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40'
-                          : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/5'
+                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40'
+                        : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/5'
                         }`}
                     >
                       <div className="w-full space-y-1">

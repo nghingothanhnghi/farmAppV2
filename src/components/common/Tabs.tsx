@@ -17,6 +17,8 @@ interface TabsProps {
   className?: string;
   variant?: 'underline' | 'pill';
   equalWidth?: boolean;
+  disabled?: boolean;
+  syncWithUrl?: boolean;
 }
 
 const Tabs: React.FC<TabsProps> = ({
@@ -26,6 +28,8 @@ const Tabs: React.FC<TabsProps> = ({
   className = '',
   variant = 'underline',
   equalWidth = true,
+  disabled = false,
+  syncWithUrl= true
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [indicatorProps, setIndicatorProps] = useState({
@@ -35,21 +39,28 @@ const Tabs: React.FC<TabsProps> = ({
   const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
+    if (!syncWithUrl) return;
+
     const tabFromUrl = searchParams.get('tab');
 
-    if (tabFromUrl && tabs.some((tab) => tab.id === tabFromUrl) && tabFromUrl !== activeTab) {
+    if (
+      tabFromUrl && 
+      tabs.some((tab) => tab.id === tabFromUrl) && 
+      tabFromUrl !== activeTab
+    ) {
       onTabChange(tabFromUrl);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [syncWithUrl]);
 
   useEffect(() => {
+    if (!syncWithUrl) return;
     setSearchParams((prev) => {
       const newParams = new URLSearchParams(prev);
       newParams.set('tab', activeTab);
       return newParams;
     });
-  }, [activeTab, setSearchParams]);
+  }, [activeTab, setSearchParams, syncWithUrl]);
 
   useLayoutEffect(() => {
     if (!containerRef.current) return;
@@ -83,11 +94,13 @@ const Tabs: React.FC<TabsProps> = ({
               key={tab.id}
               data-id={tab.id}
               type="button"
+              disabled={disabled}
               onClick={() => onTabChange(tab.id)}
               className={`
                 relative z-10 flex ${equalWidth ? 'flex-1' : 'flex-none'} cursor-pointer items-center justify-center
                 gap-2 whitespace-nowrap font-medium text-sm
                 transition-colors duration-200 focus:outline-none
+                disabled:cursor-not-allowed disabled:opacity-50
                 ${isPill
                   ? `rounded-lg px-4 py-2 ${activeTab === tab.id
                     ? 'text-orange-700 dark:text-orange-300'
