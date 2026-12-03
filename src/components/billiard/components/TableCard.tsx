@@ -234,6 +234,8 @@ const TableCard: React.FC<Props> = ({
               />
             )}
           </div>
+
+
           {/* Status actions */}
           {onStatusChange && table.status === 'available' && (
             <>
@@ -257,6 +259,7 @@ const TableCard: React.FC<Props> = ({
               />
             </>
           )}
+          
 
           {onStatusChange && table.status === 'reserved' && (
             <Button
