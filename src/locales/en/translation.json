@@ -797,6 +797,16 @@
                 "title": "Close Shift",
                 "description": "Close the current shift and count the cash in the drawer. The expected cash is calculated from cash sales, pay-ins and pay-outs."
             }          
+        },
+        "start":{
+            "open": "Open play",
+            "open_note": "No time limit. The bill follows the real play time.",
+            "timed": "Timed play",
+            "timed_note": "A countdown only. The table does not stop by itself and the bill still follows the real play time",
+            "minutes": "Minutes (1 to 1440)",
+            "package": "Package",
+            "no_packages": "No active packages. A manager can add one in Packages.",
+            "package_note": "The package price covers table time. Time beyond the package is billed by the normal rule."
         }
     },
     "payment": {

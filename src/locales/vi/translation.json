@@ -797,7 +797,17 @@
                 "title": "Đóng Ca",
                 "description": "Đóng ca và kiểm đếm tiền mặt. Số tiền dự kiến được tính từ doanh thu, các khoản thu và chi trong ca."
             }                
-        }    
+        },
+        "start":{
+            "open": "Chơi tự do",
+            "open_note": "Không giới hạn thời gian. Hóa đơn sẽ theo dõi thời gian chơi thực tế.",
+            "timed": "Chơi theo giờ",
+            "timed_note": "Chỉ có bộ đếm ngược. Bàn không tự động dừng và hóa đơn vẫn theo dõi thời gian chơi thực tế",
+            "minutes": "Thời lượng (1–1440 phút)",
+            "package": "Gói dịch vụ",
+            "no_packages": "Hiện chưa có gói dịch vụ nào. Quản lý có thể thêm một gói trong phần Gói.",
+            "package_note": "Giá gói bao gồm thời gian sử dụng bàn. Thời gian vượt quá gói sẽ được tính theo giá thông thường."
+        }        
     },
     "payment": {
         "payment_title": "Quản lý Thanh toán",

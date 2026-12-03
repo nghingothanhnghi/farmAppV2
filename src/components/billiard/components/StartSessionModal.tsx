@@ -7,6 +7,7 @@ import Button from '../../common/Button';
 import Spinner from '../../common/Spinner';
 import Tabs from '../../common/Tabs';
 import AnimatedSelector from '../../common/AnimatedSelector';
+import VerticalSelector from '../../common/VerticalSelector';
 import NumberInput from '../../common/NumberInput';
 import { FormGroup, FormLabel } from '../../common/Form';
 import { usePackages } from '../../../hooks/usePackages';
@@ -134,60 +135,65 @@ const StartSessionModal: React.FC<Props> = ({ isOpen, onClose, table, busy, onCo
           ) : error && packages.length === 0 ? (
             <div className="text-center space-y-2 py-2">
               <p className="text-sm text-red-500">{error}</p>
-              <Button label="Retry" variant="secondary" size="sm" rounded="lg" onClick={actions.fetchPackages} />
+              <Button
+                label="Retry"
+                variant="secondary"
+                size="sm"
+                rounded="lg"
+                onClick={actions.fetchPackages}
+              />
             </div>
           ) : packages.length === 0 ? (
             <p className="text-sm text-gray-500 dark:text-gray-300">
-              {t('billiard_tables.start.no_packages', { defaultValue: 'No active packages. A manager can add one in Packages.' })}
+              {t('billiard_tables.start.no_packages', {
+                defaultValue: 'No active packages. A manager can add one in Packages.',
+              })}
             </p>
           ) : (
-            <ul className="space-y-2 max-h-64 overflow-y-auto pr-1">
-              {packages.map((p) => {
-                const selected = packageId === p.id;
-                return (
-                  <li key={p.id}>
-                    <Button
-                      type="button"
-                      disabled={busy}
-                      onClick={() => setPackageId(p.id)}
-                      variant="outline"
-                      rounded="lg"
-                      fullWidth
-                      className={`h-auto justify-start p-3 text-left transition-colors ${selected
-                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40'
-                        : 'border-gray-200 hover:bg-gray-50 dark:border-white/10 dark:hover:bg-white/5'
-                        }`}
-                    >
-                      <div className="w-full space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-medium text-gray-800 dark:text-gray-100">
-                            {p.name}
-                          </span>
-                          <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                            {formatMoneyString(p.price, DEFAULT_CURRENCY)}
-                          </span>
-                        </div>
-
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
-                          {formatDuration(p.duration_minutes)}
-                          {p.items?.length
-                            ? ` · ${p.items.map((i) => `${i.included_quantity} × ${i.product_name ?? `#${i.product_id}`}`).join(', ')}`
-                            : ''}
-                        </p>
-                      </div>
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
+            <VerticalSelector
+              selectionMode="single"
+              value={packageId}
+              onChange={setPackageId}
+              disabled={busy}
+              maxHeight={260}
+              gap={2}
+              hoverScale={1.01}
+              tapScale={0.98}
+              options={packages.map((p) => ({
+                value: p.id,
+                label: p.name,
+                description: [
+                  formatDuration(p.duration_minutes),
+                  ...(p.items?.length
+                    ? [
+                      p.items
+                        .map(
+                          (i) =>
+                            `${i.included_quantity} × ${i.product_name ?? `#${i.product_id}`
+                            }`
+                        )
+                        .join(', '),
+                    ]
+                    : []),
+                ].join(' · '),
+                rightContent: (
+                  <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                    {formatMoneyString(p.price, DEFAULT_CURRENCY)}
+                  </span>
+                ),
+              }))}
+            />
           )}
+
           <p className="text-xs text-gray-500 dark:text-gray-400">
             {t('billiard_tables.start.package_note', {
-              defaultValue: 'The package price covers table time. Time beyond the package is billed by the normal rule.',
+              defaultValue:
+                'The package price covers table time. Time beyond the package is billed by the normal rule.',
             })}
           </p>
         </div>
       )}
+
     </div>
   );
 
