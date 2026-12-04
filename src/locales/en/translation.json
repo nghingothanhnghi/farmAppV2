@@ -130,7 +130,9 @@
         "void_payment": "Void Payment",
         "show": "Show",
         "hide": "Hide",
-        "add_payment_line": "Add Line"
+        "add_payment_line": "Add Line",
+        "cancel_session": "Cancel Session",
+        "discount_session": "Discount"
     },
     "badge_status":{
         "inStock": "In Stock",

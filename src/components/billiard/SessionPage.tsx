@@ -119,8 +119,8 @@ const SessionPage: React.FC = () => {
         actions={backButton}
       />
       {state === 'active' && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 flex-wrap bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-4">
-          <div className="flex flex-col sm:w-2/3 sm:flex-row ">
+        <div className="flex flex-col sm:flex-row items-center justify-between flex-wrap bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
+          <div className="flex flex-col sm:w-2/3 sm:flex-row p-4">
             <img
               src={BilliardThumbnailImg}
               alt="Workspace"
@@ -131,7 +131,7 @@ const SessionPage: React.FC = () => {
               <p className='text-sm text-gray-500 dark:text-gray-400'>{`· ${t('billiard_tables.cards.session_billiard.label')} #${bill.session_id}`}</p>
             </div>
           </div>
-          <div className="text-center grid grid-cols-1 space-y-2">
+          <div className="text-center grid grid-cols-1 space-y-2 p-4">
             <h4 className="
             number-digital 
             min-w-[200px]
@@ -163,19 +163,21 @@ const SessionPage: React.FC = () => {
                 /></div>
             )}
           </div>
-          <div className={`grid w-full grid-cols-2 gap-2 ${canVoid ? 'sm:grid-cols-5' : 'sm:grid-cols-2'
+          <div className={`grid w-full grid-cols-2 gap-2 p-4 ${canVoid ? 'sm:grid-cols-5' : 'sm:grid-cols-2'
             }`}>
             {canVoid && (
               <>
-                <Button label="+30 min" variant="secondary" rounded="lg" disabled={busy}
+                <Button label="+30 min" variant="secondary" rounded="lg" disabled={busy} size="sm"
                   icon={<IconClockPlus size={16} />} iconPosition="left"
                   onClick={() => actions.extend(30)} />
-                <Button label="Discount" variant="secondary" rounded="lg" disabled={busy || !canAdjustDiscount}
+                <Button label={t('btn.discount_session')} variant="secondary" rounded="lg" disabled={busy || !canAdjustDiscount} size="sm"
                   icon={<IconDiscount2 size={16} />} iconPosition="left"
                   onClick={() => setDiscountOpen(true)} />
-                <Button label="Cancel session" variant="secondary" rounded="lg" disabled={busy}
+                <Button label={t('btn.cancel_session')} variant="secondary" rounded="lg" disabled={busy} size="sm"
                   icon={<IconX size={16} />} iconPosition="left"
                   onClick={() => setCancelOpen(true)} />
+
+
               </>
             )}
             <Button
@@ -185,11 +187,12 @@ const SessionPage: React.FC = () => {
               iconPosition="left"
               rounded="lg"
               disabled={busy}
+              size="sm"
               onClick={() => setAddOpen(true)}
             />
             <StartStopButtons
               status="playing"
-              size="md"
+              size="sm"
               busy={busy}
               onStop={() => setConfirmStopOpen(true)}
             />

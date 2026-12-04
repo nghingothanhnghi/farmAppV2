@@ -130,7 +130,9 @@
         "void_payment": "Hủy thanh toán",
         "show": "Chi tiết",
         "hide": "Đóng lại",
-        "add_payment_line": "Thêm khoản thanh toán"
+        "add_payment_line": "Thêm khoản thanh toán",
+        "cancel_session": "Hủy phiên",
+        "discount_session": "Giảm giá"
     },
     "badge_status":{
         "inStock": "Còn hàng",
