@@ -193,7 +193,7 @@ const PricingRuleFormModal: React.FC<Props> = ({ isOpen, onClose, rule, tables, 
               >
                 {PRICING_RULE_TYPES.map((type) => (
                   <option key={type} value={type}>
-                    {getBillingPolicyLabel(type)}
+                    {getBillingPolicyLabel(type, t)}
                   </option>
                 ))}
               </FloatingLabelSelect>
@@ -330,7 +330,6 @@ const PricingRuleFormModal: React.FC<Props> = ({ isOpen, onClose, rule, tables, 
               />
               <FieldError msg={errors.priority} />
             </FormGroup>
-
           </div>
 
           {serverError && <p className="text-red-500 text-xs">{serverError}</p>}

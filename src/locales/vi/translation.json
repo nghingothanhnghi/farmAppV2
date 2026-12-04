@@ -808,7 +808,18 @@
             "close_shift": {
                 "title": "Đóng Ca",
                 "description": "Đóng ca và kiểm đếm tiền mặt. Số tiền dự kiến được tính từ doanh thu, các khoản thu và chi trong ca."
-            }                
+            },
+            "discount_session": {
+                "title": "Giảm giá cho lượt chơi",
+                "description": "Áp dụng giảm giá cho hóa đơn của lượt chơi này.",
+                "choices": {
+                    "fixed_amount": "Giảm theo số tiền",
+                    "percentage": "Giảm theo phần trăm"
+                },
+                "helpers": {
+                    "choice_discount_message": "Vui lòng nhập số tiền giảm hoặc phần trăm giảm (chỉ chọn một). Cần nhập lý do khi áp dụng giảm giá. Để xóa giảm giá, nhập số tiền là 0."
+                }
+            }                         
         },
         "start":{
             "open": "Chơi tự do",
@@ -923,6 +934,14 @@
         "creditCard": "Thẻ tín dụng",
         "transferBank": "Chuyển khoản ngân hàng"
     },
+    "pricing": {
+        "ruleTypes": {
+            "per_minute": "Tính theo phút",
+            "hourly": "Tính theo giờ",
+            "block": "Tính theo khung giờ",
+            "minimum_hour": "Thời gian tối thiểu"
+        }
+    },    
     "info": {
         "order":{
             "message_01": "🧐 Đơn hàng không tìm thấy. Vui lòng quay lại sau."

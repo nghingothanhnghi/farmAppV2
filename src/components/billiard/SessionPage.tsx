@@ -165,15 +165,15 @@ const SessionPage: React.FC = () => {
                 /></div>
             )}
           </div>
-          <div 
+          <div
             className={`grid w-full grid-cols-2 gap-2 p-2 px-4 py-2
               rounded-b-lg
-  border border-gray-300 bg-gray-100
-  shadow-[0_3px_0_0_rgba(0,0,0,0.08),0_5px_12px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]
-  dark:border-gray-600 dark:bg-gray-800
-  dark:shadow-[0_3px_0_0_rgba(0,0,0,0.25),0_5px_12px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.05)]
+              border border-gray-300 bg-gray-100
+              shadow-[0_3px_0_0_rgba(0,0,0,0.08),0_5px_12px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]
+            dark:border-gray-600 dark:bg-gray-800
+              dark:shadow-[0_3px_0_0_rgba(0,0,0,0.25),0_5px_12px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.05)]
               ${canVoid ? 'sm:grid-cols-5' : 'sm:grid-cols-2'
-            }`}>
+              }`}>
             {canVoid && (
               <>
                 <Button label="+30 min" variant="secondary" rounded="lg" disabled={busy} size="sm"

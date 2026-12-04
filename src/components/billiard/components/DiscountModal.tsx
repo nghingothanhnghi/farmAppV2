@@ -2,6 +2,7 @@
 // src/components/billiard/components/DiscountModal.tsx
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import * as Yup from 'yup';
 import Modal from '../../common/Modal';
 import Button from '../../common/Button';
@@ -40,6 +41,8 @@ const DiscountModal: React.FC<Props> = ({
     onSubmit,
     initialDiscount,
 }) => {
+    const { t } = useTranslation();
+
     type DiscountType = 'amount' | 'percent';
     const [discountType, setDiscountType] =
         useState<DiscountType>('amount');
@@ -66,65 +69,6 @@ const DiscountModal: React.FC<Props> = ({
         setReason(initialReason ?? '');
         setErrors({});
     }, [isOpen, initialAmount, initialPercent, initialReason]);
-
-    // useEffect(() => {
-    //     if (!isOpen) return;
-
-    //     const existingAmount = Number(initialDiscount.discount ?? 0);
-    //     const existingPercent = Number(initialDiscount.discount_percent ?? 0);
-
-    //     setAmount(existingAmount > 0 ? String(existingAmount) : '');
-    //     setPercent(existingPercent > 0 ? String(existingPercent) : '');
-
-    //     setDiscountType(existingPercent > 0 ? 'percent' : 'amount');
-    //     setReason(initialDiscount.discount_reason ?? '');
-    //     setErrors({});
-    // }, [isOpen, initialDiscount]);
-
-    const handleSubmit = async () => {
-        const values: DiscountFormValues = {
-            amount,
-            percent,
-            reason,
-        };
-
-        try {
-            await discountSchema.validate(values, {
-                abortEarly: false,
-            });
-        } catch (err) {
-            if (err instanceof Yup.ValidationError) {
-                const validationErrors: Record<string, string> = {};
-
-                err.inner.forEach((item) => {
-                    if (item.path && !validationErrors[item.path]) {
-                        validationErrors[item.path] = item.message;
-                    }
-                });
-
-                setErrors(validationErrors);
-            }
-
-            return;
-        }
-
-        setErrors({});
-
-        // Removing a discount sends only `{ amount: 0 }`; a reason is not needed.
-        const payload: SessionDiscountPayload = isRemoval(amount, percent)
-            ? { amount: 0 }
-            : {
-                amount: amount === '' ? undefined : Number(amount),
-                percent: percent === '' ? undefined : Number(percent),
-                reason: reason.trim(),
-            };
-
-        const result = await onSubmit(payload);
-
-        if (result) {
-            onClose();
-        }
-    };
 
     const handleAmountChange = (value: string) => {
         const sanitized = value.replace(/\D/g, '');
@@ -168,18 +112,63 @@ const DiscountModal: React.FC<Props> = ({
         }));
     };
 
+    const handleSubmit = async () => {
+        const values: DiscountFormValues = {
+            amount,
+            percent,
+            reason,
+        };
+        try {
+            await discountSchema.validate(values, {
+                abortEarly: false,
+            });
+        } catch (err) {
+            if (err instanceof Yup.ValidationError) {
+                const validationErrors: Record<string, string> = {};
+
+                err.inner.forEach((item) => {
+                    if (item.path && !validationErrors[item.path]) {
+                        validationErrors[item.path] = item.message;
+                    }
+                });
+
+                setErrors(validationErrors);
+            }
+
+            return;
+        }
+
+        setErrors({});
+
+        // Removing a discount sends only `{ amount: 0 }`; a reason is not needed.
+        const payload: SessionDiscountPayload = isRemoval(amount, percent)
+            ? { amount: 0 }
+            : {
+                amount: amount === '' ? undefined : Number(amount),
+                percent: percent === '' ? undefined : Number(percent),
+                reason: reason.trim(),
+            };
+
+        const result = await onSubmit(payload);
+
+        if (result) {
+            onClose();
+        }
+    };
+
+
+
     return (
         <Modal
             showCloseButton={false}
             size="small"
             isOpen={isOpen}
             onClose={busy ? () => { } : onClose}
-            title="Apply discount"
+            title={t('billiard_tables.modals.discount_session.title')}
             content={
                 <div className="space-y-3 px-6 pb-5 text-sm">
                     <InlineNotice variant="info">
-                        Enter an amount or percent, not both. A reason is required for a
-                        non-zero discount. Enter amount 0 to remove it.
+                        {t('billiard_tables.modals.discount_session.helpers.choice_discount_message')}
                     </InlineNotice>
 
                     {/* Discount type selector */}
@@ -191,13 +180,13 @@ const DiscountModal: React.FC<Props> = ({
                         tabs={[
                             {
                                 id: 'amount',
-                                label: 'Fixed amount',
+                                label: t('billiard_tables.modals.discount_session.choices.fixed_amount'),
                                 icon: <IconCurrencyDong size={18} />,
                                 content: null,
                             },
                             {
                                 id: 'percent',
-                                label: 'Percentage',
+                                label: t('billiard_tables.modals.discount_session.choices.percentage'),
                                 icon: <IconPercentage size={18} />,
                                 content: null,
                             },
@@ -230,15 +219,12 @@ const DiscountModal: React.FC<Props> = ({
                                 className="w-full"
                             />
                         )}
-
                         {errors[discountType] && (
                             <p className="text-xs text-red-500">
                                 {errors[discountType]}
                             </p>
                         )}
                     </FormGroup>
-
-
                     {/* Required reason */}
                     <FormGroup className="space-y-1">
                         <FloatingLabelTextarea

@@ -7,6 +7,7 @@ import type {
   PricingParams,
   PricingRule,
   PricingRuleParams,
+  PricingRuleType,
 } from '../models/interfaces/Billiard';
 import { DAYS_OF_WEEK } from '../models/interfaces/Billiard';
 
@@ -24,8 +25,18 @@ const POLICY_LABELS: Record<string, string> = {
 };
 
 /** Readable label for any billing_policy / rule_type; unknown values are humanized, never hidden. */
-export const getBillingPolicyLabel = (policy?: string | null): string =>
-  policy ? POLICY_LABELS[policy] ?? humanize(policy) : '';
+export const getBillingPolicyLabel = (
+  policy?: string | null,
+  t?: (key: string) => string,
+): string => {
+  if (!policy) return '';
+
+  if (t) {
+    return t(`pricing.ruleTypes.${policy}`);
+  }
+
+  return POLICY_LABELS[policy] ?? humanize(policy);
+};
 
 const positiveInt = (v: unknown): number | null => {
   const n = typeof v === 'string' ? Number(v) : v;

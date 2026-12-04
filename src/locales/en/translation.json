@@ -10,9 +10,9 @@
         "contact": "Contact",
         "features": "Features",
         "setup": "Easy Setup",
-        "portal":{
+        "portal": {
             "hydro_system": {
-                "hydro_system_label":"Hydroponic System",
+                "hydro_system_label": "Hydroponic System",
                 "dashboard": "Dashboard",
                 "devices": "Devices",
                 "actuators": "Actuators",
@@ -20,26 +20,26 @@
                 "batches": "Batches"
             },
             "cms": {
-                "cms_label":"Content Management",
-                "posts":"Posts",
-                "categories":"Categories",
+                "cms_label": "Content Management",
+                "posts": "Posts",
+                "categories": "Categories",
                 "tags": "Tags",
                 "media": "Media",
                 "menus": "Menus"
             },
             "billiard": {
-                "billiard_label":"Billiard Management",
-                "bank_inbox":"Bank Inbox",
-                "bank_account":"Bank Account",
-                "tables":"Tables",
-                "reports":"Reports",
-                "pricing_rules":"Pricing Rules",
-                "packages":"Packages",
-                "shifts":"Shifts"
+                "billiard_label": "Billiard Management",
+                "bank_inbox": "Bank Inbox",
+                "bank_account": "Bank Account",
+                "tables": "Tables",
+                "reports": "Reports",
+                "pricing_rules": "Pricing Rules",
+                "packages": "Packages",
+                "shifts": "Shifts"
             }
         }
-      },
-    "btn":{
+    },
+    "btn": {
         "verify_code": "Verify Code",
         "resend_code": "Resend Code",
         "add_to_cart": "Add to cart",
@@ -134,14 +134,14 @@
         "cancel_session": "Cancel Session",
         "discount_session": "Discount"
     },
-    "badge_status":{
+    "badge_status": {
         "inStock": "In Stock",
         "outStock": "Contact",
         "lowStock": "Low Stock",
         "on": "On",
-        "off": "Off", 
-        "up": "Up", 
-        "down": "Down", 
+        "off": "Off",
+        "up": "Up",
+        "down": "Down",
         "stop": "Stop",
         "auto": "Auto",
         "manual": "Manual",
@@ -168,14 +168,14 @@
         "open": "Open",
         "closed": "Closed"
     },
-    "loading_state":{
+    "loading_state": {
         "message_01": "Loading banner..."
     },
-    "select":{
+    "select": {
         "actuators_filter": {
             "all": "All"
         },
-        "category":{
+        "category": {
             "label": "Danh mục",
             "placeholder": "Chọn danh mục...",
             "options": {
@@ -183,11 +183,11 @@
                 "organic_food": "Organic"
             }
         },
-        "brand":{
+        "brand": {
             "label": "Nhãn hiệu",
             "placeholder": "Chọn nhãn hiệu..."
         },
-        "priceRange":{
+        "priceRange": {
             "label": "Mức giá",
             "placeholder": "Chọn mức giá...",
             "options": {
@@ -196,7 +196,7 @@
                 "lowest_price": "Lowest price"
             }
         },
-        "theme":{
+        "theme": {
             "label": "Theme",
             "placeholder": "Chọn giao diện...",
             "options": {
@@ -205,135 +205,135 @@
                 "dark": "Dark"
             },
             "message": "Choose how the interface looks."
-        },        
-        "country":{
+        },
+        "country": {
             "label": "Country",
             "placeholder": "Select your country"
         },
-        "city":{
+        "city": {
             "label": "City/Province",
             "placeholder": "Select your city/province..."
         },
-        "dist":{
+        "dist": {
             "label": "",
             "placeholder": ""
         },
-        "ward":{
+        "ward": {
             "label": "",
             "placeholder": ""
         },
-        "select_products_billiard":{
+        "select_products_billiard": {
             "label": "Product",
             "placeholder": "Choose foods/drinks"
         }
     },
-    "input":{
-        "stage_name":{
+    "input": {
+        "stage_name": {
             "label": "Name",
             "placeholder": "Ex: Seedling, Harvest, etc...."
         },
-        "plant_name":{
+        "plant_name": {
             "label": "Name",
             "placeholder": "Ex: tomato, salad etc...."
-        },   
-        "plan_name":{
+        },
+        "plan_name": {
             "label": "Name",
             "placeholder": "e.g. Summer Plan"
-        },               
-        "sensor_key":{
+        },
+        "sensor_key": {
             "label": "Sensor Key (Optional)",
             "placeholder": "Ex: temperature, moisture, ec, water_level, etc...."
-        },     
-        "search_purchase_order":{
+        },
+        "search_purchase_order": {
             "label": "Search with purchase order code",
             "placeholder": "Typing your Purchase Order Code..."
         },
-        "fullName":{
+        "fullName": {
             "label": "Full Name",
             "placeholder": ""
         },
-        "firstName":{
+        "firstName": {
             "label": "First Name",
             "placeholder": ""
         },
-        "lastName":{
+        "lastName": {
             "label": "Last Name",
             "placeholder": ""
         },
-        "email":{
+        "email": {
             "label": "Email",
             "placeholder": "abc@gmail.com",
             "helper_email_reset_new_password_verify": "Enter your email address to receive a 6-digit reset code. Make sure it's the same email you used to register."
         },
-        "phone":{
+        "phone": {
             "label": "Phone Number",
             "placeholder": ""
         },
-        "title":{
+        "title": {
             "label": "Title",
             "placeholder": ""
         },
-        "message":{
+        "message": {
             "label": "Message",
             "placeholder": ""
         },
-        "address":{
+        "address": {
             "label": "Address",
             "placeholder": ""
         },
-        "postalCode":{
+        "postalCode": {
             "label": "Postal Code",
             "placeholder": ""
         },
-        "username":{
+        "username": {
             "label": "Username (email)",
-            "placeholder": "Enter your username"  
+            "placeholder": "Enter your username"
         },
-        "password":{
+        "password": {
             "label": "Password",
-            "placeholder": "Enter your password"  
+            "placeholder": "Enter your password"
         },
-        "new_password":{
+        "new_password": {
             "label": "New Password",
             "placeholder": "Enter your new password",
             "helper": "To keep your account secure, please create a new password. Make sure it’s at least 8 characters long and includes a mix of letters, numbers, and symbols."
         },
-        "searchByName":{
+        "searchByName": {
             "label": "Search by Name",
             "placeholder": ""
         },
-        "payment_method":{
+        "payment_method": {
             "label": "Pay by",
             "placeholder": ""
         },
-        "card_number":{
+        "card_number": {
             "label": "Card Number",
             "placeholder": ""
         },
-        "expired_date":{
+        "expired_date": {
             "label": "Expiration Date",
             "placeholder": ""
         },
-        "cvv_length":{
+        "cvv_length": {
             "label": "CVV",
             "placeholder": ""
         },
-        "start_time":{
+        "start_time": {
             "label": "Start Time",
             "placeholder": ""
         },
-        "end_time":{
+        "end_time": {
             "label": "End Time",
             "placeholder": ""
         },
-        "repeat_days":{
+        "repeat_days": {
             "label": "Repeat Days",
             "placeholder": "selected"
         },
         "dayStart": {
             "label": "Day Start",
             "placeholder": ""
-        },        
+        },
         "dayEnd": {
             "label": "Day End",
             "placeholder": ""
@@ -342,85 +342,85 @@
             "label": "Quantity",
             "placeholder": ""
         },
-        "hourly_rate":{
+        "hourly_rate": {
             "label": "Hourly rate (VND)",
-            "placeholder":""
+            "placeholder": ""
         },
-        "table_name":{
+        "table_name": {
             "label": "Table name",
-            "placeholder":""
+            "placeholder": ""
         },
-        "from":{
+        "from": {
             "label": "From",
-            "placeholder":""
+            "placeholder": ""
         },
-        "to":{
+        "to": {
             "label": "To",
-            "placeholder":""
+            "placeholder": ""
         },
-        "handed_over_optional":{
+        "handed_over_optional": {
             "label": "Handed over (optional)",
-            "placeholder":""
+            "placeholder": ""
         },
-        "amount_handed_over":{
+        "amount_handed_over": {
             "label": "Amount handed over",
-            "placeholder":""
+            "placeholder": ""
         },
-        "amount":{
+        "amount": {
             "label": "Amount",
-            "placeholder":"Enter transaction amount"
+            "placeholder": "Enter transaction amount"
         },
-        "reason_min_length":{
+        "reason_min_length": {
             "label": "Reason (at least 3 characters)",
-            "placeholder":"Enter reason for transaction..."
+            "placeholder": "Enter reason for transaction..."
         },
-        "counted_cash":{
+        "counted_cash": {
             "label": "Counted Cash",
-            "placeholder":"Enter total cash counted"
+            "placeholder": "Enter total cash counted"
         },
-        "note_optional":{
+        "note_optional": {
             "label": "Note (optional)",
-            "placeholder":"Enter additional notes..."
-        }, 
-        "opening_float":{
-            "label": "Opening float (0 if empty)",
-            "placeholder":"Enter starting cash amount"
-        },                    
-        "change_due":{
-            "label": "Change due",
-            "placeholder":""
+            "placeholder": "Enter additional notes..."
         },
-        "reset_password":{
+        "opening_float": {
+            "label": "Opening float (0 if empty)",
+            "placeholder": "Enter starting cash amount"
+        },
+        "change_due": {
+            "label": "Change due",
+            "placeholder": ""
+        },
+        "reset_password": {
             "label": "Reset Password",
-            "placeholder":""
-        },        
-        "digit_code":{
+            "placeholder": ""
+        },
+        "digit_code": {
             "label": "",
-            "placeholder":"",
+            "placeholder": "",
             "helper": "Please enter the 6-digit code we sent to your email. Only numbers are allowed.",
             "helper_expired_code": "This code will expire in",
             "helper_dont_received_code": "Don't received code?"
         }
     },
-    "toggle":{
+    "toggle": {
         "actuator_linked": {
             "label": "Online"
         },
         "actuator_unlinked": {
             "label": "Offline"
         },
-        "actuator_isActive":{
+        "actuator_isActive": {
             "label": "Kích hoạt",
             "description": "Cho phép điều khiển và tự động hóa"
         },
-        "actuator_defaultState":{
+        "actuator_defaultState": {
             "label": "Default State",
             "description": "Initial state when device boots"
         },
-        "mode":{
+        "mode": {
             "label": "Mode"
-        },         
-        "interval_mode":{
+        },
+        "interval_mode": {
             "label": "Interval mode"
         },
         "time_range_mode": {
@@ -441,7 +441,7 @@
         "sensor_off": "Sensor Offline"
     },
     "dataGrid": {
-        "headerName":{
+        "headerName": {
             "purchaseOrder": "Purchase Order",
             "items": "Products",
             "subTotal": "SubTotal",
@@ -452,7 +452,7 @@
             "actions": "Actions",
             "status": "Status",
             "stage_name": "Name",
-            "plant_name":"Name",
+            "plant_name": "Name",
             "plan_name": "Name",
             "used_by": "Used by",
             "description": "Description",
@@ -464,9 +464,9 @@
             "time_played": "Time Played",
             "total_time_played": "Total Time",
             "revenue": "Revenue",
-            "unPaid": "Unpaid"            
+            "unPaid": "Unpaid"
         },
-        "bodyName":{
+        "bodyName": {
             "no_matching_results": "No matching results"
         },
         "fallback": {
@@ -478,7 +478,7 @@
         "progress": {
             "days": "{{count}} days"
         },
-        "pagination":{
+        "pagination": {
             "to": "to",
             "of": "of",
             "page": "page",
@@ -491,7 +491,7 @@
             "rowPerPage": "Show {{count}} rows per page"
         }
     },
-    "paging":{
+    "paging": {
         "showing": "Showing",
         "pageSize": "Page size",
         "to": "to",
@@ -510,7 +510,7 @@
         "tphcm": "HoChiMinh City",
         "hanoi": "HaNoi"
     },
-    "page_title":{
+    "page_title": {
         "home": "Home",
         "store": "Store",
         "product": "Product",
@@ -523,7 +523,7 @@
         "login": "Sign in to continue",
         "reset_password": "Reset Password"
     },
-    "section_title":{
+    "section_title": {
         "view_by_another_auth": "Login with",
         "view_by_info": "Infomation",
         "view_by_go-to": "Go to?",
@@ -556,7 +556,7 @@
         },
         "view_by_featured_post": "Articles about cars, car toys",
         "view_by_filter": "View by?",
-        "view_by-review_summary":{
+        "view_by-review_summary": {
             "customer_reviews": "Customer reviews",
             "outOf": "out of",
             "global_ratings": "Global ratings",
@@ -565,28 +565,28 @@
             "count_plural": "{{count}} global ratings",
             "noRating": "No rating"
         },
-        "view_by-add_review":{
+        "view_by-add_review": {
             "user_review": "Submit a review?",
             "voted_star": "Your vote",
             "global_ratings": "Global ratings",
             "placeholder_message": "Write your review here..."
         },
-        "view_by_reviews_list":{
+        "view_by_reviews_list": {
             "review_title": "Comments",
             "reviewed_by": "Reviewed by {{name}}",
             "review_helpful": "Was it helpful to you?",
             "review_verified": "Verified"
         },
-        "view_by_accept_payment":{
+        "view_by_accept_payment": {
             "accenpt_payment_title": "Payment Partners"
         },
-        "view_by_user_shipping_info":{
+        "view_by_user_shipping_info": {
             "title": "Shipping Info"
         },
-        "view_by_user_payment_info":{
+        "view_by_user_payment_info": {
             "title": "Payment Info"
         },
-        "view_by_user_order_confirmation":{
+        "view_by_user_order_confirmation": {
             "title": "Order Confirmation"
         }
     },
@@ -597,7 +597,7 @@
         "title_list": "Devices",
         "label": "Device"
     },
-    "actuator":{
+    "actuator": {
         "title_list": "Actuators"
     },
     "hydro_system": {
@@ -665,38 +665,38 @@
             "growth_prediction": {
                 "label": "Growth Prediction",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "No growth prediction detected."          
+                "noData": "No growth prediction detected."
             },
             "health_growth": {
                 "label": "Health & Growth",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "No health & growth detected."          
+                "noData": "No health & growth detected."
             },
             "anomalies": {
                 "label": "Anomalies",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "No anomalies detected."          
+                "noData": "No anomalies detected."
             },
             "recommendations": {
                 "label": "Recommendations",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "No recommendations detected."          
+                "noData": "No recommendations detected."
             }
         },
-        "stages":{
+        "stages": {
             "stages_title": "Stages",
             "stage_title": "Stage"
         }
     },
     "billiard_tables": {
-        "billiard_tables_title":"Billiard Tables",
+        "billiard_tables_title": "Billiard Tables",
         "billiard_tables_description": "Start a table, track play time and add drinks or snacks to the bill.",
         "table_usage_report_title": "Table Usage Report",
         "table_usage_report_description": "Play count, time and revenue per table.",
         "pricing_rules_title": "Pricing rules",
         "packages_title": "Packages",
         "packages_description": "A fixed price for a number of minutes of table time, with some products included free. Time beyond the package is billed by the normal pricing rule.",
-        "pricing_rules_description": "Happy hours, peak rates, block and minimum billing. A session keeps the rule that matched when it started.",        
+        "pricing_rules_description": "Happy hours, peak rates, block and minimum billing. A session keeps the rule that matched when it started.",
         "games": {
             "title": "Games",
             "start_first": "Start game 1",
@@ -723,7 +723,7 @@
             "description": "Monitor billiard controllers sending table and scoring updates. Automatically refreshes every 30 seconds.",
             "noData": "No controllers found."
         },
-        "billing":{
+        "billing": {
             "pricing": "Pricing",
             "rate": "Rate",
             "rule": "Rule",
@@ -747,70 +747,81 @@
             "paidBy": "Paid by",
             "thankYou": "Thank you!",
             "checkBillBeforePaying": "Please check your bill before paying."
-        },            
+        },
         "cards": {
             "session_billiard": {
                 "label": "Session",
                 "table": "Table"
             },
-            "times_played_billiard":{
+            "times_played_billiard": {
                 "label": "Times Played"
             },
-            "total_time_billiard":{
+            "total_time_billiard": {
                 "label": "Tổng thời gian chơi"
             },
-            "total_revenue_billiard":{
+            "total_revenue_billiard": {
                 "label": "Tổng doanh thu"
             },
-            "total_unPaid_billiard":{
+            "total_unPaid_billiard": {
                 "label": "Chưa thanh toán"
-            },             
+            },
             "items": "Items",
             "fee_table": "Table Fee",
             "fee_product": "Foods/Drinks",
             "fee_total": "Total",
-            "items_content":{
+            "items_content": {
                 "noData": "No recent alerts"
             },
             "package": "Package",
             "discount": "Discount",
             "overtime": "Overtime ",
-            "remaining":"Remaining "
+            "remaining": "Remaining "
         },
         "modals": {
             "items": {
                 "title": "Add Item",
                 "description": "Add drinks or snacks to the bill for this table."
             },
-            "void":{
+            "void": {
                 "title": "Void {{amount}}",
                 "description": "The bill will reopen and can be paid again. Give a reason for the record."
             },
-            "pay":{
+            "pay": {
                 "title": "Pay {{amount}}",
                 "description": ""
-            },            
+            },
             "table": {
                 "title": "New Table",
                 "description": ""
             },
-            "confirm":{
-                "stop_session":{
+            "confirm": {
+                "stop_session": {
                     "message": "Stop this session? The timer ends and the bill is finalised."
                 },
-                "delete_price_rule":{
+                "delete_price_rule": {
                     "message": "Delete the rule \"{{name}}\"? Running and finished bills are not affected, but new sessions will no longer use it."
                 }
             },
-            "print":{
+            "print": {
                 "preview": "Print Preview"
             },
             "close_shift": {
                 "title": "Close Shift",
                 "description": "Close the current shift and count the cash in the drawer. The expected cash is calculated from cash sales, pay-ins and pay-outs."
-            }          
+            },
+            "discount_session": {
+                "title": "Apply Discount",
+                "description": "Apply a discount to the bill for this session. The bill will be finalised and can be paid again.",
+                "choices": {
+                    "fixed_amount": "Fixed amount",
+                    "percentage": "Percentage"
+                },
+                "helpers": {
+                    "choice_discount_message": "Enter either a discount amount or a percentage (not both). Please add a reason for any discount. To remove a discount, enter 0 as the amount."
+                }
+            }
         },
-        "start":{
+        "start": {
             "open": "Open play",
             "open_note": "No time limit. The bill follows the real play time.",
             "timed": "Timed play",
@@ -838,7 +849,7 @@
         "line_failed": "Payment line failed",
         "line_voided": "Payment line voided",
         "order_paid": "Bill fully paid"
-    },    
+    },
     "cashier": {
         "page_header": {
             "title": "Cash drawer",
@@ -889,7 +900,7 @@
         "pending": "Payment in progress",
         "paid": "Paid",
         "cancelled": "Cancelled"
-    },    
+    },
     "bank_account": {
         "page_header": {
             "title": "Bank Account",
@@ -905,15 +916,15 @@
         "unmatched": "Unmatched",
         "matched": "Matched",
         "ignored": "Ignored"
-    },    
+    },
     "post": {
         "page_header": {
             "title": "Post Management",
             "description": "Create, edit, and organize your posts with ease. Manage content, categories, and publishing status all in one place."
         }
-    },    
-    "placeholder_message":{
-        "search":{
+    },
+    "placeholder_message": {
+        "search": {
             "message_01": "No matching products found.",
             "message_02": "Find by car name,..",
             "message_03": "Search by name, address, or district..."
@@ -924,14 +935,22 @@
         "creditCard": "Credit Card",
         "transferBank": "Bank Transfer"
     },
+    "pricing": {
+        "ruleTypes": {
+            "per_minute": "Per minute",
+            "hourly": "Per hour",
+            "block": "Time block",
+            "minimum_hour": "Minimum time"
+        }
+    },
     "info": {
-        "order":{
+        "order": {
             "message_01": "🧐 No orders found."
         },
-        "banner":{
+        "banner": {
             "message_01": "No banners available."
         },
-        "product":{
+        "product": {
             "message_01": "No products found for the selected filters.",
             "message_02": "No featured products available at the moment."
         },
@@ -953,18 +972,18 @@
         "wishlist": {
             "message_01": "Your wishlist is empty!"
         },
-        "checkout":{
+        "checkout": {
             "message_01": "You can proceed with guest checkout without creating an account."
         },
-        "actuator":{
+        "actuator": {
             "message_01": "No schedules yet for this actuator."
         }
     },
     "warning": {
-        "cart":{
+        "cart": {
             "message_01": "{{name}} removed from the cart."
         },
-        "split_method":{
+        "split_method": {
             "split_total_warning": "Lines must add up exactly to {{amount}}. Card cannot be mixed into a split."
         }
     },
@@ -974,19 +993,19 @@
             "message_02": "Quantity must be at least 1.",
             "message_03": "Cart cleared."
         },
-        "order":{
+        "order": {
             "message_01": "Failed to create order",
             "message_02": "Error: {{error}}",
             "message_03": "⛔ Please add items to your cart to proceed.",
             "message_04": "🤔 Đơn hàng không thể hiển thị. Vui lòng quay lại sau."
         },
-        "banner":{
+        "banner": {
             "message_01": "Error. fetching banners..."
         },
-        "product":{
+        "product": {
             "message_01": "🤔 Error fetching products. Please try again later."
         },
-        "contact":{
+        "contact": {
             "message_01": "Tin nhắn của quý khách không thể gửi. Vui lòng gọi hotline để hỗ trợ. Xin cám ơn!"
         },
         "review": {
@@ -997,36 +1016,36 @@
         }
     },
     "success": {
-        "auth":{
+        "auth": {
             "message_01": "Logged out successfully",
             "message_02": "Login successful!"
-        },       
-        "order":{
+        },
+        "order": {
             "message_01": "Order placed successfully!",
             "message_02": ""
         },
-        "cart":{
+        "cart": {
             "message_01": "{{itemName}} added to your cart!",
             "message_02": "{{itemName}} has been removed from your cart!",
             "message_03": "{{name}} added to the cart."
         },
-        "wishlist":{
+        "wishlist": {
             "message_01": "{{itemName}} added to your wishlist!",
             "message_02": "{{itemName}} has been removed from your wishlist!"
-        },    
-        "contact":{
+        },
+        "contact": {
             "message_01": "Your message has been sent successfully!"
         },
         "review": {
             "message_01": "Your review has been submitted!"
         }
     },
-    "confirm":{
-        "cart":{
+    "confirm": {
+        "cart": {
             "message_01": "{{itemName}} added to your cart!",
             "message_02": "{{itemName}} has been removed from your cart!",
             "message_03": "Are you sure want to remove <b>{{itemName}}</b>? We’ll miss it! 😊"
-        }    
+        }
     },
     "validation": {
         "firstNameRequired": "First Name is required",
