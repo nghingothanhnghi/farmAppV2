@@ -31,7 +31,7 @@ export const getBillingPolicyLabel = (
 ): string => {
   if (!policy) return '';
 
-  if (t) {
+  if (t && Object.prototype.hasOwnProperty.call(POLICY_LABELS, policy)) {
     return t(`pricing.ruleTypes.${policy}`);
   }
 

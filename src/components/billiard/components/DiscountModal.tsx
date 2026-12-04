@@ -102,8 +102,6 @@ const DiscountModal: React.FC<Props> = ({
 
     const handleTypeChange = (type: DiscountType) => {
         setDiscountType(type);
-        setAmount('');
-        setPercent('');
 
         setErrors((prev) => ({
             ...prev,

@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import DataGrid from '../../common/dataGrid/dataGrid';
 import Badge from '../../common/Badge';
 import Button from '../../common/Button';
+import { useTranslation } from 'react-i18next';
 import ActionButtons from '../../common/dataGrid/actionButton';
 import {
     DEFAULT_CURRENCY,
@@ -35,7 +36,7 @@ const PricingRulesTable: React.FC<Props> = ({
     onToggleActive,
     onDelete,
 }) => {
-
+const { t } = useTranslation();
     // Highest priority first, then newest.
     const sorted = useMemo(
         () => [...rules].sort((a, b) => b.priority - a.priority || b.id - a.id),
@@ -56,13 +57,13 @@ const PricingRulesTable: React.FC<Props> = ({
                 flex: 1,
                 cellStyle: { display: "flex", alignItems: "center" },
                 minWidth: 160,
-                valueFormatter: (p: any) => getBillingPolicyLabel(p.value),
+                valueFormatter: (p: any) => getBillingPolicyLabel(p.value, t),
                 cellRenderer: (p: any) => {
                     const paramsText = describePricingParams(p.data?.params);
 
                     return (
                         <div className="py-1 whitespace-normal leading-tight">
-                            <div>{getBillingPolicyLabel(p.data?.rule_type)}</div>
+                            <div>{getBillingPolicyLabel(p.data?.rule_type, t)}</div>
                             <div className="text-[10px] text-gray-500 dark:text-gray-400">
                                 {paramsText && <span className="block text-[0.625rem] text-gray-500 dark:text-gray-400">{paramsText}</span>}
                             </div>
@@ -189,6 +190,7 @@ const PricingRulesTable: React.FC<Props> = ({
         onEdit,
         onToggleActive,
         onDelete,
+        t,
     ]);
 
     return (
