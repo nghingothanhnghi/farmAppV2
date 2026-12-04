@@ -34,8 +34,8 @@ const StartStopButtons: React.FC<Props> = ({
     : busy ? 'Stopping...' : t('btn.stop_session');
 
   const buttonIcon = status === 'available'
-    ? <IconPlayerPlay />
-    : <IconPlayerStop />;
+    ? <IconPlayerPlay size={16} />
+    : <IconPlayerStop size={16} />;
 
   if (
     (status === 'available' && onStart) ||

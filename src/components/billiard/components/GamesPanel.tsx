@@ -83,11 +83,11 @@ const GamesPanel: React.FC<Props> = ({ games, activeGame, busy, onStart, onScore
               onPlus={() => onScore(activeGame.id, 'B', 1)} onMinus={() => onScore(activeGame.id, 'B', -1)} />
           </div>
           <div className="flex flex-wrap justify-center gap-2">
-            <Button label={t(`${g}.reset`)} variant="secondary" rounded="lg" disabled={busy}
+            <Button label={t(`${g}.reset`)} variant="secondary" size="sm" rounded="lg" disabled={busy}
               onClick={() => onReset(activeGame.id)} />
-            <Button label={t(`${g}.new`)} variant="secondary" rounded="lg" disabled={busy}
+            <Button label={t(`${g}.new`)} variant="secondary" size="sm" rounded="lg" disabled={busy}
               onClick={() => onNewGame(activeGame.id)} />
-            <Button label={t(`${g}.finish`)} rounded="lg" disabled={busy}
+            <Button label={t(`${g}.finish`)} variant="dark" size="sm" rounded="lg" disabled={busy} 
               onClick={() => onFinish(activeGame.id)} />
           </div>
         </>
@@ -102,7 +102,7 @@ const GamesPanel: React.FC<Props> = ({ games, activeGame, busy, onStart, onScore
             />
           )}
           <Button label={games.length === 0 ? t(`${g}.start_first`) : t(`${g}.start_next`)} rounded="lg"
-            disabled={busy} onClick={onStart} />
+            disabled={busy} onClick={onStart} variant="dark" size="sm" />
         </div>
       )}
 
