@@ -43,13 +43,46 @@ const positiveInt = (v: unknown): number | null => {
 };
 
 /** "30-minute blocks", "60-minute minimum". Empty string when there is nothing to say. */
-export const describePricingParams = (params?: PricingParams | PricingRuleParams | null): string => {
+// export const describePricingParams = (params?: PricingParams | PricingRuleParams | null): string => {
+//   if (!params || typeof params !== 'object') return '';
+//   const parts: string[] = [];
+//   const block = positiveInt(params.block_minutes);
+//   const min = positiveInt(params.min_minutes);
+//   if (block) parts.push(`${block}-minute blocks`);
+//   if (min) parts.push(`${min}-minute minimum`);
+//   return parts.join(', ');
+// };
+/**
+ * Describe pricing parameters.
+ * Example: "30-minute blocks", "60-minute minimum".
+ */
+export const describePricingParams = (
+  params?: PricingParams | PricingRuleParams | null,
+  t?: (key: string, options?: Record<string, unknown>) => string,
+): string => {
   if (!params || typeof params !== 'object') return '';
+
   const parts: string[] = [];
+
   const block = positiveInt(params.block_minutes);
   const min = positiveInt(params.min_minutes);
-  if (block) parts.push(`${block}-minute blocks`);
-  if (min) parts.push(`${min}-minute minimum`);
+
+  if (block) {
+    parts.push(
+      t
+        ? t('pricing.params.minute_blocks', { count: block })
+        : `${block}-minute blocks`,
+    );
+  }
+
+  if (min) {
+    parts.push(
+      t
+        ? t('pricing.params.minute_minimum', { count: min })
+        : `${min}-minute minimum`,
+    );
+  }
+
   return parts.join(', ');
 };
 
@@ -68,7 +101,7 @@ export const getPricingSummary = (
   rate: bill.hourly_rate != null && bill.hourly_rate !== '' ? String(bill.hourly_rate) : null,
   ruleName: bill.pricing_rule_name?.trim() || null,
   policyLabel: getBillingPolicyLabel(bill.billing_policy, t),
-  paramsText: describePricingParams(bill.pricing_params),
+  paramsText: describePricingParams(bill.pricing_params, t),
 });
 
 // --- Rule list helpers -------------------------------------------------------

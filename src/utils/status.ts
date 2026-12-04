@@ -6,7 +6,7 @@ import type { Shift } from '../models/interfaces/CashDrawer';
 
 export const TABLE_STATUS_VARIANTS = {
   available: 'success',
-  playing: 'warning',
+  playing: 'info',
   reserved: 'secondary',
   maintenance: 'danger',
 } as const satisfies Record<TableStatus, string>;

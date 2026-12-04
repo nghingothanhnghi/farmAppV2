@@ -255,14 +255,14 @@ const DiscountModal: React.FC<Props> = ({
             actions={
                 <div className="flex gap-3">
                     <Button
-                        label={busy ? 'Saving...' : isRemoval(amount, percent) ? 'Remove discount' : 'Save discount'}
+                        label={busy ? 'Saving...' : isRemoval(amount, percent) ? t('btn.remove_discount') : t('btn.save_discount')}
                         rounded="lg"
                         disabled={busy || (!amount && !percent)}
                         onClick={handleSubmit}
                     />
 
                     <Button
-                        label="Cancel"
+                        label={t('btn.cancel')}
                         variant="secondary"
                         rounded="lg"
                         disabled={busy}

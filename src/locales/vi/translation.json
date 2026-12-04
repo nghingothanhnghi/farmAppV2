@@ -132,7 +132,9 @@
         "hide": "Đóng lại",
         "add_payment_line": "Thêm khoản thanh toán",
         "cancel_session": "Hủy phiên",
-        "discount_session": "Giảm giá"
+        "discount_session": "Giảm giá",
+        "save_discount": "Lưu giảm giá",
+        "remove_discount": "Xóa giảm giá"
     },
     "badge_status":{
         "inStock": "Còn hàng",
@@ -727,7 +729,8 @@
             "pricing": "Thiết lập giá",
             "rate": "Đơn giá",
             "rule": "Cách tính giá",
-            "billing_rule": "Chu kỳ tính tiền"
+            "billing_rule": "Chu kỳ tính tiền",
+            "package": "Gói chơi"
         },
         "receipt": {
             "title": "HÓA ĐƠN THANH TOÁN",
@@ -940,7 +943,11 @@
             "hourly": "Tính theo giờ",
             "block": "Tính theo khung giờ",
             "minimum_hour": "Thời gian tối thiểu"
-        }
+        },
+        "params":{
+            "minute_blocks": "Mỗi {{count}} phút",
+            "minute_minimum": "Tối thiểu {{count}} phút"
+        }        
     },    
     "info": {
         "order":{
@@ -1097,5 +1104,9 @@
         "forgot_password": "Quên mật khẩu?",
         "or_continue_with": "Hoặc tiếp tục với",
         "dont_have_an_account": "Bạn chưa có tài khoản?"
-    }    
+    },
+    "common": {
+        "fullscreen": "Xem toàn màn hình",
+        "exitFullscreen": "Thoát toàn màn hình"
+    }      
 }

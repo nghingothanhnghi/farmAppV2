@@ -15,6 +15,7 @@ import {
   IconPackage,
 } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
+import FullScreenButton from '../common/FullScreenButton';
 import Modal from '../common/Modal';
 import Button from '../common/Button';
 import LinearProgress from '../common/LinearProgress';
@@ -165,6 +166,7 @@ const TablesPage: React.FC = () => {
         subtitle={t('billiard_tables.billiard_tables_description')}
         actions={
           <>
+          <FullScreenButton />
             <Button
               label={t('btn.cash_drawer')}
               variant="secondary"
