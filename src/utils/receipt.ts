@@ -20,7 +20,7 @@ export function buildReceiptHtml(bill: BillResponse, t: TFunction, shopName = 'B
       ? t('billiard_tables.receipt.title')
       : t('billiard_tables.receipt.unpaidTitle');
 
-  const pricing = getPricingSummary(bill);
+  const pricing = getPricingSummary(bill, t);
   const billing = [pricing.policyLabel, pricing.paramsText].filter(Boolean).join(' · ');
 
   const pricingHtml =

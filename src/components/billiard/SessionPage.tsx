@@ -167,7 +167,7 @@ const SessionPage: React.FC = () => {
           </div>
           <div
             className={`grid w-full grid-cols-2 gap-2 p-2 px-4 py-2
-              rounded-b-lg
+              rounded-lg
               border border-gray-300 bg-gray-100
               shadow-[0_3px_0_0_rgba(0,0,0,0.08),0_5px_12px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]
             dark:border-gray-600 dark:bg-gray-800
