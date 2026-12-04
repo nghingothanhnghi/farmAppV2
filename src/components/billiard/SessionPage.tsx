@@ -393,6 +393,11 @@ const SessionPage: React.FC = () => {
         onClose={() => setDiscountOpen(false)}
         busy={busy}
         onSubmit={actions.setDiscount}
+        initialDiscount={{
+          discount: bill.discount,
+          discount_percent: bill.discount_percent,
+          discount_reason: bill.discount_reason,
+        }}
       />
 
       <ResolveBillingReviewModal

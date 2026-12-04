@@ -26,6 +26,7 @@ import {
   IconBuildingBank,
   IconPackage,
   IconChartBar,
+  IconDeviceDesktopAnalytics
 } from '@tabler/icons-react';
 
 export interface MenuItem {
@@ -80,16 +81,6 @@ export const menuItems: MenuItem[] = [
         label: 'menu.portal.hydro_system.devices',
         icon: IconArtboard,
         to: '/hydro-devices',
-      },
-      {
-        id: 'hydro-actuators',
-        label: 'menu.portal.hydro_system.actuators',
-        icon: IconGitCherryPick,
-      },
-      {
-        id: 'hydro-sensors',
-        label: 'menu.portal.hydro_system.sensors',
-        icon: IconActivity,
       },
       {
         id: 'hydro-batches',
@@ -197,6 +188,12 @@ export const menuItems: MenuItem[] = [
         label: 'menu.portal.billiard.shifts',
         icon: IconCashRegister,
         to: '/billiard/shifts',
+      },
+      {
+        id: 'billiard-controllers',
+        label: 'menu.portal.billiard.controllers',
+        icon: IconDeviceDesktopAnalytics,
+        to: '/billiard/controllers',
       }
     ],
   },

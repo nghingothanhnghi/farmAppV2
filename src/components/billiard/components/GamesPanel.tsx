@@ -2,8 +2,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconMinus, IconPlus } from '@tabler/icons-react';
+import BilliardImg from '../../../assets/icons/billiard_icon.png';
 import Button from '../../common/Button';
 import Badge from '../../common/Badge';
+import EmptyState from '../../common/EmptyState';
 import type { Game, ScorePlayer } from '../../../models/interfaces/Billiard';
 
 interface Props {
@@ -92,7 +94,12 @@ const GamesPanel: React.FC<Props> = ({ games, activeGame, busy, onStart, onScore
       ) : (
         <div className="text-center space-y-3">
           {games.length === 0 && (
-            <p className="text-xs text-gray-500 dark:text-gray-400">{t(`${g}.empty`)}</p>
+            <EmptyState
+              imageSrc={BilliardImg}
+              width={100}
+              height={100}
+              message={t(`${g}.empty`)}
+            />
           )}
           <Button label={games.length === 0 ? t(`${g}.start_first`) : t(`${g}.start_next`)} rounded="lg"
             disabled={busy} onClick={onStart} />

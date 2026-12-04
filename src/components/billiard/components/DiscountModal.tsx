@@ -6,6 +6,7 @@ import * as Yup from 'yup';
 import Modal from '../../common/Modal';
 import Button from '../../common/Button';
 import InlineNotice from '../../common/InlineNotice';
+import MoneyInput from '../../common/MoneyInput';
 import Tabs from '../../common/Tabs';
 import { IconCurrencyDong, IconPercentage } from '@tabler/icons-react';
 import {
@@ -20,13 +21,16 @@ import {
     type DiscountFormValues,
 } from '../../../validation/discountValidation';
 
-
-
 interface Props {
     isOpen: boolean;
     onClose: () => void;
     busy: boolean;
     onSubmit: (data: SessionDiscountPayload) => Promise<unknown>;
+    initialDiscount: {
+        discount?: string;
+        discount_percent?: string | null;
+        discount_reason?: string | null;
+    };
 }
 
 const DiscountModal: React.FC<Props> = ({
@@ -34,6 +38,7 @@ const DiscountModal: React.FC<Props> = ({
     onClose,
     busy,
     onSubmit,
+    initialDiscount,
 }) => {
     type DiscountType = 'amount' | 'percent';
     const [discountType, setDiscountType] =
@@ -43,16 +48,38 @@ const DiscountModal: React.FC<Props> = ({
     const [reason, setReason] = useState('');
     const [errors, setErrors] = useState<Record<string, string>>({});
 
-    // Reset the form whenever the modal opens.
+    const initialAmount = initialDiscount.discount;
+    const initialPercent = initialDiscount.discount_percent;
+    const initialReason = initialDiscount.discount_reason;
+
     useEffect(() => {
-        if (isOpen) {
-            setAmount('');
-            setPercent('');
-            setDiscountType('amount');
-            setReason('');
-            setErrors({});
-        }
-    }, [isOpen]);
+        if (!isOpen) return;
+
+        const percent = Number(initialPercent ?? 0);
+        const amount = Number(initialAmount ?? 0);
+        const hasPercent = Number.isFinite(percent) && percent > 0;
+        const hasAmount = Number.isFinite(amount) && amount > 0;
+
+        setDiscountType(hasPercent ? 'percent' : 'amount');
+        setAmount(!hasPercent && hasAmount ? String(amount) : '');
+        setPercent(hasPercent ? String(percent) : '');
+        setReason(initialReason ?? '');
+        setErrors({});
+    }, [isOpen, initialAmount, initialPercent, initialReason]);
+
+    // useEffect(() => {
+    //     if (!isOpen) return;
+
+    //     const existingAmount = Number(initialDiscount.discount ?? 0);
+    //     const existingPercent = Number(initialDiscount.discount_percent ?? 0);
+
+    //     setAmount(existingAmount > 0 ? String(existingAmount) : '');
+    //     setPercent(existingPercent > 0 ? String(existingPercent) : '');
+
+    //     setDiscountType(existingPercent > 0 ? 'percent' : 'amount');
+    //     setReason(initialDiscount.discount_reason ?? '');
+    //     setErrors({});
+    // }, [isOpen, initialDiscount]);
 
     const handleSubmit = async () => {
         const values: DiscountFormValues = {
@@ -179,33 +206,30 @@ const DiscountModal: React.FC<Props> = ({
 
                     {/* Active discount input */}
                     <FormGroup className="space-y-1">
-                        <FloatingLabelInput
-                            id="discount-value"
-                            name="discount-value"
-                            type="text"
-                            inputMode={discountType === 'amount' ? 'numeric' : 'decimal'}
-                            label={
-                                discountType === 'amount'
-                                    ? 'Discount amount (VND)'
-                                    : 'Discount percentage (%)'
-                            }
-                            placeholder={
-                                discountType === 'amount'
-                                    ? 'Enter discount amount'
-                                    : 'Enter percentage'
-                            }
-                            value={discountType === 'amount' ? amount : percent}
-                            onChange={(e) => {
-                                if (discountType === 'amount') {
-                                    handleAmountChange(e.target.value);
-                                } else {
-                                    handlePercentChange(e.target.value);
-                                }
-                            }}
-                            alwaysFloat
-                            disabled={busy}
-                            className="w-full"
-                        />
+                        {discountType === 'amount' ? (
+                            <MoneyInput
+                                id="discount-value"
+                                label="Discount amount (VND)"
+                                placeholder="Enter discount amount"
+                                value={amount}
+                                onChange={handleAmountChange}
+                                disabled={busy}
+                            />
+                        ) : (
+                            <FloatingLabelInput
+                                id="discount-value"
+                                name="discount-value"
+                                type="text"
+                                inputMode="decimal"
+                                label="Discount percentage (%)"
+                                placeholder="Enter percentage"
+                                value={percent}
+                                onChange={(e) => handlePercentChange(e.target.value)}
+                                alwaysFloat
+                                disabled={busy}
+                                className="w-full"
+                            />
+                        )}
 
                         {errors[discountType] && (
                             <p className="text-xs text-red-500">

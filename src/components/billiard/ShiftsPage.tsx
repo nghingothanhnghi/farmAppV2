@@ -10,11 +10,12 @@ import Modal from '../common/Modal';
 import Badge from '../common/Badge';
 import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
-import { FloatingLabelInput, FloatingLabelTextarea } from '../common/Form';
+import { FloatingLabelTextarea } from '../common/Form';
+import MoneyInput from '../common/MoneyInput';
 import { useShifts } from '../../hooks/useShifts';
 import { shiftService } from '../../services/shiftService';
 import { useAlert } from '../../contexts/alertContext';
-import { formatDateTime, formatNumber } from '../../utils/formatters';
+import { formatDateTime } from '../../utils/formatters';
 import {
   billiardErrorMessage,
   formatMoneyString,
@@ -24,32 +25,6 @@ import ShiftSummaryView, { ShiftResult, Variance } from './components/ShiftSumma
 import type { ShiftSummary } from '../../models/interfaces/CashDrawer';
 
 const MIN_REASON = 3;
-
-/** Whole-number VND input that shows thousands separators. */
-const MoneyInput: React.FC<{
-  id: string;
-  label: string;
-  value: string;
-  onChange: (raw: string) => void;
-  placeholder?: string;
-  disabled?: boolean;
-}> = ({ id, label, value, onChange, placeholder, disabled }) => {
-  const n = parseWholeAmount(value);
-  return (
-    <FloatingLabelInput
-      id={id}
-      type="text"
-      inputMode="numeric"
-      label={label}
-      placeholder={placeholder}
-      value={n === null ? '' : formatNumber(n, "", 0)}
-      onChange={(e) => onChange(e.target.value)}
-      disabled={disabled}
-      alwaysFloat
-      className="w-full"
-    />
-  );
-};
 
 const ShiftsPage: React.FC = () => {
   const { t } = useTranslation();
@@ -356,7 +331,6 @@ const ShiftsPage: React.FC = () => {
               placeholder={t('input.counted_cash.placeholder')}
               disabled={busy}
             />
-
             <FloatingLabelTextarea
               id="close-note"
               label={t('input.note_optional.label')}
