@@ -7,7 +7,6 @@ import type {
   PricingParams,
   PricingRule,
   PricingRuleParams,
-  PricingRuleType,
 } from '../models/interfaces/Billiard';
 import { DAYS_OF_WEEK } from '../models/interfaces/Billiard';
 
@@ -61,7 +60,6 @@ export interface PricingSummary {
   paramsText: string;         // '' when none
 }
 
-/** Everything the bill / receipt shows about how the table fee was priced. All parts may be empty. */
 /** Everything the bill / receipt shows about how the table fee was priced. All parts may be empty. */
 export const getPricingSummary = (
   bill: Pick<BillResponse, 'hourly_rate' | 'billing_policy' | 'pricing_rule_name' | 'pricing_params'>,
