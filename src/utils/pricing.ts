@@ -62,12 +62,14 @@ export interface PricingSummary {
 }
 
 /** Everything the bill / receipt shows about how the table fee was priced. All parts may be empty. */
+/** Everything the bill / receipt shows about how the table fee was priced. All parts may be empty. */
 export const getPricingSummary = (
-  bill: Pick<BillResponse, 'hourly_rate' | 'billing_policy' | 'pricing_rule_name' | 'pricing_params'>
+  bill: Pick<BillResponse, 'hourly_rate' | 'billing_policy' | 'pricing_rule_name' | 'pricing_params'>,
+  t?: (key: string) => string,
 ): PricingSummary => ({
   rate: bill.hourly_rate != null && bill.hourly_rate !== '' ? String(bill.hourly_rate) : null,
   ruleName: bill.pricing_rule_name?.trim() || null,
-  policyLabel: getBillingPolicyLabel(bill.billing_policy),
+  policyLabel: getBillingPolicyLabel(bill.billing_policy, t),
   paramsText: describePricingParams(bill.pricing_params),
 });
 

@@ -7,7 +7,7 @@ import EmptyState from '../../common/EmptyState';
 import { formatDateTime } from '../../../utils/formatters';
 import { getPaymentMethodLabel, getBillStatusLabel, getBillStatusVariant, } from '../../../utils/status';
 import { formatDuration, formatMoneyString, getBillState } from '../../../utils/billiard';
-import { getPricingSummary } from '../../../utils/pricing';
+import { getPricingSummary} from '../../../utils/pricing';
 import type { BillResponse } from '../../../models/interfaces/Billiard';
 
 interface Props {
@@ -31,7 +31,7 @@ const BillView: React.FC<Props> = ({ bill, overrides }) => {
   const c = b.currency;
   const state = getBillState(bill);
   // The rate is the one frozen at session start, not the table's own rate. Any part may be missing.
-  const pricing = getPricingSummary(bill);
+  const pricing = getPricingSummary(bill, t);
   const hasPricing = pricing.rate !== null || pricing.ruleName || pricing.policyLabel || pricing.paramsText;
   // Package snapshot frozen at start. The package price covers table time only; overtime is billed by the rule.
   const hasPackage = !!bill.package_name;
