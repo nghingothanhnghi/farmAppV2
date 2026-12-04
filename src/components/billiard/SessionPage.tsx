@@ -8,6 +8,7 @@ import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Modal from '../common/Modal';
 import Badge from '../common/Badge';
+import InlineNotice from '../common/InlineNotice';
 import LinearProgress from '../common/LinearProgress';
 import { useAlert } from '../../contexts/alertContext';
 import { useSession } from '../../hooks/useSession';
@@ -31,6 +32,7 @@ import useHasPermission from '../../hooks/useHasPermission';
 import { useCurrentShift } from '../../hooks/useShifts';
 import { parseUtc } from '../../utils/formatters';
 import { formatElapsed, getBillState, getWaitingTransferLine, isAwaitingCard } from '../../utils/billiard';
+import { FloatingLabelTextarea } from '../common/Form';
 
 const SessionPage: React.FC = () => {
   const { t } = useTranslation();
@@ -163,7 +165,14 @@ const SessionPage: React.FC = () => {
                 /></div>
             )}
           </div>
-          <div className={`grid w-full grid-cols-2 gap-2 p-4 ${canVoid ? 'sm:grid-cols-5' : 'sm:grid-cols-2'
+          <div 
+            className={`grid w-full grid-cols-2 gap-2 p-2 px-4 py-2
+              rounded-b-lg
+  border border-gray-300 bg-gray-100
+  shadow-[0_3px_0_0_rgba(0,0,0,0.08),0_5px_12px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.9)]
+  dark:border-gray-600 dark:bg-gray-800
+  dark:shadow-[0_3px_0_0_rgba(0,0,0,0.25),0_5px_12px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.05)]
+              ${canVoid ? 'sm:grid-cols-5' : 'sm:grid-cols-2'
             }`}>
             {canVoid && (
               <>
@@ -176,8 +185,6 @@ const SessionPage: React.FC = () => {
                 <Button label={t('btn.cancel_session')} variant="secondary" rounded="lg" disabled={busy} size="sm"
                   icon={<IconX size={16} />} iconPosition="left"
                   onClick={() => setCancelOpen(true)} />
-
-
               </>
             )}
             <Button
@@ -380,9 +387,20 @@ const SessionPage: React.FC = () => {
         onClose={() => !busy && setCancelOpen(false)}
         title="Cancel active session?"
         content={<div className="space-y-3 px-6 py-5 text-sm">
-          <p>This frees the table and sets the bill to zero. A reason is required.</p>
-          <textarea className="w-full rounded border p-2 dark:bg-gray-800" rows={3} value={cancelReason}
-            onChange={(event) => setCancelReason(event.target.value)} placeholder="Reason (at least 3 characters)" />
+          <InlineNotice variant="warning">
+            This frees the table and sets the bill to zero. A reason is required.
+          </InlineNotice>
+          <FloatingLabelTextarea
+            id="cancel-reason"
+            label="Reason (at least 3 characters)"
+            placeholder="Type reason here..."
+            value={cancelReason}
+            onChange={(event) => setCancelReason(event.target.value)}
+            rows={3}
+            alwaysFloat
+            disabled={busy}
+            className="w-full"
+          />
         </div>}
         actions={<div className="flex gap-3">
           <Button label={busy ? 'Cancelling...' : 'Cancel session'} variant="danger" rounded="lg" disabled={busy || cancelReason.trim().length < 3}

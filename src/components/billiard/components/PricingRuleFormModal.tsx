@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '../../common/Modal';
 import Button from '../../common/Button';
+import InlineNotice from '../../common/InlineNotice';
 import { FormCheckbox, FormGroup, FormLabel, FormToggle, FloatingLabelInput, FloatingLabelSelect } from '../../common/Form';
 import { PRICING_RULE_TYPES, DAYS_OF_WEEK } from '../../../models/interfaces/Billiard';
 import type {
@@ -158,11 +159,11 @@ const PricingRuleFormModal: React.FC<Props> = ({ isOpen, onClose, rule, tables, 
       title={rule ? 'Edit pricing rule' : 'New pricing rule'}
       size="small"
       content={
-        <div className="px-7 pb-4 min-h-[300px] space-y-3">
-          <p className="text-sm text-gray-600 dark:text-gray-300">
+        <div className="min-h-[300px] space-y-3 px-6 pb-5">
+          <InlineNotice variant="info">
             Rules apply to sessions that start after the change. Running and finished bills keep the rule
             they started with.
-          </p>
+          </InlineNotice>
           <FormGroup className="space-y-1">
             <FloatingLabelInput
               id="rule_name"
@@ -177,8 +178,8 @@ const PricingRuleFormModal: React.FC<Props> = ({ isOpen, onClose, rule, tables, 
             />
             <FieldError msg={errors.name} />
           </FormGroup>
-            <FormToggle id="rule_active" label="Active" checked={f.is_active}
-              onChange={(e) => set('is_active', e.target.checked)} />
+          <FormToggle id="rule_active" label="Active" checked={f.is_active}
+            onChange={(e) => set('is_active', e.target.checked)} />
           <div className="grid gap-4 sm:grid-cols-2">
             <FormGroup className="space-y-1">
               <FloatingLabelSelect
@@ -197,44 +198,44 @@ const PricingRuleFormModal: React.FC<Props> = ({ isOpen, onClose, rule, tables, 
                 ))}
               </FloatingLabelSelect>
             </FormGroup>
- <FormGroup className="space-y-1">
-            <FloatingLabelSelect
-              id="rule_table"
-              name="table_id"
-              label="Applies to"
-              value={f.table_id}
-              disabled={saving}
-              onChange={(e) => set('table_id', e.target.value)}
-              className="w-full"
-            >
-              <option value="">All tables</option>
-              {tables.map((table) => (
-                <option key={table.id} value={table.id}>
-                  {table.name}
-                </option>
-              ))}
-            </FloatingLabelSelect>
-          </FormGroup>
-          </div>
             <FormGroup className="space-y-1">
-              <FloatingLabelInput
-                id="rule_rate"
-                name="hourly_rate"
-                label={rateLabel}
-                placeholder="Table's own rate"
-                type="text"
-                inputMode="decimal"
-                value={f.hourly_rate}
-                onChange={(e) => set('hourly_rate', e.target.value)}
+              <FloatingLabelSelect
+                id="rule_table"
+                name="table_id"
+                label="Applies to"
+                value={f.table_id}
                 disabled={saving}
-                alwaysFloat
-              />
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                {rateHint} Leave empty to use the table's own rate.
-              </p>
-              <FieldError msg={errors.hourly_rate} />
+                onChange={(e) => set('table_id', e.target.value)}
+                className="w-full"
+              >
+                <option value="">All tables</option>
+                {tables.map((table) => (
+                  <option key={table.id} value={table.id}>
+                    {table.name}
+                  </option>
+                ))}
+              </FloatingLabelSelect>
             </FormGroup>
-                   
+          </div>
+          <FormGroup className="space-y-1">
+            <FloatingLabelInput
+              id="rule_rate"
+              name="hourly_rate"
+              label={rateLabel}
+              placeholder="Table's own rate"
+              type="text"
+              inputMode="decimal"
+              value={f.hourly_rate}
+              onChange={(e) => set('hourly_rate', e.target.value)}
+              disabled={saving}
+              alwaysFloat
+            />
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              {rateHint} Leave empty to use the table's own rate.
+            </p>
+            <FieldError msg={errors.hourly_rate} />
+          </FormGroup>
+
 
           {f.rule_type === 'block' && (
             <FormGroup className="space-y-1">
