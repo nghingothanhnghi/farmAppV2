@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import Modal from '../../common/Modal';
 import Button from '../../common/Button';
 import Badge from '../../common/Badge';
-import { formatMoneyString } from '../../../utils/billiard';
+import { formatMoneyString, getBillState } from '../../../utils/billiard';
 import type { BulkStopResponse, BulkStopResult } from '../../../models/interfaces/Billiard';
 
 interface Props {
@@ -45,6 +45,7 @@ const BulkStopResultModal: React.FC<Props> = ({ isOpen, onClose, response, table
 
               <ul className="divide-y divide-gray-200 dark:divide-white/10">
                 {response.results.map((r) => {
+                  const paid = !!r.bill && getBillState(r.bill) === 'paid';
                   const name = r.bill?.table_name ?? tableNames[r.session_id] ?? `#${r.session_id}`;
                   return (
                     <li key={r.session_id} className="flex items-center justify-between gap-3 py-2">
@@ -52,8 +53,8 @@ const BulkStopResultModal: React.FC<Props> = ({ isOpen, onClose, response, table
                         <div className="flex items-center gap-2">
                           <span className="font-medium text-gray-800 dark:text-gray-100 truncate">{name}</span>
                           <Badge
-                            label={t(`billiard_tables.bulk_stop.status.${r.status}`, { defaultValue: r.status })}
-                            variant={statusVariant(r.status)}
+                            label={paid ? t('billiard_tables.bulk_stop.paid', { defaultValue: 'Paid' }) : t(`billiard_tables.bulk_stop.status.${r.status}`, { defaultValue: r.status })}
+                            variant={paid ? 'primary' : statusVariant(r.status)}
                             size="xsmall"
                           />
                         </div>
@@ -69,8 +70,8 @@ const BulkStopResultModal: React.FC<Props> = ({ isOpen, onClose, response, table
                       </div>
                       {r.bill && (
                         <Button
-                          label={t('billiard_tables.bulk_stop.open_bill', { defaultValue: 'Open bill' })}
-                          variant="secondary"
+                          label={paid ? t('billiard_tables.bulk_stop.view_bill', { defaultValue: 'View' }) : t('billiard_tables.bulk_stop.open_bill', { defaultValue: 'Open bill' })}
+                          variant={paid ? 'secondary' : 'primary'}
                           rounded="lg"
                           size="sm"
                           onClick={() => onOpenBill(r.session_id)}

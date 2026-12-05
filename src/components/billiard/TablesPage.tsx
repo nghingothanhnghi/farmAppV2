@@ -32,12 +32,40 @@ import TableFormModal from './components/TableFormModal';
 import StartSessionModal from './components/StartSessionModal';
 import BillingReviewPanel from './components/BillingReviewPanel';
 import BulkStopResultModal from './components/BulkStopResultModal';
-import type { BilliardTable, BulkStopResponse, StartTablePayload, TableCreate, TableStatus } from '../../models/interfaces/Billiard';
+import { getBillState } from '../../utils/billiard';
+import { billiardService } from '../../services/billiard_service';
+import type { BilliardTable, BulkStopResponse, BulkStopResult, StartTablePayload, TableCreate, TableStatus } from '../../models/interfaces/Billiard';
 import DropdownButton from '../common/DropdownButton';
 import { getTableStatusLabel } from '../../utils/status';
 
 // The server accepts 1 to 20 distinct session ids per bulk stop.
 const BULK_STOP_MAX = 20;
+
+// The bulk-stop result must survive opening a bill and coming back, so it lives in sessionStorage
+// (cleared when the tab closes) until every bill in it is paid or cancelled.
+const BULK_KEY = 'billiard.bulkStop';
+type StoredBulk = { response: BulkStopResponse; names: Record<number, string> };
+const readBulk = (): StoredBulk | null => {
+  try {
+    const raw = sessionStorage.getItem(BULK_KEY);
+    return raw ? (JSON.parse(raw) as StoredBulk) : null;
+  } catch {
+    return null;
+  }
+};
+const writeBulk = (v: StoredBulk | null) => {
+  try {
+    if (v) sessionStorage.setItem(BULK_KEY, JSON.stringify(v));
+    else sessionStorage.removeItem(BULK_KEY);
+  } catch {
+    /* storage unavailable: the list just does not survive navigation */
+  }
+};
+const isUnpaid = (r: BulkStopResult) => {
+  if (!r.bill) return false;
+  const st = getBillState(r.bill);
+  return st !== 'paid' && st !== 'cancelled';
+};
 
 const GROUPS: TableStatus[] = [
   'available',
@@ -79,8 +107,42 @@ const TablesPage: React.FC = () => {
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<number[]>([]); // session ids, in tick order
   const [confirmBulkOpen, setConfirmBulkOpen] = useState(false);
-  const [bulkResult, setBulkResult] = useState<BulkStopResponse | null>(null);
-  const [bulkNames, setBulkNames] = useState<Record<number, string>>({});
+  const [bulkResult, setBulkResult] = useState<BulkStopResponse | null>(() => readBulk()?.response ?? null);
+  const [bulkNames, setBulkNames] = useState<Record<number, string>>(() => readBulk()?.names ?? {});
+  const [bulkOpen, setBulkOpen] = useState(() => readBulk() !== null);
+  const pendingBills = bulkResult ? bulkResult.results.filter(isUnpaid).length : 0;
+
+  // Keep the stored list in step with the screen; drop it once nothing is left to pay.
+  useEffect(() => {
+    writeBulk(bulkResult && pendingBills > 0 ? { response: bulkResult, names: bulkNames } : null);
+  }, [bulkResult, bulkNames, pendingBills]);
+
+  // Coming back from a bill: reload each bill so paid ones show as paid and the rest stay payable.
+  useEffect(() => {
+    const stored = readBulk();
+    if (!stored) return;
+    let cancelled = false;
+    (async () => {
+      const results = await Promise.all(
+        stored.response.results.map(async (r) => {
+          if (!r.bill) return r;
+          try {
+            return { ...r, bill: await billiardService.getSession(r.session_id) };
+          } catch {
+            return r; // keep the last known bill
+          }
+        }),
+      );
+      if (cancelled) return;
+      const next = { ...stored.response, results };
+      setBulkResult(next);
+      if (!results.some(isUnpaid)) setBulkOpen(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // run once on mount
+  }, []);
 
   // Someone else took the table while the picker was open: close it (the board reloads itself).
   useEffect(() => {
@@ -188,6 +250,7 @@ const TablesPage: React.FC = () => {
     if (!res) return; // whole call failed: keep the ticks so the cashier can retry
     setBulkNames(names);
     setBulkResult(res);
+    setBulkOpen(true);
     exitSelectMode();
     refetchLive();
   };
@@ -223,6 +286,15 @@ const TablesPage: React.FC = () => {
               rounded="lg"
               onClick={() => navigate('/billiard/shifts')}
             />
+
+            {pendingBills > 0 && !selectMode && (
+              <Button
+                label={t('billiard_tables.bulk_stop.bills_to_pay', { count: pendingBills, defaultValue: `Bills to pay (${pendingBills})` })}
+                variant="primary"
+                rounded="lg"
+                onClick={() => setBulkOpen(true)}
+              />
+            )}
 
             {selectMode ? (
               <Button
@@ -471,8 +543,11 @@ const TablesPage: React.FC = () => {
       />
 
       <BulkStopResultModal
-        isOpen={bulkResult !== null}
-        onClose={() => setBulkResult(null)}
+        isOpen={bulkOpen}
+        onClose={() => {
+          setBulkOpen(false);
+          if (pendingBills === 0) setBulkResult(null);
+        }}
         response={bulkResult}
         tableNames={bulkNames}
         onOpenBill={(sessionId) => navigate(`/billiard/sessions/${sessionId}`)}

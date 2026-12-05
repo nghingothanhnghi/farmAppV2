@@ -59,7 +59,7 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 | Item | Mark | Note |
 | --- | --- | --- |
-| Test checklist, scenarios 1 to 74, on a dev backend | Not yet | Needs a dev server with the roadmap migration |
+| Test checklist, scenarios 1 to 75, on a dev backend | Not yet | Needs a dev server with the roadmap migration |
 | WebSocket against a real server | Not yet | Only tested with a fake socket |
 | Draw `billing_review_audit` | Not yet | The schema gives no keys for it. Wait for the backend to document them |
 | Move the hand-written billiard types to the generated `schema.d.ts` types | Not yet | Optional. The two match today |
@@ -67,7 +67,7 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 ## Implementation status (farmAppV2)
 
-Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios plus the roadmap checks 50 to 74) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
+Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios plus the roadmap checks 50 to 75) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
 
 | Area | Guide section | Status | Where |
 | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc
 | Bank account set-up (manager): current account, QR image upload prefill, typed form, summary before save, correct name, turn off, history and events | Screen 11 | Done (Nov 23). Route `/billiard/bank-account` | `BankAccountPage`, `bankAccountService`, `useBankAccounts`, `models/interfaces/BankAccount.ts` |
 | Bank account errors: `422` keeps the typed fields, `409` account in use, `413` (size also checked in the browser first), `501` hides the upload button | Screen 11, "Error handling" | Done (Nov 23) | `BankAccountPage`, `bankAccountErrorMessage` in `utils/billiard.ts` |
 | `src/api/schema.d.ts` | Set up | Regenerated against the new backend (Nov 30): it now has the bank-account, package, billing-review routes and the new bill fields. The billiard types in `models/interfaces` are still hand-written and match it; moving them to the generated types is optional follow-up | `api/schema.d.ts`, `npm run gen:api` |
-| Test checklist (49 scenarios, then 50 to 74 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
+| Test checklist (49 scenarios, then 50 to 75 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
 
 ### Roadmap check against the regenerated schema (Nov 30)
 
@@ -336,7 +336,7 @@ Errors: `404 Product not found`, `400 Product is not available`, `400 Variant do
 
 Show a result per table. `stopped` and `already_stopped` both carry the bill (open its pay screen); `already_stopped` just means another cashier or an earlier call got there first, so a retry after a lost response is safe. `failed` means that table was not changed: show `error` and keep it on the board (a `404` is an unknown session or one of another club). `stopped_at` is `null` when nothing was stopped. Payment stays per table: open each bill and pay it as usual. `session.changed` and `table.changed` realtime messages arrive once per stopped table, so other screens refresh without extra code.
 
-In farmAppV2 the board has a **Stop several** button: it puts a checkbox on every running tile (limit 20), a bar shows the count, one confirm sends the call, and a result window lists each table with an **Open bill** button. A failed table is not changed and stays on the board. After a result the ticks are cleared. If the whole call fails (for example `403` or `422`), the ticks are kept so the cashier can retry.
+In farmAppV2 the board has a **Stop several** button: it puts a checkbox on every running tile (limit 20), a bar shows the count, one confirm sends the call, and a result window lists each table with an **Open bill** button. A failed table is not changed and stays on the board. After a result the ticks are cleared. If the whole call fails (for example `403` or `422`), the ticks are kept so the cashier can retry. The result is kept in `sessionStorage` while any bill in it is unpaid: back on the board (**Back to tables**) the window reopens, each bill is reloaded so paid ones show **Paid**, and a **Bills to pay (N)** button reopens it after it is closed. It disappears when every bill is paid or cancelled.
 
 `POST /sessions/{id}/discount` (managers only) gives a discount on the table fee plus products. Send **either** `{"amount": 5000, "reason": "Regular customer"}` **or** `{"percent": 10, "reason": "Birthday"}` (never both; the reason is required, 3 to 255 characters) and show the returned `Bill`: `discount`, `grand_total` and, for a percent, `discount_percent`. `{"amount": 0}` removes it. It works while the session is playing (the board's `current_total` already includes it) and after Stop, but only until a payment is started: then it returns `409 A payment was already started...`, so hide the button once the bill has payment lines or is `pending` or `paid`. A percent follows the total as items are added and at Stop; a fixed amount never makes the total negative. Always show `discount` as its own line above `grand_total`, and charge `grand_total` (the server already subtracts the discount).
 
@@ -1758,3 +1758,4 @@ A table started from the controller with a package the server cannot apply opens
 | 72 | Stop one of the ticked tables from another browser, then confirm | That row shows `Already stopped` with its bill; the others show `Stopped`; no error alert |
 | 73 | Tick a table, cancel its session as a manager from another browser, then confirm | That row shows `Not stopped` with the server `error`, and the table stays on the board; the other rows are stopped |
 | 74 | Tick 20 tables | The remaining tiles cannot be ticked until one is cleared; the request never has more than 20 ids. Open bill on any row opens its pay screen |
+| 75 | Bulk stop three tables, open one bill, pay it, press Back to tables | The result window reopens with that table marked Paid and the other two still payable; after the last payment the list and the Bills to pay button are gone |

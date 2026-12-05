@@ -734,6 +734,9 @@
             "confirm": "Kết thúc {{count}} lượt chơi? Tất cả sẽ dừng cùng một thời điểm và hóa đơn được chốt.",
             "result_title": "Kết quả kết thúc",
             "summary": "{{stopped}} đã kết thúc, {{already}} đã kết thúc trước đó, {{failed}} thất bại.",
+            "bills_to_pay": "Hóa đơn cần thanh toán ({{count}})",
+            "paid": "Đã thanh toán",
+            "view_bill": "Xem",
             "open_bill": "Mở hóa đơn",
             "status": {
                 "stopped": "Đã kết thúc",
