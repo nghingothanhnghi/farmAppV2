@@ -13,6 +13,7 @@ import type {
   PackageUpdatePayload,
   BilliardController,
   BillResponse,
+  BulkStopResponse,
   ControllerRegisterPayload,
   ControllerRegisterResponse,
   Game,
@@ -99,6 +100,12 @@ export const billiardService = {
 
   async stopSession(sessionId: number): Promise<BillResponse> {
     const res = await apiClient.post(`/sessions/${sessionId}/stop`);
+    return res.data;
+  },
+
+  /** Stops several tables with one server stop time (1 to 20 ids). A table that cannot be stopped comes back as `failed`; the call itself still succeeds. */
+  async bulkStopSessions(sessionIds: number[]): Promise<BulkStopResponse> {
+    const res = await apiClient.post('/sessions/bulk-stop', { session_ids: sessionIds });
     return res.data;
   },
 

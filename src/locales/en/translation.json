@@ -115,6 +115,7 @@
         "deleting": "Deleting...",
         "ok_delete": "Yes, Delete",
         "yes_stop_session": "Yes, Stop",
+        "stop_several": "Stop several",
         "stopping": "Stopping...",
         "add_rule": "Add rule",
         "packages": "Packages",
@@ -725,6 +726,20 @@
             "new_started": "New game started.",
             "reset_done": "Score reset.",
             "empty": "No games yet."
+        },
+        "bulk_stop": {
+            "select_table": "Select {{table}}",
+            "selected": "{{count}} selected (max {{max}})",
+            "stop_selected": "Stop {{count}} tables",
+            "confirm": "Stop {{count}} sessions? All timers end at the same moment and the bills are finalised.",
+            "result_title": "Stop result",
+            "summary": "{{stopped}} stopped, {{already}} already stopped, {{failed}} failed.",
+            "open_bill": "Open bill",
+            "status": {
+                "stopped": "Stopped",
+                "already_stopped": "Already stopped",
+                "failed": "Not stopped"
+            }
         },
         "controller": {
             "title": "Controller Status",
