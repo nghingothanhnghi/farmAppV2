@@ -4871,6 +4871,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sessions/bulk-stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bulk Stop Sessions
+         * @description Stop several running tables at once (up to 20) with ONE shared stop time: the server clock, read once.
+         *     Each session is stopped exactly like `POST /sessions/{id}/stop`. Partial success is normal: see each item's
+         *     `status` (`stopped`, `already_stopped`, `failed`). Repeating the call is safe. Payment stays per session.
+         */
+        post: operations["bulk_stop_sessions_sessions_bulk_stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/sessions/{session_id}/stop": {
         parameters: {
             query?: never;
@@ -5662,6 +5684,10 @@ export interface components {
             billing_reviewed_by?: string | null;
             /** Billing Reviewed At */
             billing_reviewed_at?: string | null;
+            /** Table Segments */
+            table_segments?: components["schemas"]["RateSegmentOut"][] | null;
+            /** Table Fee Rounding */
+            table_fee_rounding?: string | null;
             /** Total Table Fee */
             total_table_fee: string;
             /** Total Product Fee */
@@ -5912,6 +5938,42 @@ export interface components {
              * @description List of role IDs to remove
              */
             role_ids: number[];
+        };
+        /** BulkStopItem */
+        BulkStopItem: {
+            /** Session Id */
+            session_id: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "stopped" | "already_stopped" | "failed";
+            /** Error */
+            error?: string | null;
+            /** Error Status */
+            error_status?: number | null;
+            bill?: components["schemas"]["BillResponse"] | null;
+        };
+        /**
+         * BulkStopRequest
+         * @description POST /sessions/bulk-stop. The stop time is the server's clock, read once for the whole request.
+         */
+        BulkStopRequest: {
+            /** Session Ids */
+            session_ids: number[];
+        };
+        /** BulkStopResponse */
+        BulkStopResponse: {
+            /** Stopped At */
+            stopped_at?: string | null;
+            /** Stopped Count */
+            stopped_count: number;
+            /** Already Stopped Count */
+            already_stopped_count: number;
+            /** Failed Count */
+            failed_count: number;
+            /** Results */
+            results: components["schemas"]["BulkStopItem"][];
         };
         /** CameraCreate */
         CameraCreate: {
@@ -8091,6 +8153,10 @@ export interface components {
             billing_reviewed_by?: string | null;
             /** Billing Reviewed At */
             billing_reviewed_at?: string | null;
+            /** Table Segments */
+            table_segments?: components["schemas"]["RateSegmentOut"][] | null;
+            /** Table Fee Rounding */
+            table_fee_rounding?: string | null;
             /** Total Table Fee */
             total_table_fee: string;
             /** Total Product Fee */
@@ -8696,6 +8762,10 @@ export interface components {
             overtime_minutes?: number | null;
             /** Fee */
             fee: string;
+            /** Segments */
+            segments?: components["schemas"]["RateSegmentOut"][] | null;
+            /** Rounding */
+            rounding?: string | null;
         };
         /** PricingRuleCreate */
         PricingRuleCreate: {
@@ -9013,6 +9083,37 @@ export interface components {
             image_url?: string | null;
             /** Id */
             id: number;
+        };
+        /**
+         * RateSegmentOut
+         * @description One piece of a table fee that was split across rate windows (all per_minute).
+         */
+        RateSegmentOut: {
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /** Minutes */
+            minutes: number;
+            /** Rule Id */
+            rule_id?: number | null;
+            /** Rule Name */
+            rule_name?: string | null;
+            /**
+             * Rule Type
+             * @default per_minute
+             */
+            rule_type: string;
+            /** Hourly Rate */
+            hourly_rate: string;
+            /** Amount */
+            amount: string;
         };
         /** RawDataIn */
         RawDataIn: {
@@ -19311,6 +19412,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BillResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    bulk_stop_sessions_sessions_bulk_stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkStopRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkStopResponse"];
                 };
             };
             /** @description Validation Error */
