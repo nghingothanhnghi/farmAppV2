@@ -734,6 +734,9 @@
             "confirm": "Stop {{count}} sessions? All timers end at the same moment and the bills are finalised.",
             "result_title": "Stop result",
             "summary": "{{stopped}} stopped, {{already}} already stopped, {{failed}} failed.",
+            "bills_to_pay": "Bills to pay ({{count}})",
+            "paid": "Paid",
+            "view_bill": "View",
             "open_bill": "Open bill",
             "status": {
                 "stopped": "Stopped",
