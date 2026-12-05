@@ -59,7 +59,8 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 | Item | Mark | Note |
 | --- | --- | --- |
-| Test checklist, scenarios 1 to 75, on a dev backend | Not yet | Needs a dev server with the roadmap migration |
+| Test checklist, scenarios 71 to 75 (bulk stop and returning to its bill list), on a dev backend | Done | Dec 5: all five passed |
+| Test checklist, scenarios 1 to 70, on a dev backend | Not yet | Needs a dev server with the roadmap migration |
 | WebSocket against a real server | Not yet | Only tested with a fake socket |
 | Draw `billing_review_audit` | Not yet | The schema gives no keys for it. Wait for the backend to document them |
 | Move the hand-written billiard types to the generated `schema.d.ts` types | Not yet | Optional. The two match today |
@@ -67,7 +68,7 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 ## Implementation status (farmAppV2)
 
-Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios plus the roadmap checks 50 to 75) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
+Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Apart from the bulk-stop scenarios 71 to 75, which passed on a dev backend on Dec 5, nothing has been run against a live backend yet, so the rest of the test checklist at the end (49 scenarios plus the roadmap checks 50 to 70) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
 
 | Area | Guide section | Status | Where |
 | --- | --- | --- | --- |
@@ -110,7 +111,8 @@ Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc
 | Bank account set-up (manager): current account, QR image upload prefill, typed form, summary before save, correct name, turn off, history and events | Screen 11 | Done (Nov 23). Route `/billiard/bank-account` | `BankAccountPage`, `bankAccountService`, `useBankAccounts`, `models/interfaces/BankAccount.ts` |
 | Bank account errors: `422` keeps the typed fields, `409` account in use, `413` (size also checked in the browser first), `501` hides the upload button | Screen 11, "Error handling" | Done (Nov 23) | `BankAccountPage`, `bankAccountErrorMessage` in `utils/billiard.ts` |
 | `src/api/schema.d.ts` | Set up | Regenerated against the new backend (Nov 30): it now has the bank-account, package, billing-review routes and the new bill fields. The billiard types in `models/interfaces` are still hand-written and match it; moving them to the generated types is optional follow-up | `api/schema.d.ts`, `npm run gen:api` |
-| Test checklist (49 scenarios, then 50 to 75 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
+| Test checklist, scenarios 71 to 75 (bulk stop) | Test checklist | **Done** (Dec 5, all passed) | n/a |
+| Test checklist (49 scenarios, then 50 to 70 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
 
 ### Roadmap check against the regenerated schema (Nov 30)
 
@@ -1574,7 +1576,7 @@ The server's `detail` text is readable, but it is English and not a stable code.
 
 ## Test checklist
 
-Run these on a development backend before release. Use a stopped session with a 310,000 VND bill unless a row says otherwise.
+Run these on a development backend before release. Rows 71 to 75 (bulk stop) passed on Dec 5. Use a stopped session with a 310,000 VND bill unless a row says otherwise.
 
 | # | Scenario | Expected result |
 | --- | --- | --- |
