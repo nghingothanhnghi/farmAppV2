@@ -219,20 +219,24 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
   }));
 
   return (
-    <div className="flex flex-col h-screen">
-      <div className="flex justify-between items-center p-4">
-        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-100 line-clamp-1">Payments</h3>
-        <Button
-          label="New"
-          icon={<IconPlus size={16} />}
-          variant="primary"
-          size="sm"
-          rounded="md"
-          onClick={openNewTab}
-        />
-      </div>
-      <Tabs tabs={tabItems} activeTab={activeTab} onTabChange={setActiveTab} className="px-4" />
-    </div>
+      <Tabs
+        tabs={tabItems}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        variant="pill"
+        equalWidth={false}
+        className="px-4 mt-2"
+        rightActions={
+          <Button
+            label="New"
+            icon={<IconPlus size={16} />}
+            variant="primary"
+            size="sm"
+            rounded="md"
+            onClick={openNewTab}
+          />
+        }
+      />
   );
 };
 

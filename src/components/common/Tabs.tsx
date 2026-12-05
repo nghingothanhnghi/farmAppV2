@@ -19,6 +19,7 @@ interface TabsProps {
   equalWidth?: boolean;
   disabled?: boolean;
   syncWithUrl?: boolean;
+  rightActions?: React.ReactNode;
 }
 
 const Tabs: React.FC<TabsProps> = ({
@@ -29,7 +30,8 @@ const Tabs: React.FC<TabsProps> = ({
   variant = 'underline',
   equalWidth = true,
   disabled = false,
-  syncWithUrl= true
+  syncWithUrl = true,
+  rightActions,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [indicatorProps, setIndicatorProps] = useState({
@@ -44,8 +46,8 @@ const Tabs: React.FC<TabsProps> = ({
     const tabFromUrl = searchParams.get('tab');
 
     if (
-      tabFromUrl && 
-      tabs.some((tab) => tab.id === tabFromUrl) && 
+      tabFromUrl &&
+      tabs.some((tab) => tab.id === tabFromUrl) &&
       tabFromUrl !== activeTab
     ) {
       onTabChange(tabFromUrl);
@@ -81,12 +83,12 @@ const Tabs: React.FC<TabsProps> = ({
 
   return (
     <>
-      <div className={className}>
+      <div className={`flex items-center justify-between gap-3 ${className}`}>
         <nav
           ref={containerRef}
-          className={`relative flex items-center ${isPill
-              ? 'w-full gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800'
-              : 'gap-8 border-b border-gray-200 dark:border-white/5'
+          className={`relative flex min-w-0 items-center ${isPill
+            ? 'w-full gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800'
+            : 'gap-8 border-b border-gray-200 dark:border-white/5'
             }`}
         >
           {tabs.map((tab) => (
@@ -135,6 +137,11 @@ const Tabs: React.FC<TabsProps> = ({
             }}
           />
         </nav>
+        {rightActions && (
+          <div className="flex shrink-0 items-center gap-2">
+            {rightActions}
+          </div>
+        )}
       </div>
       {tabs.find((tab) => tab.id === activeTab)?.content != null && (
         <div className="mt-4">
