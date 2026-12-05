@@ -55,6 +55,7 @@
         "back": "Quay lại",
         "previous": "Quay lại",
         "proceed_to_checkout": "Thanh toán ngay",
+        "continue_to_payment": "Tiếp tục thanh toán",
         "profile": "Tài khoản",
         "logout": "Thoát",
         "loading": "Đang xử lý...",
@@ -134,7 +135,8 @@
         "cancel_session": "Hủy phiên",
         "discount_session": "Giảm giá",
         "save_discount": "Lưu giảm giá",
-        "remove_discount": "Xóa giảm giá"
+        "remove_discount": "Xóa giảm giá",
+        "add_product": "Thêm sản phẩm"
     },
     "badge_status":{
         "inStock": "Còn hàng",
@@ -602,6 +604,10 @@
     "actuator":{
         "title_list": "Thiết bị điều khiển"
     },
+    "products":{
+        "page_title": "Quản lý Sản phẩm",
+        "sub_title": "Quản lý danh mục sản phẩm của bạn bằng cách thêm, chỉnh sửa và duy trì thông tin sản phẩm ở một nơi, với giao diện tinh gọn để quản lý sản phẩm hiệu quả."
+    },    
     "hydro_system": {
         "page_title": "Nông Trại Thu Nhỏ",
         "sub_title": "Giám sát và tưới tiêu tự động cho khu vườn nhỏ của bạn.",

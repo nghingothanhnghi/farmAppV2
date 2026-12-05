@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import Modal from "../../common/Modal";
 import CartItemList from "./CartItemList";
@@ -16,6 +17,7 @@ const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
     isOpen,
     onClose
 }) => {
+    const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(false);
 
     const { items } = useCart();
@@ -44,7 +46,7 @@ const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
             actions={
                 <div className="flex flex-col gap-4 w-full">
                     <Button
-                        label={isLoading ? "Processing..." : "Continue to Payment"}
+                        label={isLoading ? "Processing..." : t('btn.continue_to_payment')}
                         icon={isLoading ? <Spinner size={18} colorClass="border-white" /> : null}
                         iconPosition="left"
                         variant="primary"
@@ -59,7 +61,7 @@ const CheckoutDialog: React.FC<CheckoutDialogProps> = ({
                         }}
                     />
                     <Button
-                        label="Cancel"
+                        label={t('btn.cancel')}
                         variant="secondary"
                         onClick={onClose}
                         className='min-w-[150px]'

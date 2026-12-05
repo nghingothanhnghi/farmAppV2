@@ -55,6 +55,7 @@
         "back": "Back",
         "previous": "Previous",
         "proceed_to_checkout": "Checkout",
+        "continue_to_payment": "Continue to Payment",
         "profile": "Profile",
         "logout": "Logout",
         "loading": "Processing...",
@@ -134,7 +135,8 @@
         "cancel_session": "Cancel Session",
         "discount_session": "Discount",
         "save_discount": "Save Discount",
-        "remove_discount": "Remove Discount"
+        "remove_discount": "Remove Discount",
+        "add_product": "Add Product"
     },
     "badge_status": {
         "inStock": "In Stock",
@@ -601,6 +603,10 @@
     },
     "actuator": {
         "title_list": "Actuators"
+    },
+    "products":{
+        "page_title": "Product Management",
+        "sub_title": "Manage your product catalog by adding, editing, and maintaining product information in one place, with a streamlined interface for efficient product administration."
     },
     "hydro_system": {
         "page_title": "Miniature Farm",

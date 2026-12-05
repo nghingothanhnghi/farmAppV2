@@ -70,10 +70,10 @@ export const ProductList: React.FC<ProductListProps> = ({ onEdit }) => {
             ) : (
                 <div
                     className="
-            grid 
-            gap-6
-            [grid-template-columns:repeat(auto-fill,minmax(200px,1fr))]
-          "
+                        grid 
+                        gap-6
+                        [grid-template-columns:repeat(auto-fill,minmax(220px,1fr))]
+                "
                 >
                     {filteredProducts.map((p) => (
                         <ProductCard

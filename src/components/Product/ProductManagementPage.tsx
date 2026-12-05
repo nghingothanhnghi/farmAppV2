@@ -1,5 +1,6 @@
 // src/components/Product/ProductManagementPage.tsx
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { IconCirclePlus } from "@tabler/icons-react";
 import { ProductList } from "./components/ProductList";
 import PageTitle from "../common/PageTitle";
@@ -15,6 +16,7 @@ type PanelState =
 
 const ProductManagementPage: React.FC = () => {
     const { sideOpen, openSide, closeSide } = useSideContent();
+    const { t } = useTranslation();
 
     // ✅ NEW: store state instead of JSX
     const [panel, setPanel] = useState<PanelState>(null);
@@ -39,12 +41,12 @@ const ProductManagementPage: React.FC = () => {
     return (
         <div className="">
             <PageTitle
-                title="Product Management"
-                subtitle="Manage your product catalog by adding, editing, and maintaining product information in one place, with a streamlined interface for efficient product administration."
+                title={t("products.page_title")}
+                subtitle={t("products.sub_title")}
                 actions={(
                     <Button
                         type="button"
-                        label="Add Product"
+                        label={t("btn.add_product")}
                         onClick={handleAddProduct}
                         variant="secondary"
                         icon={<IconCirclePlus size={16} className="text-gray-500" />}

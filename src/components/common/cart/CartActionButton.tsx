@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useCart } from "../../../contexts/cartContext";
 import { useCheckoutDialog } from "../../../contexts/checkoutDialogContext";
 import { useAlert } from "../../../contexts/alertContext";
@@ -19,6 +20,7 @@ const CartActionButton: React.FC<CartActionButtonProps> = ({
   rounded = "full",
   className,
 }) => {
+  const { t } = useTranslation();
   const { items, addToCart } = useCart();
   const { openCheckout } = useCheckoutDialog();
   const { setAlert } = useAlert();
@@ -62,7 +64,7 @@ const CartActionButton: React.FC<CartActionButtonProps> = ({
   return quantityInCart > 0 ? (
     // 👉 SHOW CHECKOUT BUTTON
     <Button
-      label="Checkout"
+      label={t('btn.proceed_to_checkout')}
       onClick={handleCheckout}
       variant="primary"
       size={size}
@@ -75,7 +77,7 @@ const CartActionButton: React.FC<CartActionButtonProps> = ({
   ) : (
     // 👉 SHOW ADD TO CART BUTTON
     <Button
-      label="Add to Cart"
+      label={loading ? "Adding..." : t('btn.add_to_cart')}
       onClick={handleAdd}
       variant="primary"
       size={size}

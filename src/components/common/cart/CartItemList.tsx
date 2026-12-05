@@ -62,8 +62,6 @@ const CartItemList: React.FC<CartItemListProps> = ({ showControls = false }) => 
                                 />
                             </>
                         )}
-
-
                         <div className="text-end md:order-4 md:w-32">
                             <span className="font-semibold text-gray-900 dark:text-white">{formatMoney(item.total)}</span>
                         </div>

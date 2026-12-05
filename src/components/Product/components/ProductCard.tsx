@@ -1,5 +1,6 @@
 // src/components/Product/components/ProductCard.tsx
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { IconTrash, IconEdit } from '@tabler/icons-react';
 import { formatMoney } from "../../../utils/currency";
 import type { Product } from "../../../models/interfaces/Product";
@@ -19,6 +20,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     onDelete,
     onEdit
 }) => {
+    const { t } = useTranslation();
     const [isHovered, setIsHovered] = useState(false);
 
     // ✅ Log product image URL when component renders
@@ -84,7 +86,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         variant="secondary"
                         icon={<IconEdit size={18} />}
                         iconOnly
-                        label="Edit"
+                        label={t("btn.edit")}
                         className="bg-transparent"
                         onClick={() => onEdit?.(product.id)}
                         rounded="full"
