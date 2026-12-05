@@ -4,7 +4,7 @@ import { billiardService } from '../services/billiard_service';
 import { useAlert } from '../contexts/alertContext';
 import { billiardErrorMessage, getStatus } from '../utils/billiard';
 import { useLiveRefetch } from './useBilliardLive';
-import type { BilliardTable, SessionStart, StartTablePayload, TableCreate, TableStatusAction, TableUpdate } from '../models/interfaces/Billiard';
+import type { BilliardTable, BulkStopResponse, SessionStart, StartTablePayload, TableCreate, TableStatusAction, TableUpdate } from '../models/interfaces/Billiard';
 
 export type CreateTableError = { status?: number; message: string };
 export type UpdateTableError = { status?: number; message: string };
@@ -20,6 +20,7 @@ export function useTables() {
   const [updating, setUpdating] = useState(false);
   const [deactivatingId, setDeactivatingId] = useState<number | null>(null);
   const [statusChangingId, setStatusChangingId] = useState<number | null>(null);
+  const [bulkStopping, setBulkStopping] = useState(false);
 
   const guard = useRef(false); // blocks double-click double-submit
 
@@ -147,6 +148,26 @@ const deactivateTable = async (
     }
   };
 
+  // One call, one server stop time. Per-table failures come back inside the answer, so only a
+  // whole-call error (403, 422, network) lands in the catch. The board reloads either way.
+  const bulkStop = async (sessionIds: number[]): Promise<BulkStopResponse | null> => {
+    if (guard.current) return null;
+    guard.current = true;
+    setBulkStopping(true);
+    try {
+      const res = await billiardService.bulkStopSessions(sessionIds);
+      await fetchTables();
+      return res;
+    } catch (err) {
+      setAlert({ type: 'error', message: billiardErrorMessage(err, 'Failed to stop tables') });
+      fetchTables();
+      return null;
+    } finally {
+      guard.current = false;
+      setBulkStopping(false);
+    }
+  };
+
   const setTableStatus = async (tableId: number, action: TableStatusAction): Promise<boolean> => {
     if (guard.current) return false;
     guard.current = true;
@@ -166,5 +187,5 @@ const deactivateTable = async (
     }
   };
 
-  return { tables, loading, error, startingId, creating, updating, deactivatingId, statusChangingId, actions: { fetchTables, createTable, updateTable, deactivateTable, startTable, setTableStatus } };
+  return { tables, loading, error, startingId, creating, updating, deactivatingId, statusChangingId, bulkStopping, actions: { fetchTables, createTable, updateTable, deactivateTable, startTable, setTableStatus, bulkStop } };
 }

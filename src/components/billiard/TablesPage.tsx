@@ -13,6 +13,7 @@ import {
   IconBuildingBank,
   IconAlertCircle,
   IconPackage,
+  IconPlayerStop,
 } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
 import FullScreenButton from '../common/FullScreenButton';
@@ -30,9 +31,13 @@ import TableCard from './components/TableCard';
 import TableFormModal from './components/TableFormModal';
 import StartSessionModal from './components/StartSessionModal';
 import BillingReviewPanel from './components/BillingReviewPanel';
-import type { BilliardTable, StartTablePayload, TableCreate, TableStatus } from '../../models/interfaces/Billiard';
+import BulkStopResultModal from './components/BulkStopResultModal';
+import type { BilliardTable, BulkStopResponse, StartTablePayload, TableCreate, TableStatus } from '../../models/interfaces/Billiard';
 import DropdownButton from '../common/DropdownButton';
 import { getTableStatusLabel } from '../../utils/status';
+
+// The server accepts 1 to 20 distinct session ids per bulk stop.
+const BULK_STOP_MAX = 20;
 
 const GROUPS: TableStatus[] = [
   'available',
@@ -55,6 +60,7 @@ const TablesPage: React.FC = () => {
     updating,
     deactivatingId,
     statusChangingId,
+    bulkStopping,
     actions,
   } = useTables();
 
@@ -69,6 +75,12 @@ const TablesPage: React.FC = () => {
   const [tableToDeactivate, setTableToDeactivate] =
     useState<BilliardTable | null>(null);
   const [tableToStart, setTableToStart] = useState<BilliardTable | null>(null);
+  // "Stop several": tick running tables, confirm once, then read the per-table result.
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]); // session ids, in tick order
+  const [confirmBulkOpen, setConfirmBulkOpen] = useState(false);
+  const [bulkResult, setBulkResult] = useState<BulkStopResponse | null>(null);
+  const [bulkNames, setBulkNames] = useState<Record<number, string>>({});
 
   // Someone else took the table while the picker was open: close it (the board reloads itself).
   useEffect(() => {
@@ -144,6 +156,42 @@ const TablesPage: React.FC = () => {
 
 
 
+  // A tick for a session that is no longer running (stopped elsewhere) is dropped.
+  const runningSessionIds = new Set(
+    tables.filter((tb) => tb.status === 'playing').map((tb) => byTableId.get(tb.id)?.session_id).filter((id): id is number => id != null),
+  );
+  const ticked = selectedIds.filter((id) => runningSessionIds.has(id));
+
+  const toggleSelect = (sessionId: number) =>
+    setSelectedIds((prev) =>
+      prev.includes(sessionId)
+        ? prev.filter((id) => id !== sessionId)
+        : prev.length < BULK_STOP_MAX
+          ? [...prev, sessionId]
+          : prev,
+    );
+
+  const exitSelectMode = () => {
+    setSelectMode(false);
+    setSelectedIds([]);
+    setConfirmBulkOpen(false);
+  };
+
+  const handleBulkStop = async () => {
+    const names: Record<number, string> = {};
+    for (const tb of tables) {
+      const sid = byTableId.get(tb.id)?.session_id;
+      if (sid != null) names[sid] = tb.name;
+    }
+    const res = await actions.bulkStop(ticked);
+    setConfirmBulkOpen(false);
+    if (!res) return; // whole call failed: keep the ticks so the cashier can retry
+    setBulkNames(names);
+    setBulkResult(res);
+    exitSelectMode();
+    refetchLive();
+  };
+
   const knownStatuses = GROUPS as string[];
 
   const sections = [
@@ -175,6 +223,26 @@ const TablesPage: React.FC = () => {
               rounded="lg"
               onClick={() => navigate('/billiard/shifts')}
             />
+
+            {selectMode ? (
+              <Button
+                label={t('btn.cancel')}
+                variant="secondary"
+                rounded="lg"
+                disabled={bulkStopping}
+                onClick={exitSelectMode}
+              />
+            ) : (
+              <Button
+                label={t('btn.stop_several', { defaultValue: 'Stop several' })}
+                variant="secondary"
+                icon={<IconPlayerStop size={16} className="text-gray-500" />}
+                iconPosition="left"
+                rounded="lg"
+                disabled={runningSessionIds.size === 0}
+                onClick={() => setSelectMode(true)}
+              />
+            )}
 
             {canManage && (
               <Button
@@ -301,7 +369,7 @@ const TablesPage: React.FC = () => {
                     live={byTableId.get(table.id)}
                     now={now}
                     starting={startingId === table.id}
-                    disabled={startingId !== null || deactivatingId !== null || statusChangingId !== null}
+                    disabled={startingId !== null || deactivatingId !== null || statusChangingId !== null || bulkStopping}
                     onStart={handleStart}
                     onOpen={(sessionId) =>
                       navigate(`/billiard/sessions/${sessionId}`)
@@ -311,11 +379,40 @@ const TablesPage: React.FC = () => {
                     onStatusChange={canManage ? handleStatusChange : undefined}
                     deactivating={deactivatingId === table.id}
                     statusChanging={statusChangingId === table.id}
+                    selectMode={selectMode}
+                    selected={(() => {
+                      const sid = byTableId.get(table.id)?.session_id;
+                      return sid != null && ticked.includes(sid);
+                    })()}
+                    selectDisabled={ticked.length >= BULK_STOP_MAX}
+                    onToggleSelect={toggleSelect}
                   />
                 ))}
               </div>
             </section>
           ))}
+        </div>
+      )}
+
+      {selectMode && (
+        <div className="sticky bottom-4 z-10 mt-6 flex items-center justify-between gap-4 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-lg dark:border-white/10 dark:bg-gray-900">
+          <span className="text-sm text-gray-700 dark:text-gray-200">
+            {t('billiard_tables.bulk_stop.selected', {
+              count: ticked.length,
+              max: BULK_STOP_MAX,
+              defaultValue: `${ticked.length} selected (max ${BULK_STOP_MAX})`,
+            })}
+          </span>
+          <Button
+            label={t('billiard_tables.bulk_stop.stop_selected', {
+              count: ticked.length,
+              defaultValue: `Stop ${ticked.length} tables`,
+            })}
+            variant="danger"
+            rounded="lg"
+            disabled={ticked.length === 0 || bulkStopping}
+            onClick={() => setConfirmBulkOpen(true)}
+          />
         </div>
       )}
 
@@ -335,6 +432,50 @@ const TablesPage: React.FC = () => {
         table={tableToStart}
         busy={startingId !== null}
         onConfirm={confirmStart}
+      />
+
+      <Modal
+        showCloseButton={false}
+        size="xsmall"
+        isOpen={confirmBulkOpen}
+        onClose={() => !bulkStopping && setConfirmBulkOpen(false)}
+        content={
+          <div className="text-sm px-10 pt-6 pb-10 text-center">
+            <IconAlertCircle size={64} className="text-red-500 mb-4 mx-auto" />
+            {t('billiard_tables.bulk_stop.confirm', {
+              count: ticked.length,
+              defaultValue: `Stop ${ticked.length} sessions? All timers end at the same moment and the bills are finalised.`,
+            })}
+          </div>
+        }
+        actions={
+          <div className="flex gap-4">
+            <Button
+              label={bulkStopping ? t('btn.stopping') : t('btn.yes_stop_session')}
+              variant="danger"
+              onClick={handleBulkStop}
+              disabled={bulkStopping}
+              className="min-w-[150px]"
+              rounded="lg"
+            />
+            <Button
+              label={t('btn.cancel')}
+              variant="secondary"
+              onClick={() => setConfirmBulkOpen(false)}
+              disabled={bulkStopping}
+              className="min-w-[150px]"
+              rounded="lg"
+            />
+          </div>
+        }
+      />
+
+      <BulkStopResultModal
+        isOpen={bulkResult !== null}
+        onClose={() => setBulkResult(null)}
+        response={bulkResult}
+        tableNames={bulkNames}
+        onOpenBill={(sessionId) => navigate(`/billiard/sessions/${sessionId}`)}
       />
 
       <Modal

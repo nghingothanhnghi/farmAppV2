@@ -1,6 +1,6 @@
 # Frontend Developer Guide: Payments & Billiard
 
-Updated Nov 30, 2026 · synchronized with the backend guide (including "What changed since Nov 26") and the Nov 25 roadmap
+Updated Dec 5, 2026 · synchronized with the backend guide (including "What changed since Nov 30") and the Nov 25 roadmap
 
 ## Done / Not yet tracker
 
@@ -12,6 +12,7 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 | Backend change | Mark | Date / note |
 | --- | --- | --- |
+| Stop several tables at once: `POST /sessions/bulk-stop` ("Stop several" on the board, one confirm, one result per table) | Done | Dec 5 |
 | WebSocket `WS /ws/billiard` (one shared socket, grouped refetch, fallback poll) | Done | Nov 30 |
 | Billing review: role-based list and Resolve, Pay lock, badge for everyone | Done | Nov 30 |
 | Controller package that cannot be applied: board and bill review fields | Done | Nov 30 |
@@ -58,7 +59,7 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 | Item | Mark | Note |
 | --- | --- | --- |
-| Test checklist, scenarios 1 to 70, on a dev backend | Not yet | Needs a dev server with the roadmap migration |
+| Test checklist, scenarios 1 to 74, on a dev backend | Not yet | Needs a dev server with the roadmap migration |
 | WebSocket against a real server | Not yet | Only tested with a fake socket |
 | Draw `billing_review_audit` | Not yet | The schema gives no keys for it. Wait for the backend to document them |
 | Move the hand-written billiard types to the generated `schema.d.ts` types | Not yet | Optional. The two match today |
@@ -66,13 +67,14 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 ## Implementation status (farmAppV2)
 
-Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios plus the roadmap checks 50 to 70) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
+Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc -b` passes and eslint is clean on the files changed in the Nov 29/30 work. Nothing has been run against a live backend yet, so the test checklist at the end (49 scenarios plus the roadmap checks 50 to 74) is still to do. The socket logic (reconnect, backoff, 70 s silence, close code 1008) was exercised against a fake WebSocket; it has not talked to a real server.
 
 | Area | Guide section | Status | Where |
 | --- | --- | --- | --- |
 | Table board: list, live tiles, start | Steps 3-4 | Done | `TablesPage`, `useTables`, `useActiveTables` |
 | Menu and add item (variant required when present) | Step 5 | Done | `AddItemModal` |
 | Stop session, 409 reloads the bill | Step 6 | Done | `useSession` |
+| Stop several tables: tick running tiles (max 20), confirm once, per-table result with Open bill | Step 6 | Done (Dec 5) | `TablesPage`, `TableCard`, `BulkStopResultModal`, `useTables`, `billiardService.bulkStopSessions` |
 | Pay screen: cash, change, quick amounts, split | Screens 1, 3 | Done | `PayModal` |
 | Pay screen: "Paying to: CLUB A, ****6789" line, or a warning when no bank account is saved | Screen 1, "Backend gaps" | Done (Nov 23) | `PayModal`, `useCurrentBankAccount` |
 | Card (Stripe): hidden after cash or transfer line; switched on by `VITE_STRIPE_ENABLED` | Screen 1 | Done | `PayModal`, `config/constants.ts` |
@@ -108,7 +110,7 @@ Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc
 | Bank account set-up (manager): current account, QR image upload prefill, typed form, summary before save, correct name, turn off, history and events | Screen 11 | Done (Nov 23). Route `/billiard/bank-account` | `BankAccountPage`, `bankAccountService`, `useBankAccounts`, `models/interfaces/BankAccount.ts` |
 | Bank account errors: `422` keeps the typed fields, `409` account in use, `413` (size also checked in the browser first), `501` hides the upload button | Screen 11, "Error handling" | Done (Nov 23) | `BankAccountPage`, `bankAccountErrorMessage` in `utils/billiard.ts` |
 | `src/api/schema.d.ts` | Set up | Regenerated against the new backend (Nov 30): it now has the bank-account, package, billing-review routes and the new bill fields. The billiard types in `models/interfaces` are still hand-written and match it; moving them to the generated types is optional follow-up | `api/schema.d.ts`, `npm run gen:api` |
-| Test checklist (49 scenarios, then 50 to 70 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
+| Test checklist (49 scenarios, then 50 to 74 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
 
 ### Roadmap check against the regenerated schema (Nov 30)
 
@@ -134,6 +136,12 @@ The only behaviour gap found was the discount removal above.
 The frontend needs about 30 endpoints to run a billiard table from start to payment: open a table, add drinks, stop the session, take payment, run the cash drawer and review bank transfers. Generate types from the backend's OpenAPI file, and use this guide for the screens and rules the schema cannot tell you.
 
 New to the project? Read "The whole process, start to finish" first. It follows one session from the first tap to the receipt, then the screen-by-screen sections explain each part in detail.
+
+### What changed since Nov 30
+
+| Change | What to do in the frontend |
+| --- | --- |
+| New `POST /sessions/bulk-stop` with `{"session_ids": [41, 42, 43]}` (1 to 20 distinct ids) stops several tables with one server stop time. The answer has `stopped_at`, the three counts and one result per table, in the order sent (`stopped`, `already_stopped` or `failed`, each with its `bill` or an `error`) | Let the cashier tick running tables and stop them with one call. Never send one stop per table from the browser. Show a result per table and open each bill to pay it. See Step 6 |
 
 ### What changed since Nov 26
 
@@ -200,7 +208,7 @@ New to the project? Read "The whole process, start to finish" first. It follows 
 | --- | --- | --- |
 | Table board | `/tables`, `/tables/active`, `/tables/{id}/start` | `Table[]`, `ActiveTable[]`, `StartSessionResponse` |
 | Menu and items | `/products`, `/sessions/{id}/items` | `Product[]`, `SessionItem` |
-| Billiard bill and payment | `/sessions/{id}`, `/sessions/{id}/stop`, `/sessions/{id}/pay...` | `Bill` (includes the payment lines) |
+| Billiard bill and payment | `/sessions/{id}`, `/sessions/{id}/stop`, `/sessions/bulk-stop`, `/sessions/{id}/pay...` | `Bill` (includes the payment lines) |
 | Cash drawer | `/payments/shifts...` | `Shift` or `ShiftSummary` |
 | Manager bank inbox | `/payments/bank-feed/transactions...`, `/payments/bank-feed/pending-lines` | `BankTransaction`, `PendingTransferLine` |
 | Another business later | `/payments/orders/{source_type}/{source_id}/...` | `Order` (same lines as the bill) |
@@ -231,7 +239,7 @@ Two rules hold in every step. The server works out the amount from the session, 
 | 3 | See the tables | `GET /tables`, `GET /tables/active` | Cashier | Pick a free table |
 | 4 | Start a session | `POST /tables/{id}/start` | Cashier | Session screen |
 | 5 | Add drinks and food | `GET /products`, `POST /sessions/{id}/items` | Cashier | Repeat while the table is playing |
-| 6 | Stop the session | `POST /sessions/{id}/stop` | Cashier | Pay screen (bill is `unpaid`) |
+| 6 | Stop the session | `POST /sessions/{id}/stop` (or `POST /sessions/bulk-stop` for several tables) | Cashier | Pay screen (bill is `unpaid`) |
 | 7 | Take payment | `POST /sessions/{id}/pay` | Cashier | Receipt, or the transfer-waiting screen |
 | 8 | Finish a transfer | `POST /sessions/{id}/pay/lines/{line_id}/confirm`, or the bank feed does it | Cashier or the bank | Receipt |
 | 9 | Close the shift | `POST /payments/shifts/{id}/close` | Cashier | Variance screen |
@@ -315,6 +323,20 @@ Errors: `404 Product not found`, `400 Product is not available`, `400 Variant do
 ### Step 6. Stop the session
 
 `POST /sessions/{id}/stop` ends the clock, closes the running game (if any), frees the table and returns the bill. A second stop returns `409 Session is already completed`, so on that error just load the bill with `GET /sessions/{id}`.
+
+**Stopping several tables at once.** Let the cashier tick the running tables, then call `POST /sessions/bulk-stop` with `{"session_ids": [41, 42, 43]}` (1 to 20 distinct ids). Do not send one stop per table from the browser: the tables would end at slightly different seconds. The server uses one stop time for all of them. The answer lists every session in the order you sent it:
+
+```json
+{"stopped_at": "2026-12-03T06:30:00Z", "stopped_count": 2, "already_stopped_count": 0, "failed_count": 1,
+ "results": [
+   {"session_id": 41, "status": "stopped", "bill": { ...the same Bill as a single stop... }},
+   {"session_id": 42, "status": "stopped", "bill": { ... }},
+   {"session_id": 43, "status": "failed", "error": "Session was cancelled", "error_status": 409, "bill": null}]}
+```
+
+Show a result per table. `stopped` and `already_stopped` both carry the bill (open its pay screen); `already_stopped` just means another cashier or an earlier call got there first, so a retry after a lost response is safe. `failed` means that table was not changed: show `error` and keep it on the board (a `404` is an unknown session or one of another club). `stopped_at` is `null` when nothing was stopped. Payment stays per table: open each bill and pay it as usual. `session.changed` and `table.changed` realtime messages arrive once per stopped table, so other screens refresh without extra code.
+
+In farmAppV2 the board has a **Stop several** button: it puts a checkbox on every running tile (limit 20), a bar shows the count, one confirm sends the call, and a result window lists each table with an **Open bill** button. A failed table is not changed and stays on the board. After a result the ticks are cleared. If the whole call fails (for example `403` or `422`), the ticks are kept so the cashier can retry.
 
 `POST /sessions/{id}/discount` (managers only) gives a discount on the table fee plus products. Send **either** `{"amount": 5000, "reason": "Regular customer"}` **or** `{"percent": 10, "reason": "Birthday"}` (never both; the reason is required, 3 to 255 characters) and show the returned `Bill`: `discount`, `grand_total` and, for a percent, `discount_percent`. `{"amount": 0}` removes it. It works while the session is playing (the board's `current_total` already includes it) and after Stop, but only until a payment is started: then it returns `409 A payment was already started...`, so hide the button once the bill has payment lines or is `pending` or `paid`. A percent follows the total as items are added and at Stop; a fixed amount never makes the total negative. Always show `discount` as its own line above `grand_total`, and charge `grand_total` (the server already subtracts the discount).
 
@@ -1033,6 +1055,28 @@ interface PayResponse extends Bill {  // POST /sessions/{id}/pay
 }
 ```
 
+### Bulk stop
+
+```ts
+interface BulkStopRequest { session_ids: number[]; }   // 1 to 20 distinct ids
+
+interface BulkStopResult {
+  session_id: number;
+  status: "stopped" | "already_stopped" | "failed";
+  bill: Bill | null;                  // null when failed
+  error?: string | null;              // only when failed
+  error_status?: number | null;       // e.g. 404 unknown session or another club, 409 wrong state
+}
+
+interface BulkStopResponse {          // POST /sessions/bulk-stop
+  stopped_at: string | null;          // one stop time for all; null when nothing was stopped
+  stopped_count: number;
+  already_stopped_count: number;
+  failed_count: number;
+  results: BulkStopResult[];          // same order as session_ids
+}
+```
+
 ### Pay requests
 
 ```ts
@@ -1284,6 +1328,7 @@ export const api = {
 
   bill:  (id: number) => request<Bill>("GET", `/sessions/${id}`),
   stop:  (id: number) => request<Bill>("POST", `/sessions/${id}/stop`),
+  bulkStop: (session_ids: number[]) => request<BulkStopResponse>("POST", "/sessions/bulk-stop", { session_ids }),   // 1 to 20 distinct ids
 
   pay:   (id: number, body: PayRequest) => request<PayResponse>("POST", `/sessions/${id}/pay`, body),
   confirmCard: (id: number) => request<Bill>("POST", `/sessions/${id}/pay/confirm`),
@@ -1523,7 +1568,7 @@ The server's `detail` text is readable, but it is English and not a stable code.
 - **Session without a cashier name.** `opened_by` or `stopped_by` can be `null` when the table controller acted. Show "Table controller".
 - **Amounts.** Convert both sides with `Number()` before comparing, for example `Number(bill.balance_due) === sum`. VND has no decimals, so amounts are whole numbers.
 - **Time zones.** Timestamps are UTC. Show them in the club's time zone (the backend default is Asia/Ho\_Chi\_Minh).
-- **Stopping twice.** A second stop returns `409 Session is already completed`. Load the bill with `GET /sessions/{id}` and carry on to the pay screen.
+- **Stopping twice.** A second stop returns `409 Session is already completed`. Load the bill with `GET /sessions/{id}` and carry on to the pay screen. A bulk stop does not fail for this: that table comes back as `already_stopped` with its bill.
 - **Transfer counted as paid at once.** If the server has transfer confirmation switched off, a transfer line comes back `completed` and the bill is `paid` with no waiting screen. Always choose the screen from `payment_state` and the lines.
 - **Menu is not limited to one club.** `GET /products` needs no login and returns every product, so show only `is_active` ones and let the server be the judge when adding an item.
 
@@ -1709,3 +1754,7 @@ A table started from the controller with a package the server cannot apply opens
 | 68 | Take a controller offline for over 90 seconds, then trigger a device error | The controller card shows "Offline since ..." and the latest fault with its time |
 | 69 | Print the bill of a discounted package session | The receipt shows the package line, the discount line, and a total that adds up |
 | 70 | Apply a 10% discount, then open Discount again, type amount `0` with no reason and press "Remove discount" | The request is `{ "amount": 0 }`; the bill returns with `discount` 0 and the discount line disappears. A non-zero amount with no reason still shows "Discount reason is required." |
+| 71 | Tick three running tables with "Stop several" and confirm | One request with the three `session_ids`; all three bills have the same `end_time`; the result window shows three `Stopped` rows and the tables leave `playing` |
+| 72 | Stop one of the ticked tables from another browser, then confirm | That row shows `Already stopped` with its bill; the others show `Stopped`; no error alert |
+| 73 | Tick a table, cancel its session as a manager from another browser, then confirm | That row shows `Not stopped` with the server `error`, and the table stays on the board; the other rows are stopped |
+| 74 | Tick 20 tables | The remaining tiles cannot be ticked until one is cleared; the request never has more than 20 ids. Open bill on any row opens its pay screen |

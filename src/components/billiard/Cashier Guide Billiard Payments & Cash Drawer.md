@@ -35,6 +35,8 @@ The board updates by itself within a second or two when someone changes a table 
 
 Use **Stop** when the customer has finished playing. It ends the timer, calculates the bill, and opens the **Pay** step.
 
+**Stopping several tables at once.** When more than one customer finishes together, press **Stop several** on the table board, tick each running table (up to 20) and press **Stop N tables**. Every table ends at the same moment. A window then lists each table: **Open bill** takes you to its Pay step. A table marked **Already stopped** was stopped a moment earlier by someone else and still has its bill. A table marked **Not stopped** was not changed; read the reason and handle it on its own.
+
 **Cancel session** is different: it is for a session opened by mistake, before it is stopped or paid. Only a manager/admin can cancel it, and they must enter a reason. Cancellation frees the table, keeps an audit record, closes any running game, and sets the bill to zero. A cancelled session cannot be paid. Do not use it when a customer has finished playing or to correct a completed payment; ask a manager to use the appropriate payment-void process instead.
 
 Managers can also mark an available table **Reserved** or **Maintenance**, then **Release** it later. Cashiers cannot start a reserved or maintenance table; ask a manager to release it when the table is ready.

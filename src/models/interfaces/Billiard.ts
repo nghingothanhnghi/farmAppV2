@@ -111,6 +111,34 @@ export interface SessionCancelPayload {
   reason: string;
 }
 
+/** POST /sessions/bulk-stop: 1 to 20 distinct session ids. */
+export interface BulkStopPayload {
+  session_ids: number[];
+}
+
+/** `stopped` and `already_stopped` carry the bill; `failed` means that table was not changed. */
+export type BulkStopStatus = 'stopped' | 'already_stopped' | 'failed';
+
+export interface BulkStopResult {
+  session_id: number;
+  status: BulkStopStatus;
+  bill: BillResponse | null;
+  /** Only when `status` is `failed`. */
+  error?: string | null;
+  /** HTTP status the single stop would have returned (404 unknown or other club, 409 wrong state). */
+  error_status?: number | null;
+}
+
+export interface BulkStopResponse {
+  /** One stop time for every table. null when nothing was stopped. */
+  stopped_at: string | null;
+  stopped_count: number;
+  already_stopped_count: number;
+  failed_count: number;
+  /** Same order as the ids that were sent. */
+  results: BulkStopResult[];
+}
+
 /** Send exactly one of amount or percent. Zero amount removes a discount. */
 export interface SessionDiscountPayload {
   amount?: number;

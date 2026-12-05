@@ -34,6 +34,12 @@ interface Props {
   onStatusChange?: (table: BilliardTable, action: 'reserve' | 'maintenance' | 'release') => void;
   deactivating?: boolean;
   statusChanging?: boolean;
+  /** "Stop several" mode: a running table with a loaded session gets a checkbox. */
+  selectMode?: boolean;
+  selected?: boolean;
+  /** Set when the limit is reached: unticked tiles cannot be ticked, ticked ones can still be cleared. */
+  selectDisabled?: boolean;
+  onToggleSelect?: (sessionId: number) => void;
 }
 
 const Row: React.FC<{
@@ -68,6 +74,10 @@ const TableCard: React.FC<Props> = ({
   onStatusChange,
   deactivating = false,
   statusChanging = false,
+  selectMode = false,
+  selected = false,
+  selectDisabled = false,
+  onToggleSelect,
 }) => {
   const { t } = useTranslation();
 
@@ -93,14 +103,27 @@ const TableCard: React.FC<Props> = ({
   const variant = getTableStatusVariant(table.status);
   const isPlaying = table.status === 'playing';
   const actionsDisabled = isPlaying || disabled || deactivating || statusChanging;
+  const canSelect = selectMode && isPlaying && !!live && !!onToggleSelect;
 
   return (
     <div
-      className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-3 flex flex-col"
+      className={`bg-white rounded-lg shadow border bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-3 flex flex-col ${
+        selected ? 'border-red-400 ring-2 ring-red-300 dark:border-red-500 dark:ring-red-500/40' : 'border-gray-100 dark:border-white/5'
+      }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="flex items-start justify-between gap-2">
+        {canSelect && (
+          <input
+            type="checkbox"
+            className="mt-0.5 size-4 shrink-0 accent-red-600"
+            aria-label={t('billiard_tables.bulk_stop.select_table', { table: table.name, defaultValue: `Select ${table.name}` })}
+            checked={selected}
+            disabled={disabled || (selectDisabled && !selected)}
+            onChange={() => live && onToggleSelect?.(live.session_id)}
+          />
+        )}
         <div className="flex-1 min-w-0">
           <h3 className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">
             {table.name}

@@ -115,6 +115,7 @@
         "deleting": "Đang xóa...",
         "ok_delete": "Ok, Xóa",
         "yes_stop_session": "Ok, Dừng chơi",
+        "stop_several": "Kết thúc nhiều bàn",
         "stopping": "Đang dừng...",
         "add_rule": "Thêm quy tắc",
         "packages": "Gói chơi",
@@ -725,6 +726,20 @@
             "new_started": "Đã bắt đầu ván mới.",
             "reset_done": "Đã đặt lại điểm.",
             "empty": "Chưa có ván nào."
+        },
+        "bulk_stop": {
+            "select_table": "Chọn {{table}}",
+            "selected": "Đã chọn {{count}} (tối đa {{max}})",
+            "stop_selected": "Kết thúc {{count}} bàn",
+            "confirm": "Kết thúc {{count}} lượt chơi? Tất cả sẽ dừng cùng một thời điểm và hóa đơn được chốt.",
+            "result_title": "Kết quả kết thúc",
+            "summary": "{{stopped}} đã kết thúc, {{already}} đã kết thúc trước đó, {{failed}} thất bại.",
+            "open_bill": "Mở hóa đơn",
+            "status": {
+                "stopped": "Đã kết thúc",
+                "already_stopped": "Đã kết thúc trước đó",
+                "failed": "Chưa kết thúc"
+            }
         },
         "controller": {
             "title": "Trạng thái bộ điều khiển",
