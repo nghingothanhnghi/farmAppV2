@@ -233,7 +233,7 @@ const TableCard: React.FC<Props> = ({
             )}
             {table.status === 'reserved' && onStatusChange && (
               <Button
-                label="Release"
+                label={t('btn.release', { defaultValue: 'Release' })}
                 variant="secondary"
                 rounded="lg"
                 fullWidth
@@ -246,7 +246,7 @@ const TableCard: React.FC<Props> = ({
 
             {table.status === 'maintenance' && onStatusChange && (
               <Button
-                label="Release"
+                label={t('btn.release', { defaultValue: 'Release' })}
                 variant="secondary"
                 rounded="lg"
                 fullWidth
@@ -263,7 +263,7 @@ const TableCard: React.FC<Props> = ({
           {onStatusChange && table.status === 'available' && (
             <>
               <Button
-                label="Reserve"
+                label={t('btn.reserve', { defaultValue: 'Reserve' })}
                 variant="secondary"
                 rounded="full"
                 disabled={actionsDisabled}
@@ -272,7 +272,7 @@ const TableCard: React.FC<Props> = ({
                 onClick={() => onStatusChange(table, 'reserve')}
               />
               <Button
-                label="Maintenance"
+                label={t('btn.maintenance', { defaultValue: 'Maintenance' })}
                 variant="secondary"
                 rounded="full"
                 disabled={actionsDisabled}
@@ -286,7 +286,7 @@ const TableCard: React.FC<Props> = ({
 
           {onStatusChange && table.status === 'reserved' && (
             <Button
-              label="Maintenance"
+              label={t('btn.maintenance', { defaultValue: 'Maintenance' })}
               variant="secondary"
               rounded="full"
               disabled={actionsDisabled}

@@ -137,7 +137,10 @@
         "discount_session": "Giảm giá",
         "save_discount": "Lưu giảm giá",
         "remove_discount": "Xóa giảm giá",
-        "add_product": "Thêm sản phẩm"
+        "add_product": "Thêm sản phẩm",
+        "reserve_table": "Đặt bàn",
+        "release": "Bỏ giữ bàn",
+        "maintenance": "Bảo trì"
     },
     "badge_status":{
         "inStock": "Còn hàng",

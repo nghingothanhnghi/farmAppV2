@@ -137,7 +137,10 @@
         "discount_session": "Discount",
         "save_discount": "Save Discount",
         "remove_discount": "Remove Discount",
-        "add_product": "Add Product"
+        "add_product": "Add Product",
+        "reserve_table": "Reserve",
+        "release": "Release",
+        "maintenance": "Maintenance"
     },
     "badge_status": {
         "inStock": "In Stock",
