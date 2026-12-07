@@ -8,6 +8,15 @@
 /* Tailwind v4: define class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   .bg-mesh {
     background: radial-gradient(at 20% 30%, var(--color-gray-200) 0, transparent 40%),
