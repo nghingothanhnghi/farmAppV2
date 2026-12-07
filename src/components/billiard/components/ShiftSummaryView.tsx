@@ -128,7 +128,9 @@ const ShiftSummaryView: React.FC<{ shift: ShiftSummary }> = ({ shift }) => {
       {shift.movements.length > 0 && (
         <div className="space-y-1.5 border-t border-gray-200 dark:border-white/5 pt-3">
           <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-            Cash movements
+            {t('cashier.cash_movements', {
+              count: shift.movements.length,
+            })}
           </p>
           <ul className="divide-y divide-gray-200 dark:divide-white/5">
             {shift.movements.map((mv) => (

@@ -35,7 +35,8 @@
                 "reports":"Báo cáo",
                 "pricing_rules":"Quy tắc tính giá",
                 "packages":"Gói chơi",
-                "shifts":"Ca thu ngân"
+                "shifts":"Ca thu ngân",
+                "controllers": "Bộ điều khiển"
             }
         }
       },
@@ -916,6 +917,7 @@
         "receipt": "Biên lai",
         "payment": "Thanh toán",
         "payment_history": "Lịch sử thanh toán",
+        "cash_movements": "Giao dịch tiền mặt",
         "cash_missing": " (thiếu tiền mặt)",
         "payment_line": "Khoản thanh toán #{{id}}",
         "system": "Hệ thống",

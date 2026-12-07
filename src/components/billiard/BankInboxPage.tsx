@@ -74,7 +74,6 @@ const BankInboxPage: React.FC = () => {
         }
       />
       <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col space-y-4'>
-        <div role="tablist" className="flex flex-wrap gap-2">
           <Tabs
             tabs={BANK_TX_STATUS_TABS.map((tb) => ({
               id: tb.id,
@@ -88,8 +87,6 @@ const BankInboxPage: React.FC = () => {
             syncWithUrl={false}
             className="flex-wrap"
           />
-
-        </div>
 
         {error && <p className="text-sm text-red-600 text-center">{error}</p>}
         <div className="flex flex-1 min-h-[300px] items-center justify-center">

@@ -35,7 +35,8 @@
                 "reports": "Reports",
                 "pricing_rules": "Pricing Rules",
                 "packages": "Packages",
-                "shifts": "Shifts"
+                "shifts": "Shifts",
+                "controllers": "Controllers"
             }
         }
     },
@@ -917,6 +918,7 @@
         "receipt": "Receipt",
         "payment": "Payment",
         "payment_history": "Payment History",
+        "cash_movements": "Cash movements",
         "cash_missing": " (cash missing)",
         "payment_line": "Payment #{{id}}",
         "system": "System",
