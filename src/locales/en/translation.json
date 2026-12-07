@@ -41,6 +41,8 @@
         }
     },
     "btn": {
+        "save_changes": "Save Changes",
+        "reset": "Reset",
         "verify_code": "Verify Code",
         "resend_code": "Resend Code",
         "add_to_cart": "Add to cart",

@@ -411,7 +411,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       >
         <Button
           type="submit"
-          label={loading ? 'Saving...' : 'Save Changes'}
+          label={loading ? 'Saving...' : t('btn.save_changes')}
           disabled={!hasChanges || loading}
           variant="primary"
           className='md:w-auto'
@@ -420,7 +420,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
         />
         <Button
           type="button"
-          label="Reset"
+          label={loading ? 'Resetting...' : t('btn.reset')}
           onClick={handleReset}
           disabled={!hasChanges || loading}
           variant="secondary"

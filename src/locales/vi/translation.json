@@ -41,6 +41,8 @@
         }
       },
     "btn":{
+        "save_changes": "Lưu thay đổi",
+        "reset": "Đặt lại",
         "verify_code": "Xác nhận mã",
         "resend_code": "Gửi lại mã",        
         "add_to_cart": "Thêm vào giỏ",

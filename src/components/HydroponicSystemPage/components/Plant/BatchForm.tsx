@@ -123,159 +123,160 @@ const BatchForm: React.FC<Props> = ({
 
     return (
         <>
-            <Form onSubmit={onSubmit} className="space-y-10 mx-auto max-w-4xl">
-                <div className="space-y-5">
-                    {/* Plant */}
-                    <FormGroup className="space-y-1">
-                        <FormLabel htmlFor="plant_id">{t("input.plant_name.label")}</FormLabel>
-                        <div className="flex items-center gap-4">
-                            <FormSelect
-                                id="plant_id"
-                                name="plant_id"
-                                value={formData.plant_id || ""}
-                                onChange={onChange}
-                                disabled={plantLoading || planLocked}
-                                className="min-w-0 flex-1"
-                            >
-                                <option value="">Chọn cây trồng</option>
-
-                                {localPlants.map((plant) => (
-                                    <option key={plant.id} value={plant.id}>
-                                        {plant.name}
-                                    </option>
-                                ))}
-                            </FormSelect>
-                            <Button
-                                variant="secondary"
-                                icon={<IconPlus size={18} />}
-                                iconOnly
-                                rounded="full"
-                                label="Add plant"
-                                className="bg-transparent"
-                                disabled={planLocked}
-                                onClick={() => setOpenPlantModal(true)}
-                            />
-                        </div>
-
-                        {plantLoading && <p>Đang tải cây trồng...</p>}
-                        {fieldErrors.plant_id && <p>{fieldErrors.plant_id}</p>}
-                    </FormGroup>
-
-                    {/* Growth Plan */}
-                    <FormGroup className="space-y-1">
-                        <FormLabel htmlFor="plan_id">Kế hoạch trồng</FormLabel>
-                        <div className="flex items-center gap-4">
-                            <FormSelect
-                                id="plan_id"
-                                name="plan_id"
-                                value={formData.plan_id ?? ""}
-                                onChange={onChange}
-                                disabled={
-                                    planLocked ||
-                                    !formData.plant_id ||
-                                    plansLoading ||
-                                    plans.length === 0
-                                }
-                                className="min-w-0 flex-1"
-                            >
-                                <option value="">
-                                    {!formData.plant_id ? "Chọn cây trồng trước" : "Chọn kế hoạch"}
-                                </option>
-                                {plans.map((plan) => (
-                                    <option key={plan.id} value={plan.id}>
-                                        {plan.name}
-                                        {plan.is_default ? " (mặc định)" : ""}
-                                    </option>
-                                ))}
-                            </FormSelect>
-                            <Button
-                                variant="secondary"
-                                icon={<IconSettings size={18} />}
-                                iconOnly
-                                rounded="full"
-                                label="Manage growth plans"
-                                className="bg-transparent"
-                                disabled={!formData.plant_id}
-                                onClick={() => setOpenPlanManager(true)}
-                            />
-                        </div>
-
-                        {plansLoading && <p>Đang tải kế hoạch...</p>}
-
-                        {/* ✅ locked explanation */}
-                        {planLocked && (
-                            <p className="flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400">
-                                <IconLock size={14} className="mt-0.5 shrink-0" />
-                                <span>
-                                    Vụ trồng đã bắt đầu giai đoạn nên không thể đổi cây trồng hoặc kế
-                                    hoạch. Bạn vẫn có thể chỉnh sửa các giai đoạn bên dưới, hoặc tạo
-                                    vụ trồng mới với kế hoạch khác.
-                                </span>
-                            </p>
-                        )}
-
-                        {/* ✅ actionable empty state */}
-                        {noPlansForPlant && (
-                            <p className="text-xs text-amber-600 dark:text-amber-400">
-                                Cây trồng này chưa có kế hoạch trồng.{" "}
-                                <button
-                                    type="button"
-                                    className="underline font-medium"
-                                    onClick={() => setOpenPlanManager(true)}
+            <div className="space-y-10 mx-auto max-w-2xl">
+                <Form onSubmit={onSubmit} className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 p-4">
+                    <div className="space-y-5">
+                        {/* Plant */}
+                        <FormGroup className="space-y-1">
+                            <FormLabel htmlFor="plant_id">{t("input.plant_name.label")}</FormLabel>
+                            <div className="flex items-center gap-4">
+                                <FormSelect
+                                    id="plant_id"
+                                    name="plant_id"
+                                    value={formData.plant_id || ""}
+                                    onChange={onChange}
+                                    disabled={plantLoading || planLocked}
+                                    className="min-w-0 flex-1"
                                 >
-                                    Tạo kế hoạch đầu tiên
-                                </button>
-                            </p>
-                        )}
-                        {fieldErrors.plan_id && <p>{fieldErrors.plan_id}</p>}
+                                    <option value="">Chọn cây trồng</option>
 
-                        {/* ✅ read-only stage preview + edit stages (no saved batch required) */}
-                        {formData.plan_id ? (
-                            <div className="pt-2">
-                                <PlanStagesPreview
-                                    planId={formData.plan_id}
-                                    currentStageId={isEdit ? formData.current_stage_id : undefined}
-                                    onEditStages={() => setOpenWizard(true)}
+                                    {localPlants.map((plant) => (
+                                        <option key={plant.id} value={plant.id}>
+                                            {plant.name}
+                                        </option>
+                                    ))}
+                                </FormSelect>
+                                <Button
+                                    variant="secondary"
+                                    icon={<IconPlus size={18} />}
+                                    iconOnly
+                                    rounded="full"
+                                    label="Add plant"
+                                    className="bg-transparent"
+                                    disabled={planLocked}
+                                    onClick={() => setOpenPlantModal(true)}
                                 />
                             </div>
-                        ) : null}
-                    </FormGroup>
 
-                    {/* Device / zone */}
-                    <FormGroup className="space-y-1">
-                        <FormLabel htmlFor="zone_id">Thiết bị/Khu vực</FormLabel>
-                        <FormSelect
-                            id="zone_id"
-                            name="zone_id"
-                            value={formData.zone_id || ""}
-                            onChange={onChange}
-                        >
-                            <option value="">Chọn thiết bị</option>
-                            {devices.map((device) => (
-                                <option key={device.id} value={device.id}>
-                                    {device.device_id} - {device.location || "Không có vị trí"}{" "}
-                                    {device.is_active ? "🟢 Online" : "🔴 Offline"}
-                                </option>
-                            ))}
-                        </FormSelect>
+                            {plantLoading && <p>Đang tải cây trồng...</p>}
+                            {fieldErrors.plant_id && <p>{fieldErrors.plant_id}</p>}
+                        </FormGroup>
 
-                        {deviceLoading && <p>Đang tải thiết bị...</p>}
-                        {fieldErrors.zone_id && <p>{fieldErrors.zone_id}</p>}
-                    </FormGroup>
+                        {/* Growth Plan */}
+                        <FormGroup className="space-y-1">
+                            <FormLabel htmlFor="plan_id">Kế hoạch trồng</FormLabel>
+                            <div className="flex items-center gap-4">
+                                <FormSelect
+                                    id="plan_id"
+                                    name="plan_id"
+                                    value={formData.plan_id ?? ""}
+                                    onChange={onChange}
+                                    disabled={
+                                        planLocked ||
+                                        !formData.plant_id ||
+                                        plansLoading ||
+                                        plans.length === 0
+                                    }
+                                    className="min-w-0 flex-1"
+                                >
+                                    <option value="">
+                                        {!formData.plant_id ? "Chọn cây trồng trước" : "Chọn kế hoạch"}
+                                    </option>
+                                    {plans.map((plan) => (
+                                        <option key={plan.id} value={plan.id}>
+                                            {plan.name}
+                                            {plan.is_default ? " (mặc định)" : ""}
+                                        </option>
+                                    ))}
+                                </FormSelect>
+                                <Button
+                                    variant="secondary"
+                                    icon={<IconSettings size={18} />}
+                                    iconOnly
+                                    rounded="full"
+                                    label="Manage growth plans"
+                                    className="bg-transparent"
+                                    disabled={!formData.plant_id}
+                                    onClick={() => setOpenPlanManager(true)}
+                                />
+                            </div>
 
-                    {/* Start date */}
-                    <FormGroup className="space-y-1">
-                        <FormLabel htmlFor="start_date">Ngày bắt đầu</FormLabel>
-                        <FormInput
-                            type="date"
-                            id="start_date"
-                            name="start_date"
-                            value={formData.start_date || ""}
-                            onChange={onChange}
-                        />
-                        {fieldErrors.start_date && <p>{fieldErrors.start_date}</p>}
-                    </FormGroup>
-                    {/* <div className="flex justify-end">
+                            {plansLoading && <p>Đang tải kế hoạch...</p>}
+
+                            {/* ✅ locked explanation */}
+                            {planLocked && (
+                                <p className="flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+                                    <IconLock size={14} className="mt-0.5 shrink-0" />
+                                    <span>
+                                        Vụ trồng đã bắt đầu giai đoạn nên không thể đổi cây trồng hoặc kế
+                                        hoạch. Bạn vẫn có thể chỉnh sửa các giai đoạn bên dưới, hoặc tạo
+                                        vụ trồng mới với kế hoạch khác.
+                                    </span>
+                                </p>
+                            )}
+
+                            {/* ✅ actionable empty state */}
+                            {noPlansForPlant && (
+                                <p className="text-xs text-amber-600 dark:text-amber-400">
+                                    Cây trồng này chưa có kế hoạch trồng.{" "}
+                                    <button
+                                        type="button"
+                                        className="underline font-medium"
+                                        onClick={() => setOpenPlanManager(true)}
+                                    >
+                                        Tạo kế hoạch đầu tiên
+                                    </button>
+                                </p>
+                            )}
+                            {fieldErrors.plan_id && <p>{fieldErrors.plan_id}</p>}
+
+                            {/* ✅ read-only stage preview + edit stages (no saved batch required) */}
+                            {formData.plan_id ? (
+                                <div className="pt-2">
+                                    <PlanStagesPreview
+                                        planId={formData.plan_id}
+                                        currentStageId={isEdit ? formData.current_stage_id : undefined}
+                                        onEditStages={() => setOpenWizard(true)}
+                                    />
+                                </div>
+                            ) : null}
+                        </FormGroup>
+
+                        {/* Device / zone */}
+                        <FormGroup className="space-y-1">
+                            <FormLabel htmlFor="zone_id">Thiết bị/Khu vực</FormLabel>
+                            <FormSelect
+                                id="zone_id"
+                                name="zone_id"
+                                value={formData.zone_id || ""}
+                                onChange={onChange}
+                            >
+                                <option value="">Chọn thiết bị</option>
+                                {devices.map((device) => (
+                                    <option key={device.id} value={device.id}>
+                                        {device.device_id} - {device.location || "Không có vị trí"}{" "}
+                                        {device.is_active ? "🟢 Online" : "🔴 Offline"}
+                                    </option>
+                                ))}
+                            </FormSelect>
+
+                            {deviceLoading && <p>Đang tải thiết bị...</p>}
+                            {fieldErrors.zone_id && <p>{fieldErrors.zone_id}</p>}
+                        </FormGroup>
+
+                        {/* Start date */}
+                        <FormGroup className="space-y-1">
+                            <FormLabel htmlFor="start_date">Ngày bắt đầu</FormLabel>
+                            <FormInput
+                                type="date"
+                                id="start_date"
+                                name="start_date"
+                                value={formData.start_date || ""}
+                                onChange={onChange}
+                            />
+                            {fieldErrors.start_date && <p>{fieldErrors.start_date}</p>}
+                        </FormGroup>
+                        {/* <div className="flex justify-end">
                         <Button
                             label={
                                 isEditingRecipe
@@ -288,29 +289,31 @@ const BatchForm: React.FC<Props> = ({
                             disabled={!isEdit} // 👉 only allow when batch is created (edit mode)
                         />
                     </div> */}
-                </div>
-                <FormActions className="flex justify-end gap-4 mt-6">
-                    <Button
-                        type="submit"
-                        rounded="lg"
-                        label={
-                            loading
-                                ? "Đang lưu..."
-                                : isEdit
-                                    ? "Cập nhật"
-                                    : "Tạo mới"
-                        }
-                        className='min-w-[150px]'
-                    />
-                    <Button
-                        label="Thoát"
-                        variant="secondary"
-                        rounded="lg"
-                        className="min-w-[150px]"
-                        onClick={onCancel}
-                    />
-                </FormActions>
-            </Form>
+                    </div>
+                    <FormActions className="flex justify-end gap-4 mt-6">
+                        <Button
+                            type="submit"
+                            rounded="lg"
+                            label={
+                                loading
+                                    ? "Đang lưu..."
+                                    : isEdit
+                                        ? "Cập nhật"
+                                        : "Tạo mới"
+                            }
+                            className='min-w-[150px]'
+                        />
+                        <Button
+                            label="Thoát"
+                            variant="secondary"
+                            rounded="lg"
+                            className="min-w-[150px]"
+                            onClick={onCancel}
+                        />
+                    </FormActions>
+                </Form>
+            </div>
+
 
             <StageRecipeWizardModal
                 isOpen={openWizard}
@@ -318,15 +321,6 @@ const BatchForm: React.FC<Props> = ({
                 planId={formData.plan_id || null}
                 zoneId={formData.zone_id || null}
                 onClose={() => setOpenWizard(false)}
-                // onCreated={(stageId) => {
-                //     console.log("✅ Wizard created stage:", stageId);
-                //     if (!stageId) return;
-
-                //     // 🔥 ONLY works when batch exists (edit mode)
-                //     if (isEdit && currentBatch && stageId) {
-                //         setStage(currentBatch.id, stageId);
-                //     }
-                // }}
                 onCreated={(firstStageId) => {
                     // Only initialise the batch's stage the first time.
                     // Editing recipes/stages of a batch already on stage N must NOT reset it.

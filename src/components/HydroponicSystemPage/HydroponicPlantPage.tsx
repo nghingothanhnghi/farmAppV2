@@ -220,7 +220,6 @@ const PlantBatchPage: React.FC = () => {
                     />
                     <div style={{ flex: '1 1 auto', minHeight: 0 }}>
                         <BatchList onSelect={(b) => navigate(`/dashboard/batches/${b.id}`)} />
-
                     </div>
                 </>
             )}
