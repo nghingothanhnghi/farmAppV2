@@ -9,6 +9,7 @@ import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Badge from '../common/Badge';
 import Modal from '../common/Modal';
+import Tabs from '../common/Tabs';
 import EmptyState from '../common/EmptyState';
 import Spinner from '../common/Spinner';
 import { FormInput } from '../common/Form';
@@ -74,16 +75,20 @@ const BankInboxPage: React.FC = () => {
       />
       <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col space-y-4'>
         <div role="tablist" className="flex flex-wrap gap-2">
-          {BANK_TX_STATUS_TABS.map((tb) => (
-            <Button
-              key={tb.id}
-              label={t(tb.label)}
-              size="sm"
-              rounded="full"
-              variant={tab === tb.id ? 'primary' : 'secondary'}
-              onClick={() => setTab(tb.id)}
-            />
-          ))}
+          <Tabs
+            tabs={BANK_TX_STATUS_TABS.map((tb) => ({
+              id: tb.id,
+              label: t(tb.label),
+              content: null,
+            }))}
+            activeTab={tab}
+            onTabChange={(id) => setTab(id as BankTxStatus)}
+            variant="pill"
+            equalWidth={false}
+            syncWithUrl={false}
+            className="flex-wrap"
+          />
+
         </div>
 
         {error && <p className="text-sm text-red-600 text-center">{error}</p>}

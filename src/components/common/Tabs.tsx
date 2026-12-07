@@ -7,7 +7,7 @@ interface Tab {
   id: string;
   label: React.ReactNode;
   icon?: React.ReactNode;
-  content: React.ReactNode;
+  content?: React.ReactNode;
 }
 
 interface TabsProps {
@@ -86,8 +86,12 @@ const Tabs: React.FC<TabsProps> = ({
       <div className={`flex items-center justify-between gap-3 ${className}`}>
         <nav
           ref={containerRef}
+          // className={`relative flex min-w-0 items-center ${isPill
+          //   ? 'w-full gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800'
+          //   : 'gap-8 border-b border-gray-200 dark:border-white/5'
+          //   }`}
           className={`relative flex min-w-0 items-center ${isPill
-            ? 'w-full gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800'
+            ? `${equalWidth ? 'w-full' : 'w-fit'} gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800`
             : 'gap-8 border-b border-gray-200 dark:border-white/5'
             }`}
         >
