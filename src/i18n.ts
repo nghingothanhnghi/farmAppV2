@@ -13,11 +13,16 @@ i18n
       en: { translation: en },
       vi: { translation: vi }
     },
-    lng: 'vi',          // ✅ default language
+    // lng: 'vi',          // ✅ default language
     fallbackLng: 'vi',  // ✅ fallback
+
+    supportedLngs: ['en', 'vi'],
+
     detection: {
-      order: ['sessionStorage', 'navigator'],
-      caches: ['sessionStorage']
+      order: ['localStorage', 'cookie', 'navigator'],
+      lookupLocalStorage: 'language',
+      lookupCookie: 'lang',
+      caches: ['localStorage']
     },
     interpolation: {
       escapeValue: false

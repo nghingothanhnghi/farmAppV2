@@ -79,12 +79,41 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
     [currency, t]
   );
 
-  const stat = (label: string, value: string, className = '') => (
-    <div className={`bg-white min-w-0 rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 ${className}`}>
-      <h3 className="text-xs font-medium text-gray-500 dark:text-gray-400 tracking-wide">{label}</h3>
-      <p className="break-words text-2xl font-bold text-gray-800 dark:text-gray-100">{value}</p>
-    </div>
-  );
+  type StatColor = 'blue' | 'violet' | 'cyan' | 'indigo' | 'rose' | 'emerald' | 'amber';
+
+  const stat = (
+    label: string, 
+    value: string,
+    color: StatColor = 'blue',
+    className = '',  
+  ) => {
+
+    const colors: Record<StatColor, string> = {
+      blue: 'border-blue-200 dark:border-blue-500/20 bg-gradient-to-br from-blue-50 to-white dark:from-blue-950/40 dark:to-gray-900',
+      violet: 'border-violet-200 dark:border-violet-500/20 bg-gradient-to-br from-violet-50 to-white dark:from-violet-950/40 dark:to-gray-900',
+      cyan: 'border-cyan-200 dark:border-cyan-500/20 bg-gradient-to-br from-cyan-50 to-white dark:from-cyan-950/40 dark:to-gray-900',
+      indigo: 'border-indigo-200 dark:border-indigo-500/20 bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-950/40 dark:to-gray-900',
+      rose: 'border-rose-200 dark:border-rose-500/20 bg-gradient-to-br from-rose-50 to-white dark:from-rose-950/40 dark:to-gray-900',
+      emerald: 'border-emerald-200 dark:border-emerald-500/20 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/40 dark:to-gray-900',
+      amber: 'border-amber-200 dark:border-amber-500/20 bg-gradient-to-br from-amber-50 to-white dark:from-amber-950/40 dark:to-gray-900',
+    };
+
+    const textColors: Record<StatColor, string> = {
+      blue: 'text-blue-700 dark:text-blue-300',
+      violet: 'text-violet-700 dark:text-violet-300',
+      cyan: 'text-cyan-700 dark:text-cyan-300',
+      indigo: 'text-indigo-700 dark:text-indigo-300',
+      rose: 'text-rose-700 dark:text-rose-300',
+      emerald: 'text-emerald-700 dark:text-emerald-300',
+      amber: 'text-amber-700 dark:text-amber-300',
+    };
+    return (
+      <div className={`min-w-0 rounded-lg border shadow-sm p-4 ${colors[color]} ${className}`}>
+        <h3 className="text-xs font-medium text-gray-500 dark:text-gray-400 tracking-wide">{label}</h3>
+        <p className={`break-words text-2xl font-bold ${textColors[color]}`}>{value}</p>
+      </div>
+    )
+  };
 
   return (
     <div className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
@@ -103,38 +132,45 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
       <div className="order-1 grid min-h-0 min-w-0 grid-cols-2 content-start gap-3 xl:order-2">
         {stat(
           t("billiard_tables.cards.times_played_billiard.label"),
-          String(totals.times_played)
+          String(totals.times_played),
+          'blue'
         )}
 
         {stat(
           t("billiard_tables.cards.total_time_billiard.label"),
-          formatDuration(totals.total_minutes)
+          formatDuration(totals.total_minutes),
+          'violet'
         )}
 
         {stat(
           t("billiard_tables.cards.table_revenue_billiard.label"),
-          formatMoneyString(totals.table_revenue, currency)
+          formatMoneyString(totals.table_revenue, currency),
+          'emerald'
         )}
 
         {stat(
           t("billiard_tables.cards.total_product_revenue_billiard.label"),
-          formatMoneyString(totals.product_revenue, currency)
+          formatMoneyString(totals.product_revenue, currency),
+          'cyan'
         )}
 
         {stat(
           t("billiard_tables.cards.discounts_billiard.label"),
-          `−${formatMoneyString(totals.discount_total, currency)}`
+          `−${formatMoneyString(totals.discount_total, currency)}`,
+          'indigo'
         )}
 
         {stat(
           t("billiard_tables.cards.total_revenue_billiard.label"),
-          formatMoneyString(totals.total_revenue, currency)
+          formatMoneyString(totals.total_revenue, currency),
+          'rose'
         )}
 
         {stat(
           t("billiard_tables.cards.total_unPaid_billiard.label"),
           formatMoneyString(totals.unpaid_total, currency),
-          'col-span-2'
+          'amber',
+          'col-span-2',
         )}
       </div>
     </div>

@@ -20,15 +20,18 @@ const GeneralTab: React.FC = () => {
     const themeItems = [
         { label: t('select.theme.options.light'), value: 'light' },
         { label: t('select.theme.options.dark'), value: 'dark' },
-        { label: t('select.theme.options.system_default'), value: 'system' },
+        // { label: t('select.theme.options.system_default'), value: 'system' },
     ];
     return (
         <div className="space-y-4">
-            <h3 className="text-lg font-semibold mb-7">General Settings</h3>
+            <div className="mb-7">
+                <h3 className="text-lg font-semibold">General Settings</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Review your general preferences below.</p>
+            </div>
             <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
                 <div className='space-y-1'>
                     <FormLabel htmlFor="language">{t('language.label')}</FormLabel>
-                    <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400"> Choose your preferred language.</p>
+                    <p className="text-[11px] text-gray-400"> Choose your preferred language.</p>
                 </div>
                 <div className="flex justify-end">
                     <DropdownButton
@@ -44,7 +47,7 @@ const GeneralTab: React.FC = () => {
             <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
                 <div className='space-y-1'>
                     <FormLabel htmlFor="theme">{t("select.theme.label")}</FormLabel>
-                    <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">{t("select.theme.message")}</p>
+                    <p className="text-[11px] text-gray-400">{t("select.theme.message")}</p>
                 </div>
                 <div className="flex justify-end">
                     <DropdownButton

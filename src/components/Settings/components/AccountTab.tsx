@@ -20,11 +20,14 @@ const AccountTab: React.FC = () => {
 
     return (
         <div className="space-y-4">
-            <h3 className="text-lg font-semibold mb-7">Account Settings</h3>
+            <div className="mb-7">
+                <h3 className="text-lg font-semibold">Account Settings</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Review your account details below.</p>
+            </div>
             <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
                 <div className='space-y-1'>
                     <FormLabel htmlFor="username">Username</FormLabel>
-                    <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400"></p>
+                    <p className="text-[11px] text-gray-400">Your unique handle on App</p>
                 </div>
                 <div>
                     <FormInput
@@ -41,7 +44,7 @@ const AccountTab: React.FC = () => {
             <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
                 <div className='space-y-1'>
                     <FormLabel htmlFor="email">Email</FormLabel>
-                    <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400"></p>
+                    <p className="text-[11px] text-gray-400">The email address linked to your account</p>
                 </div>
                 <div>
                     <FormInput
@@ -58,7 +61,7 @@ const AccountTab: React.FC = () => {
             <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
                 <div className='space-y-1'>
                     <FormLabel htmlFor="password">Password</FormLabel>
-                    <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400"></p>
+                    <p className="text-[11px] text-gray-400">Your account password</p>
                 </div>
                 <div>
                     <FormInput
