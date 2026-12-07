@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import type { ModalProps } from '../../models/interfaces/Modal';
 import { IconX } from '@tabler/icons-react';
 import ReactDOM from 'react-dom';
@@ -105,7 +106,15 @@ ${isOpen
         {variant === 'sidebar' ? (
           <div className='flex flex-col lg:flex-row'>
             {/* Left side (tabs + close) */}
-            <div className="w-full lg:w-1/3 p-4 flex flex-col border-r border-gray-200 bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 transition-all duration-300">
+            <div className="
+              w-full lg:w-1/3 
+              p-4 
+              flex flex-col 
+              border-r border-gray-200 dark:border-gray-700
+            bg-gray-100 dark:bg-gray-800  
+            dark:text-gray-100 
+              transition-all duration-300
+            ">
               <div className='flex justify-between align-middle'>
                 <Button
                   variant="secondary"
@@ -118,31 +127,57 @@ ${isOpen
                 />
               </div>
               <div className="flex lg:flex-col pt-2 gap-2 overflow-x-auto lg:overflow-visible">
-                {sidebarTabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => onTabChange?.(tab.id)}
-                    className={`
-                        w-full text-left px-3 py-2 rounded-lg text-sm
-                        ${tab.icon ? 'flex items-center' : ''}
-                        ${activeTab === tab.id ? 'bg-white text-black dark:bg-gray-700 dark:text-gray-100' : 'text-gray-700 dark:text-gray-100'}
-                      `}
-                  >
-                    {tab.icon && <span className="mr-2">{tab.icon}</span>} {/* ✅ Render icon */}
-                    {tab.label}
-                  </button>
-                ))}
+                {sidebarTabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
+
+                  return (
+                    <motion.button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => onTabChange?.(tab.id)}
+                      whileTap={{ scale: 0.97 }}
+                      className={`
+          relative w-full text-left px-3 py-2 rounded-lg text-sm
+          ${tab.icon ? 'flex items-center' : ''}
+          transition-colors duration-200
+          ${isActive
+                          ? 'text-black dark:text-gray-100'
+                          : 'text-gray-700 dark:text-gray-100'
+                        }
+        `}
+                    >
+                      {/* Animated active background */}
+                      {isActive && (
+                        <motion.span
+                          layoutId="modal-sidebar-active"
+                          className="absolute inset-0 rounded-lg bg-white dark:bg-gray-700 shadow-sm"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 400,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+
+                      {/* Tab content */}
+                      <span className="relative z-10 flex items-center">
+                        {tab.icon && <span className="mr-2">{tab.icon}</span>}
+                        {tab.label}
+                      </span>
+                    </motion.button>
+                  );
+                })}
               </div>
             </div>
             {/* Right side (content) */}
             <div
               className="
-            w-full
-            lg:w-2/3
-            p-6
-            flex flex-col
-            min-h-[480px]
-            overflow-y-auto
+                w-full
+                lg:w-2/3
+                p-6
+                flex flex-col
+                min-h-[480px]
+                overflow-y-auto
         ">
               <div className="flex-grow overflow-y-auto text-sm">{content}</div>
               {actions && <div className="mt-6">{actions}</div>}
