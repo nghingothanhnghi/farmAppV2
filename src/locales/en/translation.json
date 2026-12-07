@@ -253,6 +253,61 @@
             "label": "Sensor Key (Optional)",
             "placeholder": "Ex: temperature, moisture, ec, water_level, etc...."
         },
+        "minimum_moisture": {
+            "label": "Minimum Moisture",
+            "placeholder": "Ex: 30%",
+            "helper": "Alert when moisture drops below this level."
+        },
+        "minimum_light": {
+            "label": "Minimum Light",
+            "placeholder": "Ex: 1000 lux",
+            "helper": "Alert when light drops below this level"
+        },
+        "maximum_temperature": {
+            "label": "Maximum Temperature",
+            "placeholder": "Ex: 30°C",
+            "helper": "Alert when temperature exceeds this level."
+        },
+        "minimum_ec": {
+            "label": "Minimum EC",
+            "placeholder": "Ex: 1.5 mS/cm",
+            "helper": "Alert when nutrient concentration is too low."
+        },
+        "maximum_ec": {
+            "label": "Maximum EC",
+            "placeholder": "Ex: 2.5 mS/cm",
+            "helper": "Alert when EC is too high (risk of root burn)."
+        },
+        "minimum_ppm": {
+            "label": "Minimum PPM",
+            "placeholder": "Ex: 600 ppm",
+            "helper": "Alert when nutrient level is too low."
+        },
+        "maximum_ppm": {
+            "label": "Maximum PPM",
+            "placeholder": "Ex: 1200 ppm",
+            "helper": "Alert when nutrient level is too high."
+        },
+        "minimum_water_level": {
+            "label": "Minimum Water Level",
+            "placeholder": "Ex: 5%",
+            "helper": "Alert when water level drops below this level."
+        },
+        "critical_water_level": {
+            "label": "Critical Water Level",
+            "placeholder": "Ex: 2%",
+            "helper": "Trigger immediate alert when water level is critically low."
+        },
+        "strong_rain_threshold": {
+            "label": "Strong Rain Threshold",
+            "placeholder": "Ex: 10 mm/h",
+            "helper": "Rain intensity (mm) above which an alert is treated as heavy rain"
+        },
+        "rain_actuator_actions": {
+            "label": "Rain Actuator Actions",
+            "placeholder": "",
+            "helper": "When rain is detected, the system checks these rules for each actuator type: choose **Turn Off** to force the actuator off while it's raining (e.g. stop a pump so it doesn't overflow a tank), **Turn On** to force it on (e.g. run a drain valve), or **Ignore** to leave that actuator type running on its normal schedule/automation, unaffected by rain. This applies as soon as any rain is detected — it does not wait for the **Strong Rain Threshold** above, which only affects alert severity."
+        },
         "search_purchase_order": {
             "label": "Search with purchase order code",
             "placeholder": "Typing your Purchase Order Code..."

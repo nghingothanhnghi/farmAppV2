@@ -252,7 +252,62 @@
         "sensor_key":{
             "label": "Mã cảm biến (Tùy chọn)",
             "placeholder": "Vd: temperature, moisture, ec, water_level, etc...."
-        },             
+        },
+        "minimum_moisture": {
+            "label": "Độ ẩm tối thiểu",
+            "placeholder": "VD: 30%",
+            "helper": "Cảnh báo khi độ ẩm giảm xuống dưới mức này."
+        },
+        "minimum_light": {
+            "label": "Cường độ ánh sáng tối thiểu",
+            "placeholder": "VD: 1000 lux",
+            "helper": "Cảnh báo khi cường độ ánh sáng giảm xuống dưới mức này."
+        },
+        "maximum_temperature": {
+            "label": "Nhiệt độ tối đa",
+            "placeholder": "VD: 30°C",
+            "helper": "Cảnh báo khi nhiệt độ vượt quá mức này."
+        },
+        "minimum_ec": {
+            "label": "EC tối thiểu",
+            "placeholder": "VD: 1.5 mS/cm",
+            "helper": "Cảnh báo khi nồng độ dinh dưỡng trong nước quá thấp."
+        },
+        "maximum_ec": {
+            "label": "EC tối đa",
+            "placeholder": "VD: 2.5 mS/cm",
+            "helper": "Cảnh báo khi EC quá cao, có thể gây cháy rễ cây."
+        },
+        "minimum_ppm": {
+            "label": "PPM tối thiểu",
+            "placeholder": "VD: 600 ppm",
+            "helper": "Cảnh báo khi hàm lượng dinh dưỡng trong nước quá thấp."
+        },
+        "maximum_ppm": {
+            "label": "PPM tối đa",
+            "placeholder": "VD: 1200 ppm",
+            "helper": "Cảnh báo khi hàm lượng dinh dưỡng trong nước quá cao."
+        },
+        "minimum_water_level": {
+            "label": "Mực nước tối thiểu",
+            "placeholder": "VD: 5%",
+            "helper": "Cảnh báo khi mực nước giảm xuống dưới mức này."
+        },
+        "critical_water_level": {
+            "label": "Mực nước nguy hiểm",
+            "placeholder": "VD: 2%",
+            "helper": "Gửi cảnh báo ngay khi mực nước xuống mức quá thấp, có thể gây nguy hiểm cho hệ thống."
+        },
+        "strong_rain_threshold": {
+            "label": "Ngưỡng mưa lớn",
+            "placeholder": "VD: 10 mm/giờ",
+            "helper": "Cường độ mưa vượt quá mức này sẽ được xem là mưa lớn khi gửi cảnh báo."
+        },
+        "rain_actuator_actions": {
+            "label": "Điều khiển thiết bị khi trời mưa",
+            "placeholder": "",
+            "helper": "Khi phát hiện có mưa, hệ thống sẽ áp dụng quy tắc cho từng loại thiết bị: chọn **Tắt** để buộc thiết bị ngừng hoạt động khi trời mưa (ví dụ: tắt máy bơm để tránh nước tràn bể), chọn **Bật** để buộc thiết bị hoạt động (ví dụ: mở van thoát nước), hoặc **Bỏ qua** để thiết bị tiếp tục chạy theo lịch hoặc chế độ tự động bình thường, không bị ảnh hưởng bởi mưa. Các quy tắc này được áp dụng ngay khi phát hiện có mưa, không cần chờ đạt **Ngưỡng mưa lớn** ở trên. Ngưỡng này chỉ dùng để xác định mức độ nghiêm trọng của cảnh báo."
+        },                    
         "search_purchase_order":{
             "label": "Tìm bằng mã đơn hàng",
             "placeholder": "Nhập mã đơn hàng..."

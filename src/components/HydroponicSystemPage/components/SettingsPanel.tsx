@@ -1,5 +1,6 @@
 // src/components/HydroponicSystemPage/components/SettingsPanel.tsx
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Form, { FormGroup, FormLabel, FormSelect, FormActions } from '../../common/Form'
 import type { SystemThresholds as Thresholds } from '../../../models/interfaces/HydroSystem';
 import Button from '../../common/Button';
@@ -35,6 +36,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
   onUpdateThresholds,
   loading = false
 }) => {
+  const { t } = useTranslation();
+
   const { setAlert } = useAlert();
   const [localThresholds, setLocalThresholds] = useState<Thresholds>(defaultThresholds);
   const [hasChanges, setHasChanges] = useState(false);
@@ -115,8 +118,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* Moisture Minimum */}
       <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
         <div className='space-y-1'>
-          <FormLabel htmlFor="moisture_min">Minimum Moisture</FormLabel>
-          <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">Alert when moisture drops below this level</p>
+          <FormLabel htmlFor="moisture_min">{t('input.minimum_moisture.label')}</FormLabel>
+          <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">{t('input.minimum_moisture.helper')}</p>
         </div>
         <div className="relative w-50">
           <NumberInput
@@ -137,8 +140,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* Light Minimum */}
       <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
         <div className='space-y-1'>
-          <FormLabel htmlFor="light_min">Minimum Light</FormLabel>
-          <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">Alert when light drops below this level</p>
+          <FormLabel htmlFor="light_min">{t('input.minimum_light.label')}</FormLabel>
+          <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">{t('input.minimum_light.helper')}</p>
         </div>
         <div className="relative w-50">
           <NumberInput
@@ -158,8 +161,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* Temperature Maximum */}
       <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
         <div className='space-y-1'>
-          <FormLabel htmlFor="temperature_max">Maximum Temperature</FormLabel>
-          <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">Alert when temperature exceeds this level</p>
+          <FormLabel htmlFor="temperature_max">{t('input.maximum_temperature.label')}</FormLabel>
+          <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">{t('input.maximum_temperature.helper')}</p>
         </div>
         <div className="relative w-50">
           <NumberInput
@@ -181,9 +184,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* EC Thresholds */}
       <FormGroup className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
         <div className="space-y-1">
-          <FormLabel htmlFor="ec_min">Minimum EC</FormLabel>
+          <FormLabel htmlFor="ec_min">{t('input.minimum_ec.label')}</FormLabel>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Alert when nutrient concentration is too low
+            {t('input.minimum_ec.helper')}
           </p>
         </div>
         <div className="relative w-50">
@@ -203,9 +206,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
       <FormGroup className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
         <div className="space-y-1">
-          <FormLabel htmlFor="ec_max">Maximum EC</FormLabel>
+          <FormLabel htmlFor="ec_max">{t('input.maximum_ec.label')}</FormLabel>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Alert when EC is too high (risk of root burn)
+            {t('input.maximum_ec.helper')}
           </p>
         </div>
         <div className="relative w-50">
@@ -227,9 +230,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* PPM Thresholds */}
       <FormGroup className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
         <div className="space-y-1">
-          <FormLabel htmlFor="ppm_min">Minimum PPM</FormLabel>
+          <FormLabel htmlFor="ppm_min">{t('input.minimum_ppm.label')}</FormLabel>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Alert when nutrient level is too low
+            {t('input.minimum_ppm.helper')}
           </p>
         </div>
         <div className="relative w-50">
@@ -249,9 +252,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
       <FormGroup className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
         <div className="space-y-1">
-          <FormLabel htmlFor="ppm_max">Maximum PPM</FormLabel>
+          <FormLabel htmlFor="ppm_max">{t('input.maximum_ppm.label')}</FormLabel>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Alert when nutrient concentration is too strong
+            {t('input.maximum_ppm.helper')}
           </p>
         </div>
         <div className="relative w-50">
@@ -274,9 +277,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* Water Level Minimum */}
       <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
         <div className='space-y-1'>
-          <FormLabel htmlFor="water_level_min">Minimum Water Level</FormLabel>
+          <FormLabel htmlFor="water_level_min">{t('input.minimum_water_level.label')}</FormLabel>
           <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">
-            Alert when water level drops below this level
+            {t('input.minimum_water_level.helper')}
           </p>
         </div>
         <div className="relative w-50">
@@ -290,7 +293,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
             className="w-full"
           />
           <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-gray-500">
-            cm
+            %
           </span>
         </div>
       </FormGroup>
@@ -299,9 +302,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* Water Level Critical */}
       <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
         <div className='space-y-1'>
-          <FormLabel htmlFor="water_level_critical">Critical Water Level</FormLabel>
+          <FormLabel htmlFor="water_level_critical">{t('input.critical_water_level.label')}</FormLabel>
           <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">
-            Trigger immediate alert when water level is critically low
+            {t('input.critical_water_level.helper')}
           </p>
         </div>
         <div className="relative w-50">
@@ -315,7 +318,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
             className="w-full"
           />
           <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-gray-500">
-            cm
+            %
           </span>
         </div>
       </FormGroup>
@@ -324,9 +327,9 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       {/* Rain Thresholds */}
       <FormGroup className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
         <div className="space-y-1">
-          <FormLabel htmlFor="rain_strong_threshold">Strong Rain Threshold</FormLabel>
+          <FormLabel htmlFor="rain_strong_threshold">{t('input.strong_rain_threshold.label')}</FormLabel>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Rain intensity (mm) above which an alert is treated as heavy rain
+            {t('input.strong_rain_threshold.helper')}
           </p>
         </div>
         <div className="relative w-50">
@@ -348,17 +351,10 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       <FormGroup className="grid gap-y-6">
         <div className="space-y-1">
           <FormLabel htmlFor="rain_actuator_actions">
-            Rain Actuator Actions
+            {t('input.rain_actuator_actions.label')}
           </FormLabel>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
-            When rain is detected, the system checks these rules for each
-            actuator type: choose <b>Turn Off</b> to force the actuator off while
-            it's raining (e.g. stop a pump so it doesn't overflow a tank),{" "}
-            <b>Turn On</b> to force it on (e.g. run a drain valve), or{" "}
-            <b>Ignore</b> to leave that actuator type running on its normal
-            schedule/automation, unaffected by rain. This applies as soon as
-            any rain is detected — it does not wait for the "Strong Rain
-            Threshold" above, which only affects alert severity.
+          <p className="text-base/6 text-zinc-500 sm:text-sm/6 dark:text-zinc-400">
+            {t('input.rain_actuator_actions.helper')}
           </p>
         </div>
 
