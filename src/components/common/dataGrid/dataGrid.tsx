@@ -103,6 +103,7 @@ const DataGrid: React.FC<DataGridProps> = ({
         defaultColDef={defaultColDef}
         pagination={pagination}
         paginationPageSize={paginationPageSize}
+        paginationPageSizeSelector={[10, 20, 50, 100]}
         onRowClicked={onRowClicked}
         overlayNoRowsTemplate={noRowsOverlay}
         localeText={localeText}

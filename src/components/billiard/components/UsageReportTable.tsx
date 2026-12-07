@@ -112,17 +112,17 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
         )}
 
         {stat(
-          'Table revenue',
+          t("billiard_tables.cards.table_revenue_billiard.label"),
           formatMoneyString(totals.table_revenue, currency)
         )}
 
         {stat(
-          'Product revenue',
+          t("billiard_tables.cards.total_product_revenue_billiard.label"),
           formatMoneyString(totals.product_revenue, currency)
         )}
 
         {stat(
-          'Discounts',
+          t("billiard_tables.cards.discounts_billiard.label"),
           `−${formatMoneyString(totals.discount_total, currency)}`
         )}
 
@@ -137,23 +137,6 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
           'col-span-2'
         )}
       </div>
-
-      {/* <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-        {stat(t("billiard_tables.cards.times_played_billiard.label"), String(totals.times_played))}
-        {stat(t("billiard_tables.cards.total_time_billiard.label"), formatDuration(totals.total_minutes))}
-        {stat('Table revenue', formatMoneyString(totals.table_revenue, currency))}
-        {stat('Product revenue', formatMoneyString(totals.product_revenue, currency))}
-        {stat('Discounts', `−${formatMoneyString(totals.discount_total, currency)}`)}
-        {stat(t("billiard_tables.cards.total_revenue_billiard.label"), formatMoneyString(totals.total_revenue, currency))}
-        {stat(t("billiard_tables.cards.total_unPaid_billiard.label"), formatMoneyString(totals.unpaid_total, currency))}
-      </div>
-      <DataGrid
-        rowData={rows}
-        columnDefs={columnDefs}
-        pagination
-        paginationPageSize={10}
-        height="auto"
-      /> */}
     </div>
   );
 };

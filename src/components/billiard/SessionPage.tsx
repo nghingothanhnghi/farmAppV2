@@ -277,7 +277,7 @@ const SessionPage: React.FC = () => {
             icon={<IconPrinter size={16} />} iconPosition="left"
             onClick={() => setPrintOpen(true)} />
           {canAdjustDiscount && (
-            <Button label="Discount" variant="secondary" rounded="lg" disabled={busy}
+            <Button label={t("btn.discount_session")} variant="secondary" rounded="lg" disabled={busy}
               icon={<IconDiscount2 size={16} />} iconPosition="left"
               onClick={() => setDiscountOpen(true)} />
           )}

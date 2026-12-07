@@ -788,13 +788,22 @@
                 "label": "Times Played"
             },
             "total_time_billiard": {
-                "label": "Tổng thời gian chơi"
+                "label": "Total Time Played"
             },
             "total_revenue_billiard": {
-                "label": "Tổng doanh thu"
+                "label": "Total Revenue"
             },
             "total_unPaid_billiard": {
-                "label": "Chưa thanh toán"
+                "label": "Total Unpaid"
+            },
+            "total_product_revenue_billiard":{
+                "label": "Total Product Revenue"
+            },
+            "table_revenue_billiard": {
+                "label": "Table Revenue"
+            },
+            "discounts_billiard": {
+                "label": "Discounts"
             },
             "items": "Items",
             "fee_table": "Table Fee",

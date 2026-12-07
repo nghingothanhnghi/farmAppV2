@@ -795,7 +795,16 @@
             },
             "total_unPaid_billiard":{
                 "label": "Chưa thanh toán"
-            },                                             
+            },
+            "total_product_revenue_billiard":{
+                "label": "Doanh thu Nước/Đồ ăn"
+            },
+            "table_revenue_billiard": {
+                "label": "Doanh thu bàn"
+            },
+            "discounts_billiard": {
+                "label": "Giảm giá"
+            },
             "items": "Món gọi thêm",
             "fee_table": "Tiền bàn",
             "fee_product": "Món gọi thêm",
