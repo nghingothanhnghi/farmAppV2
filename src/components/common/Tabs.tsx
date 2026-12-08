@@ -180,10 +180,6 @@ const Tabs: React.FC<TabsProps> = ({
           >
             <nav
               ref={containerRef}
-              // className={`relative flex min-w-0 items-center ${isPill
-              //   ? `${equalWidth ? 'w-full' : 'w-fit'} gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800`
-              //   : 'gap-8 border-b border-gray-200 dark:border-white/5'
-              //   }`}
               className={`relative flex w-max min-w-full items-center ${isPill
                   ? 'gap-1 rounded-xl bg-gray-200 p-1 dark:bg-gray-800'
                   : 'gap-8 border-b border-gray-200 px-3 dark:border-white/5'
