@@ -236,6 +236,10 @@
         "select_products_billiard": {
             "label": "Product",
             "placeholder": "Choose foods/drinks"
+        },
+        "actuator_type":{
+            "label": "Type",
+            "placeholder": "Select type"            
         }
     },
     "input": {

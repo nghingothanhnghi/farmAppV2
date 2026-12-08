@@ -236,7 +236,11 @@
         "select_products_billiard":{
             "label": "Gọi món thêm",
             "placeholder": "Chọn đồ uống/đồ ăn"
-        }
+        },
+        "actuator_type":{
+            "label": "Loai",
+            "placeholder": "Chon loai"            
+        }        
     },
     "input":{
         "stage_name":{

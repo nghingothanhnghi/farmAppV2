@@ -149,14 +149,14 @@ const ActuatorModalConfig: React.FC<Props> = ({
                         </FormGroup>
                         {/* TYPE */}
                         <FormGroup className="flex flex-col space-y-1">
-                            <FormLabel htmlFor="type">Loại</FormLabel>
+                            <FormLabel htmlFor="type">{t("select.actuator_type.label")}</FormLabel>
                             <FormSelect
                                 id="type"
                                 name="type"
                                 value={form.type || ""}
                                 onChange={(e) => handleChange("type", e.target.value)}
                             >
-                                <option value="">{t("input.actuator_type.placeholder")}</option>
+                                <option value="">{t("select.actuator_type.placeholder")}</option>
                                 {/* {ACTUATOR_TYPES.map((opt) => (
                                     <option key={opt.value} value={opt.value}>
                                         {opt.label}
