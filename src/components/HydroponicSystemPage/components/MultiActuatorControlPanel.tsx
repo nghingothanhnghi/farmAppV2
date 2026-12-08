@@ -6,6 +6,7 @@ import DropdownButton from '../../common/DropdownButton';
 import Badge from '../../common/Badge';
 import ActuatorCard from './ActuatorCard';
 import { playSound } from '../../../utils/sound';
+import { getActuatorTypeLabel } from '../../../constants/actuator';
 import { getActuatorIcon } from '../../../utils/actuator';
 
 interface MultiActuatorControlPanelProps {
@@ -66,7 +67,7 @@ const MultiActuatorControlPanel: React.FC<MultiActuatorControlPanelProps> = ({
       label: (
         <div className="flex items-center gap-2">
           <span>🌐</span>
-          <span>{t('select.actuators_filter.all')} ({systemStatus?.actuators.length || 0})</span>
+          <div>{t('select.actuators_filter.all')} <span className='text-gray-400 font-normal'>({systemStatus?.actuators.length || 0})</span></div>
         </div>
       ),
     },
@@ -79,9 +80,10 @@ const MultiActuatorControlPanel: React.FC<MultiActuatorControlPanelProps> = ({
         label: (
           <div className="flex items-center gap-2">
             <Icon size={14} className={color} />
-            <span>
-              {type.replace("_", " ")} ({groupedActuators[type].length})
-            </span>
+            <div>
+              {/* {type.replace("_", " ")} ({groupedActuators[type].length}) */}
+              {getActuatorTypeLabel(type, t)} <span className='text-gray-400 font-normal'>({groupedActuators[type].length})</span>
+            </div>
           </div>
         ),
       };
@@ -113,7 +115,7 @@ const MultiActuatorControlPanel: React.FC<MultiActuatorControlPanelProps> = ({
                     // 🌐 Show "All" label
                     <div className="flex items-center gap-2">
                       <span>🌐</span>
-                      <span>{t('select.actuators_filter.all')} ({systemStatus?.actuators.length || 0})</span>
+                      <div>{t('select.actuators_filter.all')} <span className='text-gray-400 font-normal'>({systemStatus?.actuators.length || 0})</span></div>
                     </div>
                   )
                   : (() => {
@@ -123,7 +125,8 @@ const MultiActuatorControlPanel: React.FC<MultiActuatorControlPanelProps> = ({
                       <div className="flex items-center gap-2">
                         <Icon size={14} className={color} />
                         <span>
-                          {selectedType.replace("_", " ")} ({groupedActuators[selectedType].length})
+                          {/* {selectedType.replace("_", " ")} ({groupedActuators[selectedType].length}) */}
+                          {getActuatorTypeLabel(selectedType, t)} ({groupedActuators[selectedType].length})
                         </span>
                       </div>
                     );
