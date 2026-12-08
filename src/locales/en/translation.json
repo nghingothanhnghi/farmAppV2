@@ -755,7 +755,10 @@
         },
         "stages": {
             "stages_title": "Stages",
-            "stage_title": "Stage"
+            "stage_title": "Stage",
+            "stage_info_step": "Stage Info",
+            "stage_recipes_step": "Recipes",
+            "stage_review_step": "Review"
         }
     },
     "billiard_tables": {

@@ -123,8 +123,8 @@ const BatchForm: React.FC<Props> = ({
 
     return (
         <>
-            <div className="space-y-10 mx-auto max-w-2xl">
-                <Form onSubmit={onSubmit} className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 p-4">
+            <div className="space-y-10 mx-auto w-full min-w-0 max-w-2xl">
+                <Form onSubmit={onSubmit} className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 p-4 lg:p-6">
                     <div className="space-y-5">
                         {/* Plant */}
                         <FormGroup className="space-y-1">

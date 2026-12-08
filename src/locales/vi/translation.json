@@ -755,7 +755,10 @@
         },        
         "stages":{
             "stages_title": "giai đoạn phát triển",
-            "stage_title": "Giai đoạn"
+            "stage_title": "Giai đoạn",
+            "stage_info_step": "Thông tin giai đoạn",
+            "stage_recipes_step": "Bước chăm sóc",
+            "stage_review_step": "Xem lại"
         }
     },
     "billiard_tables": {

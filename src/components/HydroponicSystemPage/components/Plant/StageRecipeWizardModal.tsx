@@ -13,6 +13,7 @@ import { getActuatorIcon } from "../../../../utils/actuator";
 import { ACTUATOR_TYPES } from "../../../../constants/actuator";
 import Modal from "../../../common/Modal";
 import Button from "../../../common/Button";
+import Spinner from "../../../common/Spinner";
 import Form, { FormGroup, FormLabel, FormInput } from "../../../common/Form";
 import { toApiTime, fromApiTime } from "../../../../utils/time";
 import type { GrowthStage, GrowthStageCreate } from "../../../../models/interfaces/GrowthStage";
@@ -397,7 +398,7 @@ const StageRecipeWizardModal: React.FC<Props> = ({
   // ------------------------
   const steps = [
     {
-      title: "Stage Info",
+      title: t("hydro_system.stages.stage_info_step"),
       hideNav: true,
       component: (
         <Form onSubmit={(e) => e.preventDefault()} className="space-y-4 px-6">
@@ -505,18 +506,19 @@ const StageRecipeWizardModal: React.FC<Props> = ({
     },
 
     {
-      title: "Recipes",
+      title: t("hydro_system.stages.stage_recipes_step"),
       hideNav: true,
       component: (
         <div className="space-y-4 px-6">
           {!currentStage ? (
             <div className="flex items-center justify-center p-8">
+              <Spinner />
               <span className="text-gray-500">Loading stage...</span>
             </div>
           ) : (
             <>
               <span className="text-sm font-medium text-gray-700 dark:text-gray-100">
-                Stage: {currentStage.name || `Stage ${activeStageIndex + 1}`}
+                {t("hydro_system.stages.stage_title")}: {currentStage.name || `Stage ${activeStageIndex + 1}`}
               </span>
 
               <div className="grid grid-cols-7 md:grid-cols-3 gap-2 mb-4 mt-3">
@@ -562,7 +564,7 @@ const StageRecipeWizardModal: React.FC<Props> = ({
     },
 
     {
-      title: "Review",
+      title: t("hydro_system.stages.stage_review_step"),
       hideNav: true,
       hideNext: true,
       component: (
@@ -573,7 +575,7 @@ const StageRecipeWizardModal: React.FC<Props> = ({
               className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-3"
             >
               <b>{s.name}</b>
-              <div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">
                 Day {s.day_start} → {s.day_end}
               </div>
               <div className="text-sm mt-2">
