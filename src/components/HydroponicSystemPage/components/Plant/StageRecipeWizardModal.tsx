@@ -208,7 +208,7 @@ const StageRecipeWizardModal: React.FC<Props> = ({
     return ACTUATOR_TYPES.map((a) => ({
       key: a.value,
       label: t(`actuator.actuator_types.${a.value}`, {
-        defaultValue: getActuatorTypeLabel(a.value),
+        defaultValue: getActuatorTypeLabel(a.value, t),
       }),
       type: a.value as string,
     }));
@@ -618,7 +618,7 @@ const StageRecipeWizardModal: React.FC<Props> = ({
 
                   const actuatorLabel = t(
                     `actuator.actuator_types.${r.actuator_type}`,
-                    { defaultValue: getActuatorTypeLabel(r.actuator_type) }
+                    { defaultValue: getActuatorTypeLabel(r.actuator_type, t) }
                   );
 
                   const actionLabel = getRecipeSummary(r, t);

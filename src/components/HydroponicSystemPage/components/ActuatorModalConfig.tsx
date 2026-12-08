@@ -10,7 +10,7 @@ import type { HydroActuator } from "../../../models/interfaces/HydroSystem";
 import { FormGroup, FormInput, FormLabel, FormSelect, FormToggle } from "../../common/Form";
 import { actuatorSchema } from "../../../validation/actuatorSchema";
 import { ESP32_GPIO_PINS } from "../../../constants/gpio";
-import { ACTUATOR_TYPES } from "../../../constants/actuator";
+import { ACTUATOR_TYPES, getActuatorTypeLabel } from "../../../constants/actuator";
 
 interface Props {
     isOpen: boolean;
@@ -156,10 +156,15 @@ const ActuatorModalConfig: React.FC<Props> = ({
                                 value={form.type || ""}
                                 onChange={(e) => handleChange("type", e.target.value)}
                             >
-                                <option value="">Select type</option>
-                                {ACTUATOR_TYPES.map((opt) => (
+                                <option value="">{t("input.actuator_type.placeholder")}</option>
+                                {/* {ACTUATOR_TYPES.map((opt) => (
                                     <option key={opt.value} value={opt.value}>
                                         {opt.label}
+                                    </option>
+                                ))} */}
+                                {ACTUATOR_TYPES.map(({ value }) => (
+                                    <option key={value} value={value}>
+                                        {getActuatorTypeLabel(value, t)}
                                     </option>
                                 ))}
                             </FormSelect>
@@ -267,7 +272,7 @@ const ActuatorModalConfig: React.FC<Props> = ({
                                 <FormGroup className="flex items-center justify-between">
                                     <div className="flex-1">
                                         <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                                            {t("toggle.actuator_defaultState.label")}   
+                                            {t("toggle.actuator_defaultState.label")}
                                         </p>
                                         <p className="text-[11px] text-gray-400">
                                             {t("toggle.actuator_defaultState.description")}

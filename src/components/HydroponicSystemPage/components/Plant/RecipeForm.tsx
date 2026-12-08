@@ -10,6 +10,8 @@ import {
 } from "../../../common/Form";
 import type { GrowthRecipeCreate } from "../../../../models/interfaces/GrowthRecipe";
 import { recipeItemSchema } from "../../../../validation/recipeValidation";
+import { getActuatorIcon } from "../../../../utils/actuator";
+import { getActuatorTypeLabel } from "../../../../constants/actuator";
 
 type Props = {
     recipe: GrowthRecipeCreate;
@@ -41,11 +43,23 @@ const RecipeForm: React.FC<Props> = ({ recipe, onChange, onRemove }) => {
         onChange(newRecipe);
     };
 
+    const { Icon: ActuatorIcon, color, bg } = getActuatorIcon(recipe.actuator_type);
+
     return (
         <div className="bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] p-4 space-y-3">
             {/* Header */}
             <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-100">{recipe.actuator_type}</span>
+                <div className="flex items-center gap-2">
+                    <span className={`p-2 rounded-lg ${bg}/10`}>
+                        <ActuatorIcon size={18} className={color} stroke={2} />
+                    </span>
+
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-100">
+                        {t(`actuator.actuator_types.${recipe.actuator_type}`, {
+                            defaultValue: getActuatorTypeLabel(recipe.actuator_type, t),
+                        })}
+                    </span>
+                </div>
                 <div className="flex items-center justify-between gap-2">
                     <Button
                         label="Remove"
