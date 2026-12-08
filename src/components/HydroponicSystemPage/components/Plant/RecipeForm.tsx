@@ -63,22 +63,25 @@ const RecipeForm: React.FC<Props> = ({ recipe, onChange, onRemove }) => {
             {/* Mode Switch */}
             <FormGroup className="space-y-1">
                 <FormLabel htmlFor="mode">{t("toggle.mode.label")}</FormLabel>
-                <FormToggle
-                    id={`mode-${recipe.actuator_type}`}
-                    checked={isInterval}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        update({
-                            action: e.target.checked ? "interval" : "on",
-                            start_time: e.target.checked ? undefined : "06:00",
-                            end_time: e.target.checked ? undefined : "12:00",
-                            interval_on_min: e.target.checked ? 5 : undefined,
-                            interval_off_min: e.target.checked ? 10 : undefined,
-                        })
-                    }
-                />
-                <span className="text-xs text-gray-500">
-                    {isInterval ? t("toggle.interval_mode.label") : t("toggle.time_range_mode.label")}
-                </span>
+                <div className="flex items-center gap-2">
+                    <FormToggle
+                        id={`mode-${recipe.actuator_type}`}
+                        checked={isInterval}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                            update({
+                                action: e.target.checked ? "interval" : "on",
+                                start_time: e.target.checked ? undefined : "06:00",
+                                end_time: e.target.checked ? undefined : "12:00",
+                                interval_on_min: e.target.checked ? 5 : undefined,
+                                interval_off_min: e.target.checked ? 10 : undefined,
+                            })
+                        }
+                    />
+                    <span className="text-xs text-gray-500">
+                        {isInterval ? t("toggle.interval_mode.label") : t("toggle.time_range_mode.label")}
+                    </span>
+                </div>
+
             </FormGroup>
 
             {/* TIME MODE */}
