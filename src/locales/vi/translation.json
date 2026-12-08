@@ -664,7 +664,24 @@
         "label": "Thiết bị"
     },
     "actuator":{
-        "title_list": "Thiết bị điều khiển"
+        "title_list": "Thiết bị điều khiển",
+        "actuator_types": {
+            "pump": "Bơm",
+            "fan": "Quạt",
+            "light": "Đèn",
+            "water_pump": "Bơm nước",
+            "valve": "Van",
+            "sliding_door": "Cửa trượt"
+        },
+        "recipe_actions": {
+            "on": "Bật theo lịch",
+            "off": "Tắt",
+            "interval": "Chạy theo chu kỳ"
+        },
+        "recipe_summary": {
+            "interval": "Bật {{on}} phút · Nghỉ {{off}} phút",
+            "schedule": "{{start}} – {{end}}"
+        }                    
     },
     "products":{
         "page_title": "Quản lý Sản phẩm",

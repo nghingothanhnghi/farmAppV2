@@ -1,3 +1,4 @@
+// src/constants/actuator.ts
 export const ACTUATOR_TYPES = [
     { label: "Pump", value: "pump" },
     { label: "Fan", value: "fan" },
@@ -10,3 +11,6 @@ export const ACTUATOR_TYPES = [
 export const ACTUATOR_TYPE_VALUES = ACTUATOR_TYPES.map(
     (t) => t.value
 );
+
+export const getActuatorTypeLabel = (type: string): string =>
+    ACTUATOR_TYPES.find((t) => t.value === type)?.label ?? type;

@@ -10,7 +10,7 @@ import { useHydroActuators } from "../../../../hooks/useHydroActuators";
 import { stageSchema, recipeSchema } from "../../../../validation/growthStageValidation";
 import { IconPlus, IconSettings, IconTrash } from "@tabler/icons-react";
 import { getActuatorIcon } from "../../../../utils/actuator";
-import { ACTUATOR_TYPES } from "../../../../constants/actuator";
+import { ACTUATOR_TYPES, getActuatorTypeLabel } from "../../../../constants/actuator";
 import Modal from "../../../common/Modal";
 import Button from "../../../common/Button";
 import Spinner from "../../../common/Spinner";
@@ -19,6 +19,29 @@ import { toApiTime, fromApiTime } from "../../../../utils/time";
 import type { GrowthStage, GrowthStageCreate } from "../../../../models/interfaces/GrowthStage";
 import type { GrowthRecipeCreate } from "../../../../models/interfaces/GrowthRecipe";
 import RecipeForm from "./RecipeForm";
+
+const getRecipeSummary = (
+  recipe: RecipeWithId,
+  t: (key: string, options?: any) => string
+) => {
+  if (recipe.action === "interval") {
+    return t("actuator.recipe_summary.interval", {
+      on: recipe.interval_on_min ?? 0,
+      off: recipe.interval_off_min ?? 0,
+    });
+  }
+
+  if (recipe.action === "on" && recipe.start_time && recipe.end_time) {
+    return t("actuator.recipe_summary.schedule", {
+      start: recipe.start_time,
+      end: recipe.end_time,
+    });
+  }
+
+  return t(`actuator.recipe_actions.${recipe.action}`, {
+    defaultValue: recipe.action,
+  });
+};
 
 type Props = {
   isOpen: boolean;
@@ -159,16 +182,16 @@ const StageRecipeWizardModal: React.FC<Props> = ({
       prev.map((s, i) =>
         i === activeStageIndex
           ? {
-              ...s,
-              recipes: [
-                {
-                  actuator_type: "light",
-                  action: "on",
-                  start_time: "06:00",
-                  end_time: "18:00",
-                } as GrowthRecipeCreate,
-              ],
-            }
+            ...s,
+            recipes: [
+              {
+                actuator_type: "light",
+                action: "on",
+                start_time: "06:00",
+                end_time: "18:00",
+              } as GrowthRecipeCreate,
+            ],
+          }
           : s
       )
     );
@@ -182,8 +205,14 @@ const StageRecipeWizardModal: React.FC<Props> = ({
     if (actuators.length > 0) {
       return actuators.map((a) => ({ key: String(a.id), label: a.name, type: a.type }));
     }
-    return ACTUATOR_TYPES.map((a) => ({ key: a.value, label: a.label, type: a.value as string }));
-  }, [actuators]);
+    return ACTUATOR_TYPES.map((a) => ({
+      key: a.value,
+      label: t(`actuator.actuator_types.${a.value}`, {
+        defaultValue: getActuatorTypeLabel(a.value),
+      }),
+      type: a.value as string,
+    }));
+  }, [actuators, t]);
 
   // ------------------------
   // VALIDATION (per step)
@@ -393,6 +422,11 @@ const StageRecipeWizardModal: React.FC<Props> = ({
     return { actuator_type: type, action: "on" };
   };
 
+  console.log(t("actuator.actuator_types.pump"));
+  console.log(
+    t("actuator.recipe_summary.interval", { on: 5, off: 10 })
+  );
+
   // ------------------------
   // STEPS
   // ------------------------
@@ -578,13 +612,37 @@ const StageRecipeWizardModal: React.FC<Props> = ({
               <div className="text-xs text-gray-500 dark:text-gray-400">
                 Day {s.day_start} → {s.day_end}
               </div>
-              <div className="text-sm mt-2">
-                {s.recipes.map((r, j) => (
-                  <div key={j}>
-                    - {r.actuator_type} ({r.action})
-                  </div>
-                ))}
+              <div className="space-y-2 text-sm mt-3">
+                {s.recipes.map((r, j) => {
+                  const { Icon, color } = getActuatorIcon(r.actuator_type);
+
+                  const actuatorLabel = t(
+                    `actuator.actuator_types.${r.actuator_type}`,
+                    { defaultValue: getActuatorTypeLabel(r.actuator_type) }
+                  );
+
+                  const actionLabel = getRecipeSummary(r, t);
+
+                  return (
+                    <div
+                      key={j}
+                      className="flex items-center justify-between gap-3 rounded-lg bg-gray-50 dark:bg-gray-800/70 px-3 py-2"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Icon size={17} className={color} />
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                          {actuatorLabel}
+                        </span>
+                      </div>
+
+                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300 shrink-0">
+                        {actionLabel}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
+
             </div>
           ))}
 

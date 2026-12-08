@@ -664,7 +664,24 @@
         "label": "Device"
     },
     "actuator": {
-        "title_list": "Actuators"
+        "title_list": "Actuators",
+        "actuator_types": {
+            "pump": "Pump",
+            "fan": "Fan",
+            "light": "Grow Light",
+            "water_pump": "Water Pump",
+            "valve": "Valve",
+            "sliding_door": "Sliding Door"
+        },
+        "recipe_actions": {
+            "on": "Scheduled On",
+            "off": "Off",
+            "interval": "Run on Interval"
+        },
+        "recipe_summary": {
+            "interval": "On {{on}} min · Off {{off}} min",
+            "schedule": "{{start}} – {{end}}"
+        }        
     },
     "products":{
         "page_title": "Product Management",
