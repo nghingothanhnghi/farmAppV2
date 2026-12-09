@@ -557,3 +557,30 @@ export interface NewGameResponse {
   finished: Game;
   started: Game;
 }
+
+export interface SessionListItem {
+  session_id: number;
+  table_id: number;
+  table_name: string;
+  status: string;
+  payment_state: string;
+  payment_method?: BillPaymentMethod | null;
+  end_time?: string | null;
+  grand_total: string;
+  needs_billing_review: boolean;
+}
+
+export interface PaginatedSessions {
+  results: SessionListItem[];
+  total: number;
+}
+
+export interface SessionListParams {
+  payment_state?: string;
+  status?: string;
+  table_id?: number;
+  start_date?: string;
+  end_date?: string;
+  limit?: number;
+  offset?: number;
+}

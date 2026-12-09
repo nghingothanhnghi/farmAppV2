@@ -36,6 +36,8 @@ import type {
   TableUpdate,
   TableDeactivateResponse,
   UsageReport,
+  PaginatedSessions,
+  SessionListParams,
 } from '../models/interfaces/Billiard';
 
 export const billiardService = {
@@ -88,6 +90,22 @@ export const billiardService = {
   },
 
   // --- Sessions ---
+  async getSessions(params: SessionListParams = {}): Promise<PaginatedSessions> {
+    const res = await apiClient.get('/sessions', {
+      params: {
+        ...params,
+        // Don't send empty filters.
+        ...(params.payment_state ? {} : { payment_state: undefined }),
+        ...(params.status ? {} : { status: undefined }),
+      },
+    });
+
+    return {
+      results: res.data?.results ?? [],
+      total: res.data?.total ?? 0,
+    };
+  },
+
   async getSession(sessionId: number): Promise<BillResponse> {
     const res = await apiClient.get(`/sessions/${sessionId}`);
     return res.data;
