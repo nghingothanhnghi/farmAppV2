@@ -1,22 +1,17 @@
 // src/components/Settings/components/AccountTab.tsx
 
 import React, { useState } from 'react';
+import { useAuth } from '../../../contexts/authContext';
 import { FormGroup, FormLabel, FormInput } from '../../common/Form';
 
 const AccountTab: React.FC = () => {
-    const [user, setUser] = useState({
-        username: '',
-        email: '',
-    });
+    const { user: authUser } = useAuth();
+    const user = {
+        username: authUser?.username ?? '',
+        email: authUser?.email ?? '',
+    };
 
     const [password, setPassword] = useState('');
-
-    const handleUserChange = (field: 'username' | 'email', value: string) => {
-        setUser((prev) => ({
-            ...prev,
-            [field]: value,
-        }));
-    };
 
     return (
         <div className="space-y-4">
@@ -34,7 +29,7 @@ const AccountTab: React.FC = () => {
                         type="text"
                         id="username"
                         value={user.username}
-                        onChange={(e) => handleUserChange('username', e.target.value)}
+                        onChange={() => { }}
                         required
                         disabled
                     />
@@ -51,7 +46,7 @@ const AccountTab: React.FC = () => {
                         type="text"
                         id="email"
                         value={user.email}
-                        onChange={(e) => handleUserChange('email', e.target.value)}
+                        onChange={() => { }}
                         required
                         disabled
                     />
