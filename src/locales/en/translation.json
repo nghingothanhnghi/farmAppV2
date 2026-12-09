@@ -177,7 +177,9 @@
         "matched": "Matched",
         "ignored": "Ignored",
         "open": "Open",
-        "closed": "Closed"
+        "closed": "Closed",
+        "pricing_rule_actived": "Actived",
+        "pricing_rule_inactived": "Inactive"
     },
     "loading_state": {
         "message_01": "Loading banner..."
@@ -533,8 +535,17 @@
             "table_name": "Table",
             "time_played": "Time Played",
             "total_time_played": "Total Time",
+            "table_revenue": "Table revenue",
+            "product_revenue": "Product revenue",
+            "discounts": "Discounts",
             "revenue": "Revenue",
-            "unPaid": "Unpaid"
+            "unPaid": "Unpaid",
+            "rule_name": "Name",
+            "rule_type": "Billing Type",
+            "rate": "Rate",
+            "when": "When",
+            "applies_to": "Applies to",
+            "priority": "Priority"
         },
         "bodyName": {
             "no_matching_results": "No matching results"

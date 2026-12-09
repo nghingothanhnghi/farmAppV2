@@ -177,7 +177,9 @@
         "matched": "Đã đối soát",
         "ignored": "Đã bỏ qua",
         "open": "Đang mở",
-        "closed": "Đã đóng"
+        "closed": "Đã đóng",
+        "pricing_rule_actived": "Đang hoạt động",
+        "pricing_rule_inactived": "Ngừng hoạt động"
     },
     "loading_state":{
         "message_01": "Đang tải hình ảnh"
@@ -531,10 +533,19 @@
             "provider": "Nhà cung cấp",
             "amount": "Số tiền",
             "table_name": "Bàn",
-            "time_played": "Thời gian chơi",
+            "time_played": "Lượt chơi",
             "total_time_played": "Tổng thời gian chơi",
+            "table_revenue": "Doanh thu bàn",
+            "product_revenue": "Doanh thu Nước/Đồ ăn",
+            "discounts": "Giảm giá",
             "revenue": "Doanh thu",
-            "unPaid": "Chưa thanh toán"              
+            "unPaid": "Chưa thanh toán",
+            "rule_name": "Tên",
+            "rule_type": "Loại tính tiền",
+            "rate": "Mức giá",
+            "when": "Thời điểm áp dụng",
+            "applies_to": "Áp dụng cho",
+            "priority": "Độ ưu tiên"
         },
         "bodyName":{
             "no_matching_results": "Không có kết quả phù hợp"

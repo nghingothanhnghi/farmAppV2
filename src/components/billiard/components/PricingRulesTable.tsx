@@ -46,13 +46,13 @@ const { t } = useTranslation();
     const columnDefs = useMemo(() => {
         const columns: any[] = [
             {
-                headerName: 'Rule',
+                headerName: t('dataGrid.headerName.rule_name'),
                 field: 'name',
                 flex: 1,
                 minWidth: 150,
             },
             {
-                headerName: 'Billing',
+                headerName: t('dataGrid.headerName.rule_type'),
                 field: 'rule_type',
                 flex: 1,
                 cellStyle: { display: "flex", alignItems: "center" },
@@ -72,7 +72,7 @@ const { t } = useTranslation();
                 },
             },
             {
-                headerName: 'Rate',
+                headerName: t('dataGrid.headerName.rate'),
                 field: 'hourly_rate',
                 flex: 1,
                 minWidth: 130,
@@ -83,7 +83,7 @@ const { t } = useTranslation();
                         : 'Table rate',
             },
             {
-                headerName: 'When',
+                headerName: t('dataGrid.headerName.when'),
                 colId: 'when',
                 flex: 1,
                 minWidth: 180,
@@ -102,7 +102,7 @@ const { t } = useTranslation();
                 ),
             },
             {
-                headerName: 'Applies to',
+                headerName: t('dataGrid.headerName.applies_to'),
                 colId: 'table_name',
                 flex: 1,
                 minWidth: 140,
@@ -123,20 +123,20 @@ const { t } = useTranslation();
                 },
             },
             {
-                headerName: 'Priority',
+                headerName: t('dataGrid.headerName.priority'),
                 field: 'priority',
                 width: 100,
                 filter: false,
                 cellStyle: { textAlign: 'right' },
             },
             {
-                headerName: 'Status',
+                headerName: t('dataGrid.headerName.status'),
                 field: 'is_active',
                 width: 120,
                 filter: false,
                 cellRenderer: (p: any) => (
                     <Badge
-                        label={p.value ? 'Active' : 'Inactive'}
+                        label={p.value ? t('badge_status.pricing_rule_actived') : t('badge_status.pricing_rule_inactived')}
                         variant={p.value ? 'success' : 'gray'}
                     />
                 ),
@@ -145,7 +145,7 @@ const { t } = useTranslation();
 
         if (canManage) {
             columns.push({
-                headerName: 'Actions',
+                headerName: '',
                 colId: 'actions',
                 minWidth: 245,
                 flex: 1,
