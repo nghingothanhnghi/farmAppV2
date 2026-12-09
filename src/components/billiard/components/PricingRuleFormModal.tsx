@@ -185,7 +185,7 @@ const PricingRuleFormModal: React.FC<Props> = ({ isOpen, onClose, rule, tables, 
               <FloatingLabelSelect
                 id="rule_type"
                 name="rule_type"
-                label="Billing type"
+                label={t('select.billing_type.label')}
                 value={f.rule_type}
                 disabled={saving}
                 onChange={(e) => set('rule_type', e.target.value as PricingRuleType)}

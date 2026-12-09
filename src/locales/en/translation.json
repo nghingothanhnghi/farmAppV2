@@ -242,6 +242,14 @@
         "actuator_type":{
             "label": "Type",
             "placeholder": "Select type"            
+        },
+        "billing_type":{
+            "label": "Billing Type",
+            "placeholder": "Select type"             
+        },
+        "applies_to":{
+            "label": "Applies to",
+            "placeholder": ""   
         }
     },
     "input": {
