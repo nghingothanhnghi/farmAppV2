@@ -4791,6 +4791,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Sessions
+         * @description Manager: find sessions by payment state, e.g. ?payment_state=unpaid.
+         */
+        get: operations["list_sessions_sessions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/sessions/billing-review": {
         parameters: {
             query?: never;
@@ -7993,6 +8013,13 @@ export interface components {
              */
             pages: number;
         };
+        /** PaginatedSessions */
+        PaginatedSessions: {
+            /** Results */
+            results: components["schemas"]["SessionListItem"][];
+            /** Total */
+            total: number;
+        };
         /**
          * ParsedBankQrOut
          * @description Result of reading a QR image. Nothing is saved; the user confirms first.
@@ -8327,6 +8354,11 @@ export interface components {
             /** Updated At */
             updated_at: string | null;
         };
+        /**
+         * PaymentState
+         * @enum {string}
+         */
+        PaymentState: "unpaid" | "pending" | "paid";
         /**
          * PaymentStatus
          * @enum {string}
@@ -9376,6 +9408,35 @@ export interface components {
              */
             from_package: boolean;
         };
+        /** SessionListItem */
+        SessionListItem: {
+            /** Session Id */
+            session_id: number;
+            /** Table Id */
+            table_id: number;
+            /** Table Name */
+            table_name: string;
+            /** Status */
+            status: string;
+            /** Payment State */
+            payment_state: string;
+            /** Payment Method */
+            payment_method?: string | null;
+            /** End Time */
+            end_time?: string | null;
+            /** Grand Total */
+            grand_total: string;
+            /**
+             * Needs Billing Review
+             * @default false
+             */
+            needs_billing_review: boolean;
+        };
+        /**
+         * SessionStatus
+         * @enum {string}
+         */
+        SessionStatus: "active" | "completed" | "cancelled";
         /** ShiftResponse */
         ShiftResponse: {
             /** Id */
@@ -19291,6 +19352,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GameResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sessions_sessions_get: {
+        parameters: {
+            query?: {
+                payment_state?: components["schemas"]["PaymentState"] | null;
+                status?: components["schemas"]["SessionStatus"] | null;
+                table_id?: number | null;
+                start_date?: string | null;
+                end_date?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSessions"];
                 };
             };
             /** @description Validation Error */
