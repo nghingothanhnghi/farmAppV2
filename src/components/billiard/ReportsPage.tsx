@@ -69,7 +69,6 @@ const ReportsPage: React.FC = () => {
           />
         }
       />
-
       <div className="flex flex-wrap items-center gap-4">
         <FloatingLabelInput
           id="report_start"
@@ -80,7 +79,6 @@ const ReportsPage: React.FC = () => {
           onChange={(e) => setStart(e.target.value)}
           className="min-w-[180px]"
         />
-
         <FloatingLabelInput
           id="report_end"
           name="report_end"
