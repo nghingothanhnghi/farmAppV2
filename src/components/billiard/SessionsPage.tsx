@@ -2,7 +2,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-
+import { IconArrowLeft, IconRefresh } from '@tabler/icons-react';
+import Button from '../common/Button';
 import PageTitle from '../common/PageTitle';
 import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
@@ -40,13 +41,6 @@ const SessionsPage: React.FC = () => {
         startDate && endDate && startDate > endDate
     );
 
-    const clearFilters = () => {
-        setStatus('completed');
-        setPaymentState('');
-        setStartDate('');
-        setEndDate('');
-    };
-
     const openSession = (sessionId: number) => {
         navigate(`/billiard/sessions/${sessionId}`);
     };
@@ -54,8 +48,29 @@ const SessionsPage: React.FC = () => {
     return (
         <div className="space-y-6">
             <PageTitle
-                title={t('billiard.session_history')}
-                subtitle={t('billiard.session_history_description')}
+                title={t('billiard_tables.sessions_history_title')}
+                subtitle={t('billiard_tables.sessions_history_description')}
+                actions={
+                    <>
+                        <Button 
+                            label={t('btn.refresh')} 
+                            variant="secondary" 
+                            icon={<IconRefresh size={16} />} 
+                            iconPosition="left" 
+                            rounded="lg" 
+                            onClick={refetch} 
+                            disabled={loading || invalidDateRange}
+                        />
+                        <Button
+                            label={t('btn.back_to_tables')}
+                            variant="secondary"
+                            icon={<IconArrowLeft size={16} />}
+                            iconPosition="left"
+                            rounded="lg"
+                            onClick={() => navigate('/billiard')}
+                        />
+                    </>
+                }
             />
             {loading && (
                 <LinearProgress
@@ -71,7 +86,7 @@ const SessionsPage: React.FC = () => {
                     id="session_status"
                     name="status"
                     className="min-w-[180px]"
-                    label={t('common.status')}
+                    label={t('select.session_status.label')}
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
                 >
@@ -91,7 +106,7 @@ const SessionsPage: React.FC = () => {
                     id="payment_status"
                     name="payment_state"
                     className="min-w-[180px]"
-                    label={t('billiard.payment_status')}
+                    label={t('select.sessions_payment_status.label')}
                     value={paymentState}
                     onChange={(e) => setPaymentState(e.target.value)}
                 >
@@ -128,24 +143,7 @@ const SessionsPage: React.FC = () => {
                     onChange={(e) => setEndDate(e.target.value)}
                     className="min-w-[180px]"
                 />
-                <div className="mt-3 flex flex-wrap justify-end gap-2">
-                    <button
-                        type="button"
-                        onClick={clearFilters}
-                        className="rounded-lg border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-700"
-                    >
-                        {t('common.clear', 'Clear')}
-                    </button>
 
-                    <button
-                        type="button"
-                        onClick={refetch}
-                        disabled={loading || invalidDateRange}
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        {t('common.refresh', 'Refresh')}
-                    </button>
-                </div>
 
                 {invalidDateRange && (
                     <p className="mt-2 text-sm text-red-500">

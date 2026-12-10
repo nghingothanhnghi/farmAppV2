@@ -250,6 +250,14 @@
         "applies_to":{
             "label": "Applies to",
             "placeholder": ""   
+        },
+        "session_status":{
+            "label": "Session Status",
+            "placeholder": ""             
+        },        
+        "sessions_payment_status":{
+            "label": "Payment Status",
+            "placeholder": ""             
         }
     },
     "input": {
@@ -810,6 +818,8 @@
         "packages_title": "Packages",
         "packages_description": "A fixed price for a number of minutes of table time, with some products included free. Time beyond the package is billed by the normal pricing rule.",
         "pricing_rules_description": "Happy hours, peak rates, block and minimum billing. A session keeps the rule that matched when it started.",
+        "sessions_history_title": "Sessions History",
+        "sessions_history_description": "Review past sessions, table usage, and payment details.",
         "games": {
             "title": "Games",
             "start_first": "Start game 1",

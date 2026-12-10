@@ -242,7 +242,23 @@
         "actuator_type":{
             "label": "Loai",
             "placeholder": "Chon loai"            
-        }        
+        },
+        "billing_type":{
+            "label": "Type",
+            "placeholder": "Select type"             
+        },
+        "applies_to":{
+            "label": "Applies to",
+            "placeholder": ""   
+        },
+        "session_status":{
+            "label": "Trạng thái phiên chơi",
+            "placeholder": ""             
+        },        
+        "sessions_payment_status":{
+            "label": "Trạng thái thanh toán",
+            "placeholder": ""             
+        }              
     },
     "input":{
         "stage_name":{
@@ -802,6 +818,8 @@
         "packages_title": "Gói chơi",
         "packages_description": "Giá trọn gói cho một khoảng thời gian chơi, kèm một số sản phẩm tặng miễn phí. Thời gian vượt gói được tính theo quy tắc giá thông thường.",
         "pricing_rules_description": "Thiết lập giờ ưu đãi, giá giờ cao điểm, tính phí theo block và mức phí tối thiểu. Mỗi phiên chơi giữ nguyên quy tắc giá được áp dụng khi bắt đầu.",           
+        "sessions_history_title": "Lịch sử phiên chơi",
+        "sessions_history_description": "Xem lại các phiên chơi, thời gian sử dụng bàn và thông tin thanh toán.",
         "games": {
             "title": "Ván đấu",
             "start_first": "Bắt đầu ván 1",
