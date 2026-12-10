@@ -13,13 +13,7 @@ import { useAlert } from '../../contexts/alertContext';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
 import { useUsageReport } from '../../hooks/useUsageReport';
 import UsageReportTable from './components/UsageReportTable';
-import { toDateParam } from '../../utils/billiard';
-
-const daysAgo = (n: number) => {
-  const d = new Date();
-  d.setDate(d.getDate() - n);
-  return toDateParam(d);
-};
+import { toDateParam, daysAgo } from '../../utils/billiard';
 
 const ReportsPage: React.FC = () => {
   const { t } = useTranslation();

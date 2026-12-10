@@ -3,6 +3,10 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import DataGrid from '../../common/dataGrid/dataGrid';
 import type { SessionListItem } from '../../../models/interfaces/Billiard';
+import {
+  formatDateTime,
+  formatNumber,
+} from '../../../utils/formatters';
 
 interface SessionsListProps {
   sessions: SessionListItem[];
@@ -70,7 +74,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
       filter: false,
       cellClass: 'font-semibold text-right',
       valueFormatter: (params: { value: string }) =>
-        `${Number(params.value || 0).toLocaleString()} ₫`,
+        `${formatNumber(Number(params.value || 0), '', 0)} ₫`,
     },
     {
       headerName: t('billiard.end_time'),
@@ -78,9 +82,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
       minWidth: 170,
       filter: false,
       valueFormatter: (params: { value?: string | null }) =>
-        params.value
-          ? new Date(params.value).toLocaleString()
-          : '—',
+        formatDateTime(params.value),
     },
     {
       headerName: t('billiard.billing_review'),

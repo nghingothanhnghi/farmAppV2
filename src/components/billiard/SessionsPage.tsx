@@ -2,15 +2,17 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { IconArrowLeft, IconRefresh } from '@tabler/icons-react';
+import { IconArrowLeft, IconRefresh, IconSearch } from '@tabler/icons-react';
+import Spinner from '../common/Spinner';
 import Button from '../common/Button';
 import PageTitle from '../common/PageTitle';
 import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
 import { FloatingLabelInput, FloatingLabelSelect } from '../common/Form';
-
 import SessionsList from './components/SessionsList';
 import { useSessions } from '../../hooks/useSessions';
+import { dateRangeToIso } from '../../utils/formatters';
+import { toDateParam, daysAgo } from '../../utils/billiard';
 
 const PAGE_SIZE = 200;
 
@@ -20,8 +22,13 @@ const SessionsPage: React.FC = () => {
 
     const [status, setStatus] = useState('completed');
     const [paymentState, setPaymentState] = useState('');
-    const [startDate, setStartDate] = useState('');
-    const [endDate, setEndDate] = useState('');
+    const [startDate, setStartDate] = useState(daysAgo(30));
+    const [endDate, setEndDate] = useState(toDateParam(new Date()));
+
+    const [appliedFilters, setAppliedFilters] = useState({
+        startDate: daysAgo(30),
+        endDate: toDateParam(new Date()),
+    });
 
     const {
         sessions,
@@ -31,8 +38,8 @@ const SessionsPage: React.FC = () => {
     } = useSessions({
         status: status || undefined,
         payment_state: paymentState || undefined,
-        start_date: startDate || undefined,
-        end_date: endDate || undefined,
+        start_date: dateRangeToIso(appliedFilters.startDate),
+        end_date: dateRangeToIso(appliedFilters.endDate, true),
         limit: PAGE_SIZE,
         offset: 0,
     });
@@ -45,6 +52,21 @@ const SessionsPage: React.FC = () => {
         navigate(`/billiard/sessions/${sessionId}`);
     };
 
+    const applyFilters = () => {
+        if (!startDate || !endDate || startDate > endDate) {
+            return;
+        }
+
+        setAppliedFilters({
+            startDate,
+            endDate,
+        });
+    };
+
+    const refresh = () => {
+        refetch();
+    };
+
     return (
         <div className="space-y-6">
             <PageTitle
@@ -52,13 +74,13 @@ const SessionsPage: React.FC = () => {
                 subtitle={t('billiard_tables.sessions_history_description')}
                 actions={
                     <>
-                        <Button 
-                            label={t('btn.refresh')} 
-                            variant="secondary" 
-                            icon={<IconRefresh size={16} />} 
-                            iconPosition="left" 
-                            rounded="lg" 
-                            onClick={refetch} 
+                        <Button
+                            label={t('btn.refresh')}
+                            variant="secondary"
+                            icon={<IconRefresh size={16} />}
+                            iconPosition="left"
+                            rounded="lg"
+                            onClick={refresh}
                             disabled={loading || invalidDateRange}
                         />
                         <Button
@@ -90,15 +112,8 @@ const SessionsPage: React.FC = () => {
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
                 >
-                    <option value="">{t('common.all', 'All')}</option>
                     <option value="completed">
                         {t('billiard.session_status.completed', 'Completed')}
-                    </option>
-                    <option value="active">
-                        {t('billiard.session_status.active', 'Active')}
-                    </option>
-                    <option value="cancelled">
-                        {t('billiard.session_status.cancelled', 'Cancelled')}
                     </option>
                 </FloatingLabelSelect>
                 {/* Payment status */}
@@ -143,7 +158,19 @@ const SessionsPage: React.FC = () => {
                     onChange={(e) => setEndDate(e.target.value)}
                     className="min-w-[180px]"
                 />
-
+                <Button
+                    label={loading ? 'Loading...' : 'Apply'}
+                    icon={
+                        loading ? (
+                            <Spinner size={18} colorClass="border-white" />
+                        ) : (
+                            <IconSearch size={18} />
+                        )
+                    }
+                    iconOnly
+                    onClick={applyFilters}
+                    disabled={loading || invalidDateRange}
+                />
 
                 {invalidDateRange && (
                     <p className="mt-2 text-sm text-red-500">

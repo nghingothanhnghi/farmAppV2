@@ -140,6 +140,29 @@ export const datetimeLocalToIso = (value: string): string | undefined => {
     return d.toISOString(); // → UTC ISO string, e.g. "2026-08-10T09:00:00.000Z"
 };
 
+export const dateRangeToIso = (
+    date: string,
+    endExclusive = false
+): string | undefined => {
+    if (!date) return undefined;
+
+    const [year, month, day] = date.split('-').map(Number);
+
+    const d = new Date(Date.UTC(
+        year,
+        month - 1,
+        day + (endExclusive ? 1 : 0)
+    ));
+
+    const nextDate = [
+        d.getUTCFullYear(),
+        String(d.getUTCMonth() + 1).padStart(2, '0'),
+        String(d.getUTCDate()).padStart(2, '0'),
+    ].join('-');
+
+    return `${nextDate}T00:00:00+07:00`;
+};
+
 
 export const formatValue = (value: unknown): string => {
     if (value === null || value === undefined) {

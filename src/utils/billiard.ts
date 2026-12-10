@@ -65,6 +65,12 @@ export const getBillState = (bill: BillResponse): BillState => {
 export const toDateParam = (d: Date): string =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
+export const daysAgo = (n: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return toDateParam(d);
+};
+
 export const getStatus = (err: unknown): number | undefined =>
   (err as { response?: { status?: number } })?.response?.status;
 
