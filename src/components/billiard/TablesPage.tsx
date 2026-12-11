@@ -14,6 +14,7 @@ import {
   IconAlertCircle,
   IconPackage,
   IconPlayerStop,
+  IconArticle,
 } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
 import FullScreenButton from '../common/FullScreenButton';
@@ -345,6 +346,11 @@ const TablesPage: React.FC = () => {
                     icon: <IconBuildingBank size={16} />,
                   },
                   {
+                    label: t('btn.sessions_list', { defaultValue: 'Sessions' }),
+                    value: 'sessions',
+                    icon: <IconArticle size={16} />,
+                  },
+                  {
                     label: t('btn.table_report'),
                     value: 'reports',
                     icon: <IconChartBar size={16} />,
@@ -369,6 +375,9 @@ const TablesPage: React.FC = () => {
                   switch (item.value) {
                     case 'bank-inbox':
                       navigate('/billiard/bank-inbox');
+                      break;
+                    case 'sessions':
+                      navigate('/billiard/sessions');
                       break;
                     case 'bank-account':
                       navigate('/billiard/bank-account');

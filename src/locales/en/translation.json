@@ -820,6 +820,11 @@
         "pricing_rules_description": "Happy hours, peak rates, block and minimum billing. A session keeps the rule that matched when it started.",
         "sessions_history_title": "Sessions History",
         "sessions_history_description": "Review past sessions, table usage, and payment details.",
+        "sessions_tab_unpaid": "Unpaid",
+        "sessions_tab_pending": "Pending",
+        "sessions_tab_paid_today": "Paid today",
+        "sessions_tab_history": "History",
+        "sessions_manager_only": "Only a manager can see the sessions list. Ask a manager to find an unpaid bill.",
         "games": {
             "title": "Games",
             "start_first": "Start game 1",

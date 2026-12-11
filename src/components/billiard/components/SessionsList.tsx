@@ -25,14 +25,10 @@ const SessionsList: React.FC<SessionsListProps> = ({
       field: 'session_id',
       width: 110,
       filter: false,
-      cellRenderer: (params: { value: number; data: SessionListItem }) => (
-        <button
-          type="button"
-          onClick={() => onOpen(params.data.session_id)}
-          className="font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400"
-        >
+      cellRenderer: (params: { value: number }) => (
+        <span className="font-semibold text-blue-600 dark:text-blue-400">
           #{params.value}
-        </button>
+        </span>
       ),
     },
     {
@@ -98,13 +94,19 @@ const SessionsList: React.FC<SessionsListProps> = ({
           <span className="text-gray-400">—</span>
         ),
     },
-  ], [t, onOpen]);
+  ], [t]);
 
   return (
     <DataGrid
       rowData={sessions}
       columnDefs={columnDefs}
       height="auto"
+      // Paging is the server's (Load more): no second, client-side pager on top of it.
+      pagination={false}
+      // Guide: tap a row to open its bill (the pay screen decides from the bill, not the row).
+      onRowClicked={(e: { data?: SessionListItem }) => {
+        if (e.data) onOpen(e.data.session_id);
+      }}
     />
   );
 };

@@ -558,29 +558,46 @@ export interface NewGameResponse {
   started: Game;
 }
 
+/** GET /sessions `payment_state`. `pending` = waiting transfer, unconfirmed card, or part-paid bill. */
+export type SessionPaymentState = 'unpaid' | 'pending' | 'paid';
+
+/** GET /sessions `status`. The server default is `completed`; "all statuses" does not exist. */
+export type SessionListStatus = 'completed' | 'active' | 'cancelled';
+
+/** One row of GET /sessions. A summary only: no items, no payment lines, no balance_due. */
 export interface SessionListItem {
   session_id: number;
   table_id: number;
   table_name: string;
-  status: string;
-  payment_state: string;
+  status: SessionListStatus | (string & {});
+  payment_state: SessionPaymentState | (string & {});
+  /** null until a payment starts. */
   payment_method?: BillPaymentMethod | null;
   end_time?: string | null;
+  /** Decimal string, e.g. "150000.00". */
   grand_total: string;
   needs_billing_review: boolean;
 }
 
 export interface PaginatedSessions {
   results: SessionListItem[];
+  /** Rows matching the filters (not the page size). */
   total: number;
 }
 
-export interface SessionListParams {
-  payment_state?: string;
-  status?: string;
+/** Filters only (no paging): the hook owns limit/offset. */
+export interface SessionListFilters {
+  payment_state?: SessionPaymentState;
+  status?: SessionListStatus;
   table_id?: number;
+  /** ISO date-time WITH offset. Filters on end time; included. */
   start_date?: string;
+  /** ISO date-time WITH offset. Filters on end time; NOT included (use next-day midnight). */
   end_date?: string;
+}
+
+export interface SessionListParams extends SessionListFilters {
+  /** 1 to 200, server default 50. */
   limit?: number;
   offset?: number;
 }
