@@ -328,7 +328,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
       <FormGroup className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
         <div className="space-y-1">
           <FormLabel htmlFor="rain_strong_threshold">{t('input.strong_rain_threshold.label')}</FormLabel>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-base/6 sm:text-sm/6 text-zinc-500 dark:text-zinc-400">
             {t('input.strong_rain_threshold.helper')}
           </p>
         </div>

@@ -359,7 +359,7 @@ const SessionPage: React.FC = () => {
         isOpen={confirmStopOpen}
         onClose={() => !busy && setConfirmStopOpen(false)}
         content={
-          <div className="text-sm px-10 pt-6 pb-10 text-center">
+          <div className="text-sm leading-6 px-10 pt-6 pb-10 text-center">
             <IconAlertCircle size={64} className="text-red-500 mb-4 mx-auto" />
             {t("billiard_tables.modals.confirm.stop_session.message")}
           </div>
