@@ -32,6 +32,7 @@ const SessionsPage: React.FC = () => {
 
   // Only admin, manager and super_admin may call GET /sessions (others get 403).
   const canView = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const isSuperAdmin = useHasAnyRole(['super_admin']);
 
   const [tab, setTab] = useState<Tab>('unpaid');
 
@@ -272,6 +273,7 @@ const SessionsPage: React.FC = () => {
           )}
           <SessionsList
             sessions={sessions}
+            showClub={isSuperAdmin}
             onOpen={(id) => navigate(`/billiard/sessions/${id}`)}
           />
           <div className="flex items-center justify-between text-sm text-gray-500">

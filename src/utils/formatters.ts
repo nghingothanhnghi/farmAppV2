@@ -1,3 +1,4 @@
+import { CLUB_TIME_ZONE, clubDayStartIso } from './clubTime';
 // src/utils/formatters.ts
 
 export const formatNumber = (
@@ -140,28 +141,17 @@ export const datetimeLocalToIso = (value: string): string | undefined => {
     return d.toISOString(); // → UTC ISO string, e.g. "2026-08-10T09:00:00.000Z"
 };
 
+/** Club-day boundary with offset (`+07:00`). `endExclusive` returns midnight of the NEXT day. */
 export const dateRangeToIso = (
     date: string,
     endExclusive = false
-): string | undefined => {
-    if (!date) return undefined;
+): string | undefined => clubDayStartIso(date, endExclusive);
 
-    const [year, month, day] = date.split('-').map(Number);
-
-    const d = new Date(Date.UTC(
-        year,
-        month - 1,
-        day + (endExclusive ? 1 : 0)
-    ));
-
-    const nextDate = [
-        d.getUTCFullYear(),
-        String(d.getUTCMonth() + 1).padStart(2, '0'),
-        String(d.getUTCDate()).padStart(2, '0'),
-    ].join('-');
-
-    return `${nextDate}T00:00:00+07:00`;
-};
+/** Date and time shown in club time (Vietnam), whatever the browser's zone is. */
+export const formatClubDateTime = (iso?: string | null): string =>
+    iso
+        ? new Date(parseUtc(iso)).toLocaleString('en-GB', { timeZone: CLUB_TIME_ZONE })
+        : "—";
 
 
 export const formatValue = (value: unknown): string => {

@@ -569,6 +569,11 @@ export interface SessionListItem {
   session_id: number;
   table_id: number;
   table_name: string;
+  /**
+   * Not sent by the backend today (GET /sessions has no club field). Optional so a super admin
+   * view can show it as soon as the backend adds it.
+   */
+  club_name?: string | null;
   status: SessionListStatus | (string & {});
   payment_state: SessionPaymentState | (string & {});
   /** null until a payment starts. */

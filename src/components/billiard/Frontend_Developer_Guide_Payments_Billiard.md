@@ -639,7 +639,9 @@ How it is built here (checked against the code on Dec 11):
 - **Refreshing.** A `session.changed` message (grouped 200 ms by `useLiveRefetch`) and a 30 s poll (only while the tab is visible) refetch from `offset 0` for as many rows as are already loaded (up to 200). Rows are never patched. A failed refresh keeps the last rows and shows a warning; an older response never overwrites a newer one.
 - **Row tap.** Opens `/billiard/sessions/{id}`; the pay screen decides from the bill. A row with `needs_billing_review` shows the warning text; Pay stays hidden on its bill until it is resolved (screen 13).
 - **Errors.** `403` hides the screen. `422` (bad value) and others show the message with Retry.
-- **Not built.** The `table_id` filter and a super admin view that shows the club next to `table_name`.
+- **Time zone.** The club day is always Vietnam time (`+07:00`, no daylight saving), whatever the browser's zone is. `utils/clubTime.ts` holds `CLUB_TIME_ZONE`, `clubDate()`, `clubDaysAgo()` and `clubDayStartIso()`; `toDateParam`, `daysAgo` and `dateRangeToIso` use them, so "today", "Paid today" and the date range follow the club day even on a laptop set to another zone. `end_date` is next-day midnight. The "End time" column is shown in club time (`formatClubDateTime`).
+- **Super admin.** `SessionsList` takes `showClub` (true for `super_admin`) and prints "Club · Table" when the row has `club_name`. **The backend does not send a club field today** (see "Backend gaps to track"), so until it does the column shows the table name only.
+- **Not built.** The `table_id` filter.
 
 ### 13. Billing review (cashier)
 
@@ -1703,6 +1705,7 @@ It answers `{"success": true}` even when the transfer is not matched, so check t
 - No endpoint says whether manual confirmation needs a note or a manager, so the Received button has to react to the `403` and `422` responses.
 - The WebSocket only says *what* changed; it carries no data. Always refetch, and keep the fallback poll: a socket can drop silently and the server runs the sockets of one process only.
 - A deactivated table cannot be reactivated.
+- `GET /sessions` rows have no club name or id, so a super admin cannot tell which club a table belongs to. Ask for `club_name` on `SessionListItem`; the frontend already reads it (optional) and shows it beside the table name for super admins.
 - Packages can list any active product, because `GET /products` and the product catalogue are not scoped to the club (see the first point).
 
 Fixed since Oct 24 (kept here so old notes make sense): `GET /auth/me` now returns `roles`, `POST /payments/` and `PATCH /payments/{id}` are admin only, `GET /payments/bank-feed/pending-lines` lists the waiting transfer lines, and stale transfer lines are cancelled automatically.

@@ -2,6 +2,7 @@
 import { CurrencyConfig } from "../constants/currency";
 import { parseApiErrors } from '../utils/errorUtils';
 import { parseUtc } from "./formatters";
+import { clubDate, clubDaysAgo } from './clubTime';
 import type { BillResponse, BillState, PaymentLine } from '../models/interfaces/Billiard';
 
 export const DEFAULT_CURRENCY = 'VND';
@@ -61,15 +62,10 @@ export const getBillState = (bill: BillResponse): BillState => {
   return 'active';
 };
 
-/** Local calendar date -> YYYY-MM-DD for query params. */
-export const toDateParam = (d: Date): string =>
-  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+/** Calendar date -> YYYY-MM-DD for query params, in CLUB time (Vietnam), not the browser's zone. */
+export const toDateParam = (d: Date): string => clubDate(d);
 
-export const daysAgo = (n: number) => {
-  const d = new Date();
-  d.setDate(d.getDate() - n);
-  return toDateParam(d);
-};
+export const daysAgo = (n: number) => clubDaysAgo(n);
 
 export const getStatus = (err: unknown): number | undefined =>
   (err as { response?: { status?: number } })?.response?.status;

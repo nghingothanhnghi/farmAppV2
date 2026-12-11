@@ -4,18 +4,21 @@ import { useTranslation } from 'react-i18next';
 import DataGrid from '../../common/dataGrid/dataGrid';
 import type { SessionListItem } from '../../../models/interfaces/Billiard';
 import {
-  formatDateTime,
+  formatClubDateTime,
   formatNumber,
 } from '../../../utils/formatters';
 
 interface SessionsListProps {
   sessions: SessionListItem[];
   onOpen: (sessionId: number) => void;
+  /** Super admin sees every club: show the club name beside the table name (when the row has it). */
+  showClub?: boolean;
 }
 
 const SessionsList: React.FC<SessionsListProps> = ({
   sessions,
   onOpen,
+  showClub = false,
 }) => {
   const { t } = useTranslation();
 
@@ -36,6 +39,10 @@ const SessionsList: React.FC<SessionsListProps> = ({
       field: 'table_name',
       flex: 1,
       minWidth: 130,
+      valueGetter: (params: { data?: SessionListItem }) =>
+        showClub && params.data?.club_name
+          ? `${params.data.club_name} · ${params.data.table_name}`
+          : params.data?.table_name,
     },
     {
       headerName: t('common.status'),
@@ -78,7 +85,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
       minWidth: 170,
       filter: false,
       valueFormatter: (params: { value?: string | null }) =>
-        formatDateTime(params.value),
+        formatClubDateTime(params.value),
     },
     {
       headerName: t('billiard.billing_review'),
@@ -94,7 +101,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
           <span className="text-gray-400">—</span>
         ),
     },
-  ], [t]);
+  ], [t, showClub]);
 
   return (
     <DataGrid
