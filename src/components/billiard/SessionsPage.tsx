@@ -19,10 +19,10 @@ import { billiardService } from '../../services/billiard_service';
 import { dateRangeToIso } from '../../utils/formatters';
 import { toDateParam, daysAgo } from '../../utils/billiard';
 import type {
-  BilliardTable,
-  SessionListFilters,
-  SessionListStatus,
-  SessionPaymentState,
+    BilliardTable,
+    SessionListFilters,
+    SessionListStatus,
+    SessionPaymentState,
 } from '../../models/interfaces/Billiard';
 
 type Tab = 'unpaid' | 'pending' | 'paid_today' | 'history';
@@ -37,25 +37,25 @@ const SessionsPage: React.FC = () => {
     const canView = useHasAnyRole(['admin', 'super_admin', 'manager']);
     const isSuperAdmin = useHasAnyRole(['super_admin']);
 
-  const [tab, setTab] = useState<Tab>('unpaid');
+    const [tab, setTab] = useState<Tab>('unpaid');
 
-  // Optional "this table only" filter (GET /sessions?table_id=), kept across tabs.
-  const [tables, setTables] = useState<BilliardTable[]>([]);
-  const [tableId, setTableId] = useState<number | ''>('');
-  useEffect(() => {
-    if (!canView) return;
-    let cancelled = false;
-    billiardService
-      .getTables()
-      .then((list) => !cancelled && setTables(list))
-      .catch(() => {
-        /* the filter is optional: the list still works without it */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [canView]);
-  const tableFilter = tableId === '' ? undefined : tableId;
+    // Optional "this table only" filter (GET /sessions?table_id=), kept across tabs.
+    const [tables, setTables] = useState<BilliardTable[]>([]);
+    const [tableId, setTableId] = useState<number | ''>('');
+    useEffect(() => {
+        if (!canView) return;
+        let cancelled = false;
+        billiardService
+            .getTables()
+            .then((list) => !cancelled && setTables(list))
+            .catch(() => {
+                /* the filter is optional: the list still works without it */
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [canView]);
+    const tableFilter = tableId === '' ? undefined : tableId;
 
     // "History" tab filters (the other tabs have none on purpose: an old unpaid bill must show).
     const [status, setStatus] = useState<SessionListStatus>('completed');
@@ -69,24 +69,24 @@ const SessionsPage: React.FC = () => {
 
     const todayStart = dateRangeToIso(toDateParam(new Date()));
 
-  const filters = useMemo<SessionListFilters>(() => {
-    switch (tab) {
-      case 'unpaid':
-        return { payment_state: 'unpaid', table_id: tableFilter };
-      case 'pending':
-        return { payment_state: 'pending', table_id: tableFilter };
-      case 'paid_today':
-        return { payment_state: 'paid', start_date: todayStart, table_id: tableFilter };
-      default:
-        return {
-          status,
-          table_id: tableFilter,
-          payment_state: paymentState || undefined,
-          start_date: dateRangeToIso(applied.startDate),
-          end_date: dateRangeToIso(applied.endDate, true),
-        };
-    }
-  }, [tab, status, paymentState, applied, todayStart, tableFilter]);
+    const filters = useMemo<SessionListFilters>(() => {
+        switch (tab) {
+            case 'unpaid':
+                return { payment_state: 'unpaid', table_id: tableFilter };
+            case 'pending':
+                return { payment_state: 'pending', table_id: tableFilter };
+            case 'paid_today':
+                return { payment_state: 'paid', start_date: todayStart, table_id: tableFilter };
+            default:
+                return {
+                    status,
+                    table_id: tableFilter,
+                    payment_state: paymentState || undefined,
+                    start_date: dateRangeToIso(applied.startDate),
+                    end_date: dateRangeToIso(applied.endDate, true),
+                };
+        }
+    }, [tab, status, paymentState, applied, todayStart, tableFilter]);
 
     const {
         sessions,
@@ -100,9 +100,9 @@ const SessionsPage: React.FC = () => {
         refetch,
     } = useSessions(filters, canView);
 
-  // Counters for the two work-queue tabs, whatever tab is open.
-  const unpaid = useSessionCount({ payment_state: 'unpaid', table_id: tableFilter }, canView && !forbidden);
-  const pending = useSessionCount({ payment_state: 'pending', table_id: tableFilter }, canView && !forbidden);
+    // Counters for the two work-queue tabs, whatever tab is open.
+    const unpaid = useSessionCount({ payment_state: 'unpaid', table_id: tableFilter }, canView && !forbidden);
+    const pending = useSessionCount({ payment_state: 'pending', table_id: tableFilter }, canView && !forbidden);
 
     const invalidDateRange = Boolean(startDate && endDate && startDate > endDate);
 
@@ -184,108 +184,101 @@ const SessionsPage: React.FC = () => {
                     </>
                 }
             />
-            {loading && <LinearProgress position="absolute" thickness="h-1" duration={3000} />}
-
-      {/* Tabs: the filters live in the tab, not in a local copy of the data. */}
-      <div role="tablist" className="flex flex-wrap gap-2">
-        {TABS.map((key) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-              tab === key
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200'
-            }`}
-          >
-            {tabLabel(key)}
-          </button>
-        ))}
-      </div>
-
-      <FloatingLabelSelect
-        id="session_table"
-        name="table_id"
-        className="min-w-[220px] max-w-xs"
-        label={t('select.table.label', { defaultValue: 'Table' })}
-        value={tableId === '' ? '' : String(tableId)}
-        onChange={(e) => setTableId(e.target.value ? Number(e.target.value) : '')}
-      >
-        <option value="">{t('common.all', 'All')}</option>
-        {tables.map((tb) => (
-          <option key={tb.id} value={tb.id}>
-            {tb.name}
-          </option>
-        ))}
-      </FloatingLabelSelect>
-
-            {tab === 'history' && (
+            <div className='space-y-2'>
+                {/* Tabs: the filters live in the tab, not in a local copy of the data. */}
+                <Tabs
+                    tabs={TABS.map((key) => ({
+                        id: key,
+                        label: tabLabel(key),
+                    }))}
+                    activeTab={tab}
+                    onTabChange={(value) => setTab(value as Tab)}
+                    variant="pill"
+                    equalWidth={false}
+                    syncWithUrl={false}
+                />
                 <div className="flex flex-wrap items-center gap-4">
                     <FloatingLabelSelect
-                        id="session_status"
-                        name="status"
-                        className="min-w-[180px]"
-                        label={t('select.session_status.label')}
-                        value={status}
-                        onChange={(e) => setStatus(e.target.value as SessionListStatus)}
-                    >
-                        <option value="completed">{t('billiard.session_status.completed', 'Completed')}</option>
-                        <option value="active">{t('billiard.session_status.active', 'Active')}</option>
-                        <option value="cancelled">{t('billiard.session_status.cancelled', 'Cancelled')}</option>
-                    </FloatingLabelSelect>
-                    <FloatingLabelSelect
-                        id="payment_status"
-                        name="payment_state"
-                        className="min-w-[180px]"
-                        label={t('select.sessions_payment_status.label')}
-                        value={paymentState}
-                        onChange={(e) => setPaymentState(e.target.value as SessionPaymentState | '')}
+                        id="session_table"
+                        name="table_id"
+                        className="min-w-[220px] max-w-xs"
+                        label={t('select.table.label', { defaultValue: 'Table' })}
+                        value={tableId === '' ? '' : String(tableId)}
+                        onChange={(e) => setTableId(e.target.value ? Number(e.target.value) : '')}
                     >
                         <option value="">{t('common.all', 'All')}</option>
-                        <option value="unpaid">{t('billiard.payment_state.unpaid', 'Unpaid')}</option>
-                        <option value="pending">{t('billiard.payment_state.pending', 'Pending')}</option>
-                        <option value="paid">{t('billiard.payment_state.paid', 'Paid')}</option>
+                        {tables.map((tb) => (
+                            <option key={tb.id} value={tb.id}>
+                                {tb.name}
+                            </option>
+                        ))}
                     </FloatingLabelSelect>
-                    <FloatingLabelInput
-                        id="start_date"
-                        name="start_date"
-                        type="date"
-                        label={t('input.from.label')}
-                        value={startDate}
-                        max={endDate || undefined}
-                        onChange={(e) => setStartDate(e.target.value)}
-                        className="min-w-[180px]"
-                    />
-                    <FloatingLabelInput
-                        id="end_date"
-                        name="end_date"
-                        type="date"
-                        label={t('input.to.label')}
-                        value={endDate}
-                        min={startDate || undefined}
-                        onChange={(e) => setEndDate(e.target.value)}
-                        className="min-w-[180px]"
-                    />
-                    <Button
-                        label={t('btn.apply', { defaultValue: 'Apply' })}
-                        icon={loading ? <Spinner size={18} colorClass="border-white" /> : <IconSearch size={18} />}
-                        iconOnly
-                        onClick={applyFilters}
-                        disabled={loading || invalidDateRange}
-                    />
-                    {invalidDateRange && (
-                        <p className="mt-2 text-sm text-red-500">
-                            {t('common.invalid_date_range', 'End date must be after start date.')}
-                        </p>
+                    {tab === 'history' && (
+                        <div className="flex flex-wrap items-center gap-4">
+                            <FloatingLabelSelect
+                                id="session_status"
+                                name="status"
+                                className="min-w-[180px]"
+                                label={t('select.session_status.label')}
+                                value={status}
+                                onChange={(e) => setStatus(e.target.value as SessionListStatus)}
+                            >
+                                <option value="completed">{t('billiard.session_status.completed', 'Completed')}</option>
+                                <option value="active">{t('billiard.session_status.active', 'Active')}</option>
+                                <option value="cancelled">{t('billiard.session_status.cancelled', 'Cancelled')}</option>
+                            </FloatingLabelSelect>
+                            <FloatingLabelSelect
+                                id="payment_status"
+                                name="payment_state"
+                                className="min-w-[180px]"
+                                label={t('select.sessions_payment_status.label')}
+                                value={paymentState}
+                                onChange={(e) => setPaymentState(e.target.value as SessionPaymentState | '')}
+                            >
+                                <option value="">{t('common.all', 'All')}</option>
+                                <option value="unpaid">{t('billiard.payment_state.unpaid', 'Unpaid')}</option>
+                                <option value="pending">{t('billiard.payment_state.pending', 'Pending')}</option>
+                                <option value="paid">{t('billiard.payment_state.paid', 'Paid')}</option>
+                            </FloatingLabelSelect>
+                            <FloatingLabelInput
+                                id="start_date"
+                                name="start_date"
+                                type="date"
+                                label={t('input.from.label')}
+                                value={startDate}
+                                max={endDate || undefined}
+                                onChange={(e) => setStartDate(e.target.value)}
+                                className="min-w-[180px]"
+                            />
+                            <FloatingLabelInput
+                                id="end_date"
+                                name="end_date"
+                                type="date"
+                                label={t('input.to.label')}
+                                value={endDate}
+                                min={startDate || undefined}
+                                onChange={(e) => setEndDate(e.target.value)}
+                                className="min-w-[180px]"
+                            />
+                            <Button
+                                label={t('btn.apply', { defaultValue: 'Apply' })}
+                                icon={loading ? <Spinner size={18} colorClass="border-white" /> : <IconSearch size={18} />}
+                                iconOnly
+                                onClick={applyFilters}
+                                rounded='lg'
+                                disabled={loading || invalidDateRange}
+                            />
+                            {invalidDateRange && (
+                                <p className="mt-2 text-sm text-red-500">
+                                    {t('common.invalid_date_range', 'End date must be after start date.')}
+                                </p>
+                            )}
+                        </div>
                     )}
                 </div>
-            )}
             </div>
 
-
+            {loading && <Spinner />}
             {/* List */}
             {error && sessions.length === 0 ? (
                 <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
