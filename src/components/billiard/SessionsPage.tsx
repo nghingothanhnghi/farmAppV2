@@ -164,15 +164,7 @@ const SessionsPage: React.FC = () => {
                 subtitle={t('billiard_tables.sessions_history_description')}
                 actions={
                     <>
-                        <Button
-                            label={t('btn.refresh')}
-                            variant="secondary"
-                            icon={<IconRefresh size={16} />}
-                            iconPosition="left"
-                            rounded="lg"
-                            onClick={refresh}
-                            disabled={loading}
-                        />
+
                         <Button
                             label={t('btn.back_to_tables')}
                             variant="secondary"
@@ -196,6 +188,17 @@ const SessionsPage: React.FC = () => {
                     variant="pill"
                     equalWidth={false}
                     syncWithUrl={false}
+                    rightActions={
+                        <Button
+                            label={t('btn.refresh')}
+                            variant="secondary"
+                            icon={<IconRefresh size={16} />}
+                            iconPosition="left"
+                            rounded="lg"
+                            onClick={refresh}
+                            disabled={loading}
+                        />
+                    }
                 />
                 <div className="flex flex-wrap items-center gap-4">
                     <FloatingLabelSelect
