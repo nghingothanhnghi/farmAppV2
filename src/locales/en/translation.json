@@ -178,6 +178,7 @@
         "ignored": "Ignored",
         "open": "Open",
         "closed": "Closed",
+        "cancelled": "Canceled",
         "pricing_rule_actived": "Actived",
         "pricing_rule_inactived": "Inactive"
     },

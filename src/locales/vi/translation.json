@@ -178,6 +178,7 @@
         "ignored": "Đã bỏ qua",
         "open": "Đang mở",
         "closed": "Đã đóng",
+        "cancelled": "Đã hủy",
         "pricing_rule_actived": "Đang hoạt động",
         "pricing_rule_inactived": "Ngừng hoạt động"
     },

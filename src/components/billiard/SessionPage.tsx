@@ -70,7 +70,13 @@ const SessionPage: React.FC = () => {
       icon={<IconArrowLeft size={16} />}
       iconPosition="left"
       rounded="lg"
-      onClick={() => navigate('/billiard')}
+      onClick={() => {
+        if (window.history.length > 1) {
+          navigate(-1);
+        } else {
+          navigate('/billiard');
+        }
+      }}
     />
   );
 
