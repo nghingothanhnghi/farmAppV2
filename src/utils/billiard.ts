@@ -37,6 +37,41 @@ export const formatMoneyString = (
 };
 
 /** Exact decimal addition on strings using BigInt (4 decimal places). */
+/**
+ * Short money for cards and totals: 5.594.784.000 -> "5,59 tỷ ₫" (vi) / "5.59 B ₫" (en).
+ * Below `threshold` (1 million) it returns the full amount. The full value belongs in a tooltip.
+ * Display only: parses to a number, so never use it for sums (use addDecimalStrings).
+ */
+export const formatMoneyCompact = (
+  value: string | number | null | undefined,
+  currency: string = DEFAULT_CURRENCY,
+  lang: string = 'vi',
+  threshold = 1_000_000
+): string => {
+  if (value === null || value === undefined || value === '') return '—';
+  const n = Number(value);
+  if (!Number.isFinite(n) || Math.abs(n) < threshold) return formatMoneyString(value, currency);
+  const vi = lang.toLowerCase().startsWith('vi');
+  if (currency === 'VND') {
+    const abs = Math.abs(n);
+    const billions = abs >= 999.95e6; // 999.96 M reads better as 1 tỷ than "1.000 tr"
+    const num = (n / (billions ? 1e9 : 1e6)).toLocaleString(vi ? 'vi-VN' : 'en-US', {
+      maximumFractionDigits: billions ? 2 : 1,
+    });
+    return `${num} ${billions ? (vi ? 'tỷ' : 'B') : vi ? 'tr' : 'M'} ₫`;
+  }
+  try {
+    return new Intl.NumberFormat(vi ? 'vi-VN' : 'en-US', {
+      style: 'currency',
+      currency,
+      notation: 'compact',
+      maximumFractionDigits: 2,
+    }).format(n);
+  } catch {
+    return formatMoneyString(value, currency);
+  }
+};
+
 export const addDecimalStrings = (values: Array<string | number>): string => {
   const SCALE = 4;
   const base = 10n ** BigInt(SCALE);

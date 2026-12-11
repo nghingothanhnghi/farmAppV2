@@ -2,7 +2,7 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import DataGrid from '../../common/dataGrid/dataGrid';
-import { addDecimalStrings, DEFAULT_CURRENCY, formatDuration, formatMoneyString } from '../../../utils/billiard';
+import { addDecimalStrings, DEFAULT_CURRENCY, formatDuration, formatMoneyCompact, formatMoneyString } from '../../../utils/billiard';
 import type { UsageReport, UsageTotals } from '../../../models/interfaces/Billiard';
 
 interface Props {
@@ -10,8 +10,11 @@ interface Props {
   currency?: string;
 }
 
+  // Money cells keep the EXACT amount: right-aligned, equal-width digits, wide enough to fit.
+const moneyCol = { minWidth: 150, filter: false, cellClass: 'text-right tabular-nums whitespace-nowrap', headerClass: 'ag-right-aligned-header' };
+
 const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { rows } = report;
 
   // Prefer server totals; otherwise sum exactly (decimal strings via BigInt).
@@ -44,35 +47,35 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
         headerName: t("dataGrid.headerName.table_revenue"),
         field: 'table_revenue',
         flex: 1,
-        filter: false,
+        ...moneyCol,
         valueFormatter: (p: { value?: string }) => formatMoneyString(p.value ?? '0', currency),
       },
       {
         headerName: t('dataGrid.headerName.product_revenue'),
         field: 'product_revenue',
         flex: 1,
-        filter: false,
+        ...moneyCol,
         valueFormatter: (p: { value?: string }) => formatMoneyString(p.value ?? '0', currency),
       },
       {
         headerName: t("dataGrid.headerName.discounts"),
         field: 'discount_total',
         flex: 1,
-        filter: false,
+        ...moneyCol,
         valueFormatter: (p: { value?: string }) => `−${formatMoneyString(p.value ?? '0', currency)}`,
       },
       {
         headerName: t("dataGrid.headerName.revenue"),
         field: 'total_revenue',
         flex: 1,
-        filter: false,
+        ...moneyCol,
         valueFormatter: (p: { value?: string }) => formatMoneyString(p.value ?? '0', currency),
       },
       {
         headerName: t("dataGrid.headerName.unPaid"),
         field: 'unpaid_total',
         flex: 1,
-        filter: false,
+        ...moneyCol,
         valueFormatter: (p: { value?: string }) => formatMoneyString(p.value ?? '0', currency),
       },
     ],
@@ -85,7 +88,8 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
     label: string, 
     value: string,
     color: StatColor = 'blue',
-    className = '',  
+    className = '',
+    fullValue?: string, // exact amount, shown on hover when `value` is the short form
   ) => {
 
     const colors: Record<StatColor, string> = {
@@ -110,9 +114,26 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
     return (
       <div className={`min-w-0 rounded-lg border shadow-sm p-4 ${colors[color]} ${className}`}>
         <h3 className="text-xs font-medium text-gray-500 dark:text-gray-400 tracking-wide">{label}</h3>
-        <p className={`break-words text-2xl font-bold ${textColors[color]}`}>{value}</p>
+        <p
+          title={fullValue}
+          className={`whitespace-nowrap text-xl font-bold tabular-nums sm:text-2xl ${textColors[color]}`}
+        >
+          {value}
+        </p>
       </div>
     )
+  };
+
+  // Cards show the short form (5,59 tỷ ₫); the exact amount is the tooltip.
+  const moneyStat = (label: string, amount: string, color: StatColor, className: string, negative: boolean) => {
+    const sign = negative ? '−' : '';
+    return stat(
+      label,
+      `${sign}${formatMoneyCompact(amount, currency, i18n.language)}`,
+      color,
+      className,
+      `${sign}${formatMoneyString(amount, currency)}`,
+    );
   };
 
   return (
@@ -142,35 +163,44 @@ const UsageReportTable: React.FC<Props> = ({ report, currency = DEFAULT_CURRENCY
           'violet'
         )}
 
-        {stat(
+        {moneyStat(
           t("billiard_tables.cards.table_revenue_billiard.label"),
-          formatMoneyString(totals.table_revenue, currency),
-          'emerald'
+          totals.table_revenue,
+          'emerald',
+          '',
+          false,
         )}
 
-        {stat(
+        {moneyStat(
           t("billiard_tables.cards.total_product_revenue_billiard.label"),
-          formatMoneyString(totals.product_revenue, currency),
-          'cyan'
+          totals.product_revenue,
+          'cyan',
+          '',
+          false,
         )}
 
-        {stat(
+        {moneyStat(
           t("billiard_tables.cards.discounts_billiard.label"),
-          `−${formatMoneyString(totals.discount_total, currency)}`,
-          'indigo'
+          totals.discount_total,
+          'indigo',
+          '',
+          true,
         )}
 
-        {stat(
+        {moneyStat(
           t("billiard_tables.cards.total_revenue_billiard.label"),
-          formatMoneyString(totals.total_revenue, currency),
-          'rose'
+          totals.total_revenue,
+          'rose',
+          '',
+          false,
         )}
 
-        {stat(
+        {moneyStat(
           t("billiard_tables.cards.total_unPaid_billiard.label"),
-          formatMoneyString(totals.unpaid_total, currency),
+          totals.unpaid_total,
           'amber',
           'col-span-2',
+          false,
         )}
       </div>
     </div>
