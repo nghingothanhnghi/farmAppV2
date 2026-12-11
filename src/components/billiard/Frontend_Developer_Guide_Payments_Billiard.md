@@ -1,6 +1,6 @@
 # Frontend Developer Guide: Payments & Billiard
 
-Updated Dec 5, 2026 · synchronized with the backend guide (including "What changed since Nov 30") and the Nov 25 roadmap
+Updated Dec 11, 2026 · synchronized with the backend guide (including "What changed since Dec 9") and the Nov 25 roadmap
 
 ## Done / Not yet tracker
 
@@ -12,6 +12,7 @@ Sources: the FastAPI "Frontend Developer Guide: Payments & Billiard" (every "Wha
 
 | Backend change | Mark | Date / note |
 | --- | --- | --- |
+| Sessions list for managers: `GET /sessions` (screen 14): Unpaid, Pending, Paid today and History tabs, counters from `total`, Load more, manager-only | Done | Dec 11 |
 | Stop several tables at once: `POST /sessions/bulk-stop` ("Stop several" on the board, one confirm, one result per table) | Done | Dec 5 |
 | WebSocket `WS /ws/billiard` (one shared socket, grouped refetch, fallback poll) | Done | Nov 30 |
 | Billing review: role-based list and Resolve, Pay lock, badge for everyone | Done | Nov 30 |
@@ -75,6 +76,7 @@ Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc
 | Table board: list, live tiles, start | Steps 3-4 | Done | `TablesPage`, `useTables`, `useActiveTables` |
 | Menu and add item (variant required when present) | Step 5 | Done | `AddItemModal` |
 | Stop session, 409 reloads the bill | Step 6 | Done | `useSession` |
+| Sessions list (manager): tabs Unpaid / Pending / Paid today / History, counters from `total`, Load more, row tap opens the bill, refetch on `session.changed` and every 30 s, `403` hides the screen | Screen 14 | Done (Dec 11) | `SessionsPage`, `SessionsList`, `useSessions` (and `useSessionCount`), `billiardService.getSessions` |
 | Stop several tables: tick running tiles (max 20), confirm once, per-table result with Open bill | Step 6 | Done (Dec 5) | `TablesPage`, `TableCard`, `BulkStopResultModal`, `useTables`, `billiardService.bulkStopSessions` |
 | Pay screen: cash, change, quick amounts, split | Screens 1, 3 | Done | `PayModal` |
 | Pay screen: "Paying to: CLUB A, ****6789" line, or a warning when no bank account is saved | Screen 1, "Backend gaps" | Done (Nov 23) | `PayModal`, `useCurrentBankAccount` |
@@ -112,6 +114,7 @@ Checked against the code on Nov 30, 2026. "Done" means the code exists, and `tsc
 | Bank account errors: `422` keeps the typed fields, `409` account in use, `413` (size also checked in the browser first), `501` hides the upload button | Screen 11, "Error handling" | Done (Nov 23) | `BankAccountPage`, `bankAccountErrorMessage` in `utils/billiard.ts` |
 | `src/api/schema.d.ts` | Set up | Regenerated against the new backend (Nov 30): it now has the bank-account, package, billing-review routes and the new bill fields. The billiard types in `models/interfaces` are still hand-written and match it; moving them to the generated types is optional follow-up | `api/schema.d.ts`, `npm run gen:api` |
 | Test checklist, scenarios 71 to 75 (bulk stop) | Test checklist | **Done** (Dec 5, all passed) | n/a |
+| Sessions list (screen 14): scenarios 76 to 83 below | Test checklist | **Not yet**: needs a dev backend | n/a |
 | Test checklist (49 scenarios, then 50 to 70 below) | Test checklist | **Not yet**: needs a dev backend | n/a |
 
 ### Roadmap check against the regenerated schema (Nov 30)
@@ -138,6 +141,14 @@ The only behaviour gap found was the discount removal above.
 The frontend needs about 30 endpoints to run a billiard table from start to payment: open a table, add drinks, stop the session, take payment, run the cash drawer and review bank transfers. Generate types from the backend's OpenAPI file, and use this guide for the screens and rules the schema cannot tell you.
 
 New to the project? Read "The whole process, start to finish" first. It follows one session from the first tap to the receipt, then the screen-by-screen sections explain each part in detail.
+
+### What changed since Dec 9
+
+| Change | What to do in the frontend |
+| --- | --- |
+| New `GET /sessions` (manager or admin only): a paged list of sessions, filtered by `payment_state`, `status`, `table_id` and a date range. It finds stopped sessions never paid (`?payment_state=unpaid`) or waiting for money (`?payment_state=pending`) | Screen 14. "Unpaid" and "Pending" tabs, a counter from `total`, "Load more" with `offset`, a row tap opens the bill (`GET /sessions/{id}`) on the normal pay screen. Hide the entry from cashiers (a `403` means hide, do not retry) |
+| Each row is a short summary (`SessionListItem`): no items, no payment lines, no `balance_due` | Never pay or total from a row. Open the bill and decide the pay screen from it |
+| The list returns **completed** sessions only by default. `status=active` or `status=cancelled` must be asked for | The Unpaid and Pending tabs send no `status`. For "Running now" keep using `GET /tables/active` |
 
 ### What changed since Nov 30
 
@@ -616,6 +627,20 @@ A package is a fixed price for a number of minutes of table time, with some prod
 - Errors: `409` name already used in this club (inactive packages keep their name), `400` a product is missing or inactive (reload the menu), `422` a bad value, `403` for staff.
 - "Delete" calls `DELETE`, which only deactivates. Old bills are not affected.
 
+### 14. Sessions list (manager)
+
+Backend contract: see the backend guide, screen 14. `GET /sessions` takes `payment_state` (`unpaid`, `pending`, `paid`), `status` (`completed` default, `active`, `cancelled`), `table_id`, `start_date`, `end_date` and `limit` (1 to 200, default 50) / `offset`. It answers `{ results: SessionListItem[], total }`, newest end time first. `start_date` is included, `end_date` is **not** (send next-day midnight), both filter on the **end time** and must carry an offset (`2026-12-10T00:00:00+07:00`). `pending` also covers a card not yet confirmed and a part-paid bill.
+
+How it is built here (checked against the code on Dec 11):
+
+- **Permission.** The page checks `useHasAnyRole(['admin','super_admin','manager'])` and shows a "manager only" notice otherwise; the route is wrapped in `PrivateRoute`; the entry sits in the manager menu of the board. The first `403` sets `forbidden` in the hook and stops loading and polling.
+- **Tabs.** `unpaid` and `pending` send only `payment_state`, with **no date filter** on purpose (an old unpaid bill must still show). `paid_today` sends `payment_state=paid` and `start_date` = start of today in `+07:00`. `history` has the old filters (status, payment state, date range). The tab counters use `useSessionCount` (one `limit=1` call, read `total`), so both counters stay visible on any tab.
+- **Paging.** The hook loads 50, "Load more" raises `offset` by the loaded count until `rows >= total`; ids are merged so a row that moves between pages is not doubled. The grid's own client pager is off (`pagination={false}`).
+- **Refreshing.** A `session.changed` message (grouped 200 ms by `useLiveRefetch`) and a 30 s poll (only while the tab is visible) refetch from `offset 0` for as many rows as are already loaded (up to 200). Rows are never patched. A failed refresh keeps the last rows and shows a warning; an older response never overwrites a newer one.
+- **Row tap.** Opens `/billiard/sessions/{id}`; the pay screen decides from the bill. A row with `needs_billing_review` shows the warning text; Pay stays hidden on its bill until it is resolved (screen 13).
+- **Errors.** `403` hides the screen. `422` (bad value) and others show the message with Retry.
+- **Not built.** The `table_id` filter and a super admin view that shows the club next to `table_name`.
+
 ### 13. Billing review (cashier)
 
 When a controller starts a table with a package the server cannot apply, the session still opens (the game is real) and is flagged. Show it in three places:
@@ -991,6 +1016,27 @@ interface BillSummary {              // inside billing_review_audit
   total_table_fee: Money; total_product_fee: Money; discount: Money; grand_total: Money; free_units: number;
   package: { package_id: number; name: string; price: Money; duration_minutes: number } | null;
 }
+type SessionPaymentState = "unpaid" | "pending" | "paid";
+type SessionListStatus = "completed" | "active" | "cancelled";   // default completed; no "all"
+
+interface SessionListItem {          // GET /sessions row: a summary, never a bill
+  session_id: number;
+  table_id: number;
+  table_name: string;
+  status: SessionListStatus;
+  payment_state: SessionPaymentState;
+  payment_method: BillPaymentMethod | null;   // null until a payment starts
+  end_time: string | null;                    // null while running
+  grand_total: string;
+  needs_billing_review: boolean;
+}
+interface PaginatedSessions { results: SessionListItem[]; total: number }  // total = all matches, not the page
+interface SessionListParams {
+  payment_state?: SessionPaymentState; status?: SessionListStatus; table_id?: number;
+  start_date?: string; end_date?: string;   // ISO with offset; end_date NOT included
+  limit?: number; offset?: number;          // 1 to 200 (50), 0 or more
+}
+
 interface BillingReviewItem {        // GET /sessions/billing-review
   session_id: number; table_id: number; table_name: string; status: string; start_time: ISODate;
   requested_package_id: number | null; reason: string | null; grand_total: Money;
@@ -1326,6 +1372,8 @@ export const api = {
   products:     () => request<Product[]>("GET", "/products"),
   addItem:      (id: number, b: AddItemRequest) => request<AddItemResponse>("POST", `/sessions/${id}/items`, b),
   billingReviews: () => request<BillingReviewItem[]>("GET", "/sessions/billing-review"),
+  sessions: (q: SessionListParams) =>   // managers only, 403 otherwise; leave out empty params
+    request<PaginatedSessions>("GET", `/sessions?${new URLSearchParams(q as Record<string, string>)}`),
   resolveBillingReview: (id: number, b: BillingReviewRequest) => request<Bill>("POST", `/sessions/${id}/billing-review`, b),
 
   bill:  (id: number) => request<Bill>("GET", `/sessions/${id}`),
@@ -1761,3 +1809,11 @@ A table started from the controller with a package the server cannot apply opens
 | 73 | Tick a table, cancel its session as a manager from another browser, then confirm | That row shows `Not stopped` with the server `error`, and the table stays on the board; the other rows are stopped |
 | 74 | Tick 20 tables | The remaining tiles cannot be ticked until one is cleared; the request never has more than 20 ids. Open bill on any row opens its pay screen |
 | 75 | Bulk stop three tables, open one bill, pay it, press Back to tables | The result window reopens with that table marked Paid and the other two still payable; after the last payment the list and the Bills to pay button are gone |
+| 76 | Log in as a cashier and open `/billiard/sessions` | The "manager only" notice shows, no list request succeeds, no retry loop; the menu entry is not shown |
+| 77 | Log in as a manager: open Sessions | "Unpaid (n)" and "Pending (n)" show counters equal to `total` of `?payment_state=unpaid` / `pending`; the Unpaid list has no `status` and no date in its request |
+| 78 | Have more than 50 unpaid sessions and press Load more | The next request has `offset=50`; rows are appended with no duplicates; the footer reads `rows / total`; the button disappears at `rows >= total` |
+| 79 | Pay an unpaid bill from another browser | The row leaves the Unpaid tab within about 1 s (or 30 s without the socket); the counter drops by one |
+| 80 | Tap a row | The bill opens on the pay screen that matches the bill's own `payment_state`; Back returns to the same tab |
+| 81 | "Paid today" tab | The request has `payment_state=paid` and `start_date` = today at `T00:00:00+07:00` |
+| 82 | History tab: pick `status=cancelled`, a date range and press Apply | `end_date` is the day after the chosen end day at `+07:00`; an invalid range blocks Apply |
+| 83 | Stop the backend while the list is open | The last rows stay with a warning, no empty screen; the list recovers on the next poll |

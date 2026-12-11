@@ -90,16 +90,9 @@ export const billiardService = {
   },
 
   // --- Sessions ---
+  /** GET /sessions (manager/admin only: 403 for others). axios drops `undefined` params. */
   async getSessions(params: SessionListParams = {}): Promise<PaginatedSessions> {
-    const res = await apiClient.get('/sessions', {
-      params: {
-        ...params,
-        // Don't send empty filters.
-        ...(params.payment_state ? {} : { payment_state: undefined }),
-        ...(params.status ? {} : { status: undefined }),
-      },
-    });
-
+    const res = await apiClient.get('/sessions', { params });
     return {
       results: res.data?.results ?? [],
       total: res.data?.total ?? 0,

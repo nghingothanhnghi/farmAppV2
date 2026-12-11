@@ -820,6 +820,11 @@
         "pricing_rules_description": "Thiết lập giờ ưu đãi, giá giờ cao điểm, tính phí theo block và mức phí tối thiểu. Mỗi phiên chơi giữ nguyên quy tắc giá được áp dụng khi bắt đầu.",           
         "sessions_history_title": "Lịch sử phiên chơi",
         "sessions_history_description": "Xem lại các phiên chơi, thời gian sử dụng bàn và thông tin thanh toán.",
+        "sessions_tab_unpaid": "Chưa thanh toán",
+        "sessions_tab_pending": "Đang chờ",
+        "sessions_tab_paid_today": "Đã thanh toán hôm nay",
+        "sessions_tab_history": "Lịch sử",
+        "sessions_manager_only": "Chỉ quản lý mới xem được danh sách phiên. Hãy nhờ quản lý tìm hóa đơn chưa thanh toán.",
         "games": {
             "title": "Ván đấu",
             "start_first": "Bắt đầu ván 1",

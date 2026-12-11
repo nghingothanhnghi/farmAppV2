@@ -303,7 +303,7 @@ function App() {
 
             <Route path="/billiard" element={<PrivateRoute><BilliardTablesPage /></PrivateRoute>} />
             
-            <Route path="/billiard/sessions" element={<BilliardSessionsPage />} />
+            <Route path="/billiard/sessions" element={<PrivateRoute><BilliardSessionsPage /></PrivateRoute>} />
             <Route path="/billiard/sessions/:sessionId" element={<PrivateRoute><BilliardSessionPage /></PrivateRoute>} />
             <Route path="/billiard/reports" element={<PrivateRoute><BilliardReportsPage /></PrivateRoute>} />
             <Route path="/billiard/pricing-rules" element={<PrivateRoute><BilliardPricingRulesPage /></PrivateRoute>} />
