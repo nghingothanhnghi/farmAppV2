@@ -6,7 +6,6 @@ import { IconArrowLeft, IconMoodEmpty, IconSearch } from '@tabler/icons-react';
 import Spinner from '../common/Spinner';
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
-import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
 import { FloatingLabelInput } from '../common/Form';
 import { useAlert } from '../../contexts/alertContext';
