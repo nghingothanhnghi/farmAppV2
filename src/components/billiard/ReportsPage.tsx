@@ -99,7 +99,7 @@ const ReportsPage: React.FC = () => {
       </div>
 
       {loading ? (
-        <LinearProgress position="absolute" thickness="h-1" duration={3000} />
+        <Spinner />
       ) : error ? (
         <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center space-y-3">
           <p className="text-sm text-red-700">{error}</p>

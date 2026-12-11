@@ -13,4 +13,5 @@ export const pathTitleMap: RouteTitle[] = [
   { pattern: '/dashboard/products', title: 'Product Management' },
   { pattern: '/dashboard/cms', title: 'post.page_header.title' },
   { pattern: '/billiard', title: 'billiard_tables.billiard_tables_title' },
+  { pattern: '/billiard/sessions', title: 'billiard_tables.sessions_history_title' },
 ];

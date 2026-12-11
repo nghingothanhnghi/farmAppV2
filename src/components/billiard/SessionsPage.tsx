@@ -204,7 +204,7 @@ const SessionsPage: React.FC = () => {
                     <FloatingLabelSelect
                         id="session_table"
                         name="table_id"
-                        className="min-w-[220px] max-w-xs"
+                        className="min-w-[180px]"
                         label={t('select.table.label', { defaultValue: 'Table' })}
                         value={tableId === '' ? '' : String(tableId)}
                         onChange={(e) => setTableId(e.target.value ? Number(e.target.value) : '')}
@@ -217,7 +217,7 @@ const SessionsPage: React.FC = () => {
                         ))}
                     </FloatingLabelSelect>
                     {tab === 'history' && (
-                        <div className="flex flex-wrap items-center gap-4">
+                        <>
                             <FloatingLabelSelect
                                 id="session_status"
                                 name="status"
@@ -276,7 +276,7 @@ const SessionsPage: React.FC = () => {
                                     {t('common.invalid_date_range', 'End date must be after start date.')}
                                 </p>
                             )}
-                        </div>
+                        </>
                     )}
                 </div>
             </div>
