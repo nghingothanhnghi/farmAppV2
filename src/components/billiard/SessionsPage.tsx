@@ -1,7 +1,7 @@
 // src/components/billiard/SessionsPage.tsx
 // Screen 14 (Sessions list, manager). GET /sessions, summaries only: a row never pays or totals,
 // it opens the bill (GET /sessions/{id}) on the normal pay screen.
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { IconArrowLeft, IconRefresh, IconSearch } from '@tabler/icons-react';
@@ -14,9 +14,11 @@ import { FloatingLabelInput, FloatingLabelSelect } from '../common/Form';
 import SessionsList from './components/SessionsList';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
 import { useSessions, useSessionCount } from '../../hooks/useSessions';
+import { billiardService } from '../../services/billiard_service';
 import { dateRangeToIso } from '../../utils/formatters';
 import { toDateParam, daysAgo } from '../../utils/billiard';
 import type {
+  BilliardTable,
   SessionListFilters,
   SessionListStatus,
   SessionPaymentState,
@@ -36,6 +38,24 @@ const SessionsPage: React.FC = () => {
 
   const [tab, setTab] = useState<Tab>('unpaid');
 
+  // Optional "this table only" filter (GET /sessions?table_id=), kept across tabs.
+  const [tables, setTables] = useState<BilliardTable[]>([]);
+  const [tableId, setTableId] = useState<number | ''>('');
+  useEffect(() => {
+    if (!canView) return;
+    let cancelled = false;
+    billiardService
+      .getTables()
+      .then((list) => !cancelled && setTables(list))
+      .catch(() => {
+        /* the filter is optional: the list still works without it */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [canView]);
+  const tableFilter = tableId === '' ? undefined : tableId;
+
   // "History" tab filters (the other tabs have none on purpose: an old unpaid bill must show).
   const [status, setStatus] = useState<SessionListStatus>('completed');
   const [paymentState, setPaymentState] = useState<SessionPaymentState | ''>('');
@@ -51,20 +71,21 @@ const SessionsPage: React.FC = () => {
   const filters = useMemo<SessionListFilters>(() => {
     switch (tab) {
       case 'unpaid':
-        return { payment_state: 'unpaid' };
+        return { payment_state: 'unpaid', table_id: tableFilter };
       case 'pending':
-        return { payment_state: 'pending' };
+        return { payment_state: 'pending', table_id: tableFilter };
       case 'paid_today':
-        return { payment_state: 'paid', start_date: todayStart };
+        return { payment_state: 'paid', start_date: todayStart, table_id: tableFilter };
       default:
         return {
           status,
+          table_id: tableFilter,
           payment_state: paymentState || undefined,
           start_date: dateRangeToIso(applied.startDate),
           end_date: dateRangeToIso(applied.endDate, true),
         };
     }
-  }, [tab, status, paymentState, applied, todayStart]);
+  }, [tab, status, paymentState, applied, todayStart, tableFilter]);
 
   const {
     sessions,
@@ -79,8 +100,8 @@ const SessionsPage: React.FC = () => {
   } = useSessions(filters, canView);
 
   // Counters for the two work-queue tabs, whatever tab is open.
-  const unpaid = useSessionCount({ payment_state: 'unpaid' }, canView && !forbidden);
-  const pending = useSessionCount({ payment_state: 'pending' }, canView && !forbidden);
+  const unpaid = useSessionCount({ payment_state: 'unpaid', table_id: tableFilter }, canView && !forbidden);
+  const pending = useSessionCount({ payment_state: 'pending', table_id: tableFilter }, canView && !forbidden);
 
   const invalidDateRange = Boolean(startDate && endDate && startDate > endDate);
 
@@ -184,6 +205,22 @@ const SessionsPage: React.FC = () => {
           </button>
         ))}
       </div>
+
+      <FloatingLabelSelect
+        id="session_table"
+        name="table_id"
+        className="min-w-[220px] max-w-xs"
+        label={t('select.table.label', { defaultValue: 'Table' })}
+        value={tableId === '' ? '' : String(tableId)}
+        onChange={(e) => setTableId(e.target.value ? Number(e.target.value) : '')}
+      >
+        <option value="">{t('common.all', 'All')}</option>
+        {tables.map((tb) => (
+          <option key={tb.id} value={tb.id}>
+            {tb.name}
+          </option>
+        ))}
+      </FloatingLabelSelect>
 
       {tab === 'history' && (
         <div className="flex flex-wrap items-center gap-4">
