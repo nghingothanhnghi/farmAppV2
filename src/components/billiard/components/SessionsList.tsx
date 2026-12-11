@@ -44,7 +44,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
             ),
         },
         {
-            headerName: t('billiard.table'),
+            headerName: t('dataGrid.headerName.table_name'),
             field: 'table_name',
             flex: 1,
             minWidth: 130,

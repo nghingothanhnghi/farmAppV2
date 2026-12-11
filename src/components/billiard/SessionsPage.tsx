@@ -8,7 +8,6 @@ import { IconArrowLeft, IconRefresh, IconSearch } from '@tabler/icons-react';
 import Spinner from '../common/Spinner';
 import Button from '../common/Button';
 import PageTitle from '../common/PageTitle';
-import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
 import Tabs from '../common/Tabs';
 import { FloatingLabelInput, FloatingLabelSelect } from '../common/Form';
