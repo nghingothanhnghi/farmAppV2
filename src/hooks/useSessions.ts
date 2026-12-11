@@ -140,10 +140,10 @@ export function useSessions(filters: SessionListFilters = {}, enabled = true) {
  * Kept in step with the same live message and poll as the list.
  */
 export function useSessionCount(
-  filters: Pick<SessionListFilters, 'payment_state' | 'status' | 'start_date' | 'end_date'>,
+  filters: Pick<SessionListFilters, 'payment_state' | 'status' | 'table_id' | 'start_date' | 'end_date'>,
   enabled = true,
 ) {
-  const { payment_state, status, start_date, end_date } = filters;
+  const { payment_state, status, table_id, start_date, end_date } = filters;
   const [count, setCount] = useState<number | null>(null);
   const [stopped, setStopped] = useState(false);
   const requestId = useRef(0);
@@ -155,6 +155,7 @@ export function useSessionCount(
       const page = await billiardService.getSessions({
         payment_state,
         status,
+        table_id,
         start_date,
         end_date,
         limit: 1,
@@ -164,7 +165,7 @@ export function useSessionCount(
       if (getStatus(err) === 403 && id === requestId.current) setStopped(true);
       // Other errors: keep the last count, the next poll retries.
     }
-  }, [payment_state, status, start_date, end_date]);
+  }, [payment_state, status, table_id, start_date, end_date]);
 
   useLiveRefetch(refetch, (m) => m.type === 'session.changed', active);
 

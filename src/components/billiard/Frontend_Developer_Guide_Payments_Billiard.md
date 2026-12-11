@@ -641,7 +641,7 @@ How it is built here (checked against the code on Dec 11):
 - **Errors.** `403` hides the screen. `422` (bad value) and others show the message with Retry.
 - **Time zone.** The club day is always Vietnam time (`+07:00`, no daylight saving), whatever the browser's zone is. `utils/clubTime.ts` holds `CLUB_TIME_ZONE`, `clubDate()`, `clubDaysAgo()` and `clubDayStartIso()`; `toDateParam`, `daysAgo` and `dateRangeToIso` use them, so "today", "Paid today" and the date range follow the club day even on a laptop set to another zone. `end_date` is next-day midnight. The "End time" column is shown in club time (`formatClubDateTime`).
 - **Super admin.** `SessionsList` takes `showClub` (true for `super_admin`) and prints "Club · Table" when the row has `club_name`. **The backend does not send a club field today** (see "Backend gaps to track"), so until it does the column shows the table name only.
-- **Not built.** The `table_id` filter.
+- **Table filter.** A "Table" select (all tables by default, loaded once with `GET /tables`) sits above the list on every tab and sends `table_id`; the Unpaid and Pending counters send it too, so counters match the list. If `GET /tables` fails the select stays empty and the list still works.
 
 ### 13. Billing review (cashier)
 
@@ -1820,3 +1820,4 @@ A table started from the controller with a package the server cannot apply opens
 | 81 | "Paid today" tab | The request has `payment_state=paid` and `start_date` = today at `T00:00:00+07:00` |
 | 82 | History tab: pick `status=cancelled`, a date range and press Apply | `end_date` is the day after the chosen end day at `+07:00`; an invalid range blocks Apply |
 | 83 | Stop the backend while the list is open | The last rows stay with a warning, no empty screen; the list recovers on the next poll |
+| 84 | Pick one table in the Table select on the Unpaid tab | Both the list and the Unpaid/Pending counters request `table_id`; only that table's rows show; choosing All removes the param |
