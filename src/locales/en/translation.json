@@ -126,6 +126,7 @@
         "cash_drawer": "Cash Drawer",
         "bank_inbox": "Bank Inbox",
         "bank_account": "Bank Account",
+        "sessions_list": "Sessions List",
         "pay_in": "Pay in",
         "pay_out": "Pay out",
         "billiard_controllers": "Controllers",

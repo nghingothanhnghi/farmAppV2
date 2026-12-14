@@ -126,6 +126,7 @@
         "cash_drawer": "Quản lý ca thu ngân",
         "bank_inbox": "Đối soát chuyển khoản",
         "bank_account": "Tài khoản ngân hàng",
+        "sessions_list": "Lượt chơi",
         "pay_in": "Nộp tiền",
         "pay_out": "Rút tiền",
         "billiard_controllers": "Bộ điều khiển",
@@ -142,7 +143,7 @@
         "remove_discount": "Xóa giảm giá",
         "add_product": "Thêm sản phẩm",
         "reserve_table": "Đặt bàn",
-        "release": "Bỏ giữ bàn",
+        "release": "Bỏ",
         "maintenance": "Bảo trì"
     },
     "badge_status":{
