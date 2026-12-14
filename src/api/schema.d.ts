@@ -159,6 +159,207 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/tenants/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get My Tenant */
+        get: operations["get_my_tenant_tenants_me_get"];
+        /** Rename My Tenant */
+        put: operations["rename_my_tenant_tenants_me_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tenants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tenants */
+        get: operations["list_tenants_tenants_get"];
+        put?: never;
+        /**
+         * Create Tenant
+         * @description Create a tenant and invite its first admin by e-mail.
+         */
+        post: operations["create_tenant_tenants_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tenants/modules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Known Modules
+         * @description Business modules that can be switched on for a tenant.
+         */
+        get: operations["list_known_modules_tenants_modules_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tenants/{tenant_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Tenant */
+        get: operations["get_tenant_tenants__tenant_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Tenant
+         * @description Rename a tenant, suspend/reactivate it, or change its enabled business modules.
+         *     A suspended tenant's members cannot use their tokens.
+         */
+        patch: operations["update_tenant_tenants__tenant_id__patch"];
+        trace?: never;
+    };
+    "/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Invites */
+        get: operations["list_invites_invites_get"];
+        put?: never;
+        /** Create Invite */
+        post: operations["create_invite_invites_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/invites/{invite_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke Invite */
+        delete: operations["revoke_invite_invites__invite_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/invites/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lookup Invite */
+        post: operations["lookup_invite_invites_lookup_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/invites/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Invite */
+        post: operations["accept_invite_invites_accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/members/{user_id}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Assign Role */
+        post: operations["assign_role_members__user_id__roles_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/members/{user_id}/roles/{role_name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Role */
+        delete: operations["remove_role_members__user_id__roles__role_name__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/members/{user_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Set Member Status */
+        patch: operations["set_member_status_members__user_id__status_patch"];
+        trace?: never;
+    };
     "/roles/": {
         parameters: {
             query?: never;
@@ -170,7 +371,7 @@ export interface paths {
         put?: never;
         /**
          * Create Role
-         * @description Create a new role (Admin only)
+         * @description Create a new role (Super Admin only: roles are shared by all tenants)
          */
         post: operations["create_role_roles__post"];
         delete?: never;
@@ -188,9 +389,29 @@ export interface paths {
         };
         /**
          * Get All Roles
-         * @description Get all roles with pagination
+         * @description Get all roles with pagination (tenant members only see the roles a tenant admin may hand out)
          */
         get: operations["get_all_roles_roles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/roles/super-admins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Super Admins
+         * @description Get all users with super admin role (Super Admin only)
+         */
+        get: operations["get_super_admins_roles_super_admins_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -216,7 +437,7 @@ export interface paths {
         post?: never;
         /**
          * Delete Role
-         * @description Delete a role (Admin only)
+         * @description Delete a role (Super Admin only)
          */
         delete: operations["delete_role_roles__role_id__delete"];
         options?: never;
@@ -235,7 +456,7 @@ export interface paths {
         put?: never;
         /**
          * Assign Role To User
-         * @description Assign a role to a user (Admin only)
+         * @description Assign a role to a user of your tenant (Admin); a Super Admin may assign in any tenant
          */
         post: operations["assign_role_to_user_roles_assign_post"];
         delete?: never;
@@ -256,7 +477,7 @@ export interface paths {
         post?: never;
         /**
          * Remove Role From User
-         * @description Remove a role from a user (Admin only)
+         * @description Remove a role from a user of your tenant (Admin); a tenant always keeps at least one admin
          */
         delete: operations["remove_role_from_user_roles_assign__user_id___role_id__delete"];
         options?: never;
@@ -273,7 +494,7 @@ export interface paths {
         };
         /**
          * Get User Roles
-         * @description Get all roles for a specific user
+         * @description Get all roles for a specific user (yourself, or a user of your tenant if you are an admin)
          */
         get: operations["get_user_roles_roles_user__user_id__get"];
         put?: never;
@@ -293,7 +514,7 @@ export interface paths {
         };
         /**
          * Get Users With Role
-         * @description Get all users with a specific role (Admin only)
+         * @description Get the users with a specific role (Admin: your tenant only; Super Admin: all tenants)
          */
         get: operations["get_users_with_role_roles__role_id__users_get"];
         put?: never;
@@ -315,7 +536,7 @@ export interface paths {
         put?: never;
         /**
          * Bulk Assign Roles
-         * @description Bulk assign roles to multiple users (Admin only)
+         * @description Bulk assign roles to multiple users of your tenant (Admin)
          */
         post: operations["bulk_assign_roles_roles_bulk_assign_post"];
         delete?: never;
@@ -335,7 +556,7 @@ export interface paths {
         put?: never;
         /**
          * Bulk Remove Roles
-         * @description Bulk remove roles from multiple users (Admin only)
+         * @description Bulk remove roles from multiple users of your tenant (Admin)
          */
         post: operations["bulk_remove_roles_roles_bulk_remove_post"];
         delete?: never;
@@ -355,7 +576,7 @@ export interface paths {
         put?: never;
         /**
          * Initialize Default Roles
-         * @description Initialize default system roles (Admin only)
+         * @description Initialize default system roles (Super Admin only)
          */
         post: operations["initialize_default_roles_roles_initialize_defaults_post"];
         delete?: never;
@@ -453,26 +674,6 @@ export interface paths {
          * @description Remove super admin role from a user (Super Admin only)
          */
         delete: operations["remove_super_admin_role_roles_remove_super_admin__user_id__delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/roles/super-admins": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get Super Admins
-         * @description Get all users with super admin role (Super Admin only)
-         */
-        get: operations["get_super_admins_roles_super_admins_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -7412,6 +7613,76 @@ export interface components {
             /** Annotated Url */
             annotated_url?: string | null;
         };
+        /** InviteAccept */
+        InviteAccept: {
+            /** Token */
+            token: string;
+            /** Username */
+            username: string;
+            /** Password */
+            password: string;
+            /** First Name */
+            first_name?: string | null;
+            /** Last Name */
+            last_name?: string | null;
+            /** Phone Number */
+            phone_number?: string | null;
+        };
+        /** InviteCreate */
+        InviteCreate: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /**
+             * Role
+             * @default user
+             */
+            role: string;
+            /** Client Id */
+            client_id?: string | null;
+        };
+        /** InviteLookup */
+        InviteLookup: {
+            /** Token */
+            token: string;
+        };
+        /** InviteLookupOut */
+        InviteLookupOut: {
+            /** Email */
+            email: string;
+            /** Tenant Name */
+            tenant_name: string;
+            /** Role */
+            role: string;
+        };
+        /** InviteMessage */
+        InviteMessage: {
+            /** Msg */
+            msg: string;
+        };
+        /** InviteOut */
+        InviteOut: {
+            /** Id */
+            id: number;
+            /** Email */
+            email: string;
+            /** Role Name */
+            role_name: string;
+            /** Status */
+            status: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
         /** IrrigationEfficiencyResponse */
         IrrigationEfficiencyResponse: {
             water_usage: components["schemas"]["WaterUsageBlock"];
@@ -7654,6 +7925,16 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** MemberRoleAssign */
+        MemberRoleAssign: {
+            /** Role */
+            role: string;
+        };
+        /** MemberStatus */
+        MemberStatus: {
+            /** Is Active */
+            is_active: boolean;
         };
         /** MenuCreate */
         MenuCreate: {
@@ -8036,11 +8317,8 @@ export interface components {
         };
         /** PasswordResetConfirm */
         PasswordResetConfirm: {
-            /**
-             * Email
-             * Format: email
-             */
-            email: string;
+            /** Reset Token */
+            reset_token: string;
             /** New Password */
             new_password: string;
         };
@@ -8059,7 +8337,10 @@ export interface components {
              * Format: email
              */
             email: string;
-            /** Code */
+            /**
+             * Code
+             * @description 6-digit code from the email
+             */
             code: string;
         };
         /**
@@ -9788,6 +10069,52 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /**
+         * TenantCreate
+         * @description Platform super admin creates a tenant and invites its first admin.
+         */
+        TenantCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Admin Email
+             * Format: email
+             */
+            admin_email: string;
+            /** Modules */
+            modules?: string[] | null;
+        };
+        /** TenantOut */
+        TenantOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Owner User Id */
+            owner_user_id?: number | null;
+            /** Created At */
+            created_at?: string | null;
+            /** Modules */
+            modules?: string[];
+            /** User Count */
+            user_count?: number | null;
+        };
+        /** TenantPlatformUpdate */
+        TenantPlatformUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Modules */
+            modules?: string[] | null;
+        };
+        /** TenantRename */
+        TenantRename: {
+            /** Name */
+            name: string;
+        };
         /** TicketCountByDrawItem */
         TicketCountByDrawItem: {
             /** Draw Id */
@@ -9899,6 +10226,8 @@ export interface components {
             password: string;
             /** Client Id */
             client_id?: string | null;
+            /** Tenant Name */
+            tenant_name?: string | null;
         };
         /** UserOut */
         UserOut: {
@@ -10497,6 +10826,477 @@ export interface operations {
             };
         };
     };
+    get_my_tenant_tenants_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantOut"];
+                };
+            };
+        };
+    };
+    rename_my_tenant_tenants_me_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TenantRename"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tenants_tenants_get: {
+        parameters: {
+            query?: {
+                skip?: number;
+                limit?: number;
+                search?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_tenant_tenants_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TenantCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_known_modules_tenants_modules_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+        };
+    };
+    get_tenant_tenants__tenant_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_tenant_tenants__tenant_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TenantPlatformUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_invites_invites_get: {
+        parameters: {
+            query?: {
+                pending_only?: boolean;
+                client_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_invite_invites_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteMessage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_invite_invites__invite_id__delete: {
+        parameters: {
+            query?: {
+                client_id?: string | null;
+            };
+            header?: never;
+            path: {
+                invite_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteMessage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lookup_invite_invites_lookup_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteLookup"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteLookupOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_invite_invites_accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteAccept"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteMessage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assign_role_members__user_id__roles_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberRoleAssign"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteMessage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_role_members__user_id__roles__role_name__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+                role_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteMessage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_member_status_members__user_id__status_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberStatus"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteMessage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_role_roles__post: {
         parameters: {
             query?: never;
@@ -10559,6 +11359,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_super_admins_roles_super_admins_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserWithRoles"][];
                 };
             };
         };
@@ -11002,26 +11822,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    get_super_admins_roles_super_admins_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserWithRoles"][];
                 };
             };
         };
