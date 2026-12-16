@@ -1,5 +1,6 @@
 // src/models/interfaces/User.ts
 import type { Role } from "./Role";
+import type { components } from "../../api/schema";
 export interface User {
     id: number;
     username: string;
@@ -14,6 +15,9 @@ export interface User {
     client_id?: string; 
     // Add any other fields returned by your backend for the user
 }
+
+/** A user as listed by GET /users: the legacy `User` plus the account status from the generated schema. */
+export type UserWithStatus = User & Pick<components['schemas']['UserWithRoles'], 'is_active'>;
 
 export interface AuthResponse {
     jwt: string;

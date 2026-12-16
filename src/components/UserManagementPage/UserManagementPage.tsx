@@ -5,7 +5,7 @@ import { getAllUsers, deleteUser } from '../../services/userService';
 import { useAlert } from '../../contexts/alertContext';
 import { toggleRoleActive, getAllRoles } from '../../services/roleService';
 import { grantMemberRole, removeMemberRole, setMemberActive } from '../../services/memberService';
-import type { User } from '../../models/interfaces/User';
+import type { UserWithStatus } from '../../models/interfaces/User';
 import type { Role } from '../../models/interfaces/Role';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
 import { useAuth } from '../../contexts/authContext';
@@ -30,9 +30,7 @@ import InvitationsPanel from './components/InvitationsPanel';
 import UserPermissionList from './components/UserPermissionList';
 import { IconMinus, IconAlertCircle, IconUserPlus, IconUserOff, IconUserCheck } from '@tabler/icons-react';
 
-// `UserWithRoles` in schema.d.ts has no `is_active` yet. Read it when the backend sends it (regenerate with
-// `npm run gen:api`); until then `undefined` means "unknown" and both status actions stay available.
-type UserRow = User & { is_active?: boolean | null };
+type UserRow = UserWithStatus; // GET /users row; `is_active` comes from the generated schema
 
 type ConfirmMode = 'role' | 'delete' | 'deactivate';
 
@@ -234,12 +232,12 @@ const UserManagementPage: React.FC = () => {
       resizable: false,
       filter: false,
       cellRenderer: ({ data }: { data?: UserRow }) =>
-        data?.is_active === undefined || data?.is_active === null ? null : (
+        data ? (
           <Badge
             label={data.is_active ? t('tenant.status.active') : t('tenant.status.inactive')}
             variant={data.is_active ? 'success' : 'gray'}
           />
-        ),
+        ) : null,
     },
     {
       headerName: 'Roles',
@@ -356,7 +354,7 @@ const UserManagementPage: React.FC = () => {
               }}
               disableDelete={!isRoles || isSelf}
             />
-            {data.is_active !== false && (
+            {data.is_active && (
               <Button
                 label={t('tenant.users.deactivate')}
                 icon={<IconUserOff size={16} stroke={1.5} />}
@@ -373,7 +371,7 @@ const UserManagementPage: React.FC = () => {
                 }}
               />
             )}
-            {data.is_active !== true && (
+            {!data.is_active && (
               <Button
                 label={t('tenant.users.reactivate')}
                 icon={<IconUserCheck size={16} stroke={1.5} />}

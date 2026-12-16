@@ -1,6 +1,6 @@
 // src/services/userService.ts
 import apiClient from '../api/client';
-import type { User } from '../models/interfaces/User';
+import type { User, UserWithStatus } from '../models/interfaces/User';
 import type { components } from '../api/schema';
 
 // From the generated schema. Public sign-up must send `tenant_name`: the signer becomes that tenant's admin.
@@ -33,7 +33,7 @@ export async function getUserById(userId: number): Promise<User> {
   return response.data;
 }
 
-export async function getAllUsers(): Promise<User[]> {
+export async function getAllUsers(): Promise<UserWithStatus[]> {
   const response = await apiClient.get('/users');
   return response.data;
 }
