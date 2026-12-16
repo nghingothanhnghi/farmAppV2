@@ -139,6 +139,7 @@
         "add_payment_line": "Add Line",
         "cancel_session": "Cancel Session",
         "keep_session": "Keep Session",
+        "deactive": "Deactivate",
         "discount_session": "Discount",
         "save_discount": "Save Discount",
         "remove_discount": "Remove Discount",
