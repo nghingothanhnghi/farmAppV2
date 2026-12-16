@@ -10,9 +10,9 @@
         "contact": "Liên hệ",
         "features": "Điểm nổi bật",
         "setup": "Cài đặt dễ dàng",
-        "portal":{
+        "portal": {
             "hydro_system": {
-                "hydro_system_label":"Hệ thống trồng trọt",
+                "hydro_system_label": "Hệ thống trồng trọt",
                 "dashboard": "Quản lý nông trại",
                 "devices": "Thiết bị",
                 "actuators": "Bộ chấp hành",
@@ -20,31 +20,31 @@
                 "batches": "Vụ trồng"
             },
             "cms": {
-                "cms_label":"Quản lý nội dung",
-                "posts":"Bài viết",
-                "categories":"Danh mục",
+                "cms_label": "Quản lý nội dung",
+                "posts": "Bài viết",
+                "categories": "Danh mục",
                 "tags": "Thẻ",
                 "media": "Phương tiện",
                 "menus": "Menu"
             },
             "billiard": {
-                "billiard_label":"Quản lý Bida",
-                "bank_inbox":"Đối soát chuyển khoản",
-                "bank_account":"Tài khoản ngân hàng",
-                "tables":"Bàn Bida",
-                "reports":"Báo cáo",
-                "pricing_rules":"Quy tắc tính giá",
-                "packages":"Gói chơi",
-                "shifts":"Ca thu ngân",
+                "billiard_label": "Quản lý Bida",
+                "bank_inbox": "Đối soát chuyển khoản",
+                "bank_account": "Tài khoản ngân hàng",
+                "tables": "Bàn Bida",
+                "reports": "Báo cáo",
+                "pricing_rules": "Quy tắc tính giá",
+                "packages": "Gói chơi",
+                "shifts": "Ca thu ngân",
                 "controllers": "Bộ điều khiển"
             }
         }
-      },
-    "btn":{
+    },
+    "btn": {
         "save_changes": "Lưu thay đổi",
         "reset": "Đặt lại",
         "verify_code": "Xác nhận mã",
-        "resend_code": "Gửi lại mã",        
+        "resend_code": "Gửi lại mã",
         "add_to_cart": "Thêm vào giỏ",
         "buy_now": "Mua ngay",
         "clear_all": "Xóa tất cả",
@@ -106,13 +106,13 @@
         "open_session": "Mở lượt chơi",
         "stop_session": "Kết thúc",
         "open_shift": "Mở ca",
-        "close_shift": "Đóng ca",        
+        "close_shift": "Đóng ca",
         "print": "In",
         "print_preview_bill": "In hóa đơn",
         "print_receipt": "In biên lai",
         "pay": "Thanh toán",
         "confirming": "Đang xác nhận...",
-        "processing": "Đang xử lý...",        
+        "processing": "Đang xử lý...",
         "pricing_rules": "Quy tắc tính giá",
         "controllers": "Thiết bị điều khiển",
         "deleting": "Đang xóa...",
@@ -148,14 +148,14 @@
         "release": "Bỏ",
         "maintenance": "Bảo trì"
     },
-    "badge_status":{
+    "badge_status": {
         "inStock": "Còn hàng",
         "outStock": "Liên hệ",
         "lowStock": "Sắp hết",
         "on": "Bật",
-        "off": "Tắt", 
-        "up": "Lên", 
-        "down": "Xuống", 
+        "off": "Tắt",
+        "up": "Lên",
+        "down": "Xuống",
         "stop": "Dừng",
         "auto": "Tự động",
         "manual": "Thủ công",
@@ -185,14 +185,14 @@
         "pricing_rule_actived": "Đang hoạt động",
         "pricing_rule_inactived": "Ngừng hoạt động"
     },
-    "loading_state":{
+    "loading_state": {
         "message_01": "Đang tải hình ảnh"
     },
-    "select":{
+    "select": {
         "actuators_filter": {
             "all": "Tất cả"
-        },        
-        "category":{
+        },
+        "category": {
             "label": "Danh mục",
             "placeholder": "Chọn danh mục...",
             "options": {
@@ -200,11 +200,11 @@
                 "organic_food": "Thực phẩm hữu cơ"
             }
         },
-        "brand":{
+        "brand": {
             "label": "Nhãn hiệu",
             "placeholder": "Chọn nhãn hiệu..."
         },
-        "priceRange":{
+        "priceRange": {
             "label": "Mức giá",
             "placeholder": "Chọn mức giá...",
             "options": {
@@ -213,7 +213,7 @@
                 "lowest_price": "Giá thấp nhất"
             }
         },
-        "theme":{
+        "theme": {
             "label": "Giao diện",
             "placeholder": "Chọn giao diện...",
             "options": {
@@ -222,62 +222,62 @@
                 "dark": "Tối"
             },
             "message": "Chọn giao diện hiển thị."
-        },         
-        "country":{
+        },
+        "country": {
             "label": "Quốc gia",
             "placeholder": "Chọn quốc gia..."
         },
-        "city":{
+        "city": {
             "label": "Thành phố/Tỉnh",
             "placeholder": "Chọn Thành phố/Tỉnh..."
         },
-        "dist":{
+        "dist": {
             "label": "Quận/Huyện",
             "placeholder": "Chọn quận/huyện..."
         },
-        "ward":{
+        "ward": {
             "label": "Phường/Xã",
             "placeholder": "chọn phường/xã..."
         },
-        "select_products_billiard":{
+        "select_products_billiard": {
             "label": "Gọi món thêm",
             "placeholder": "Chọn đồ uống/đồ ăn"
         },
-        "actuator_type":{
+        "actuator_type": {
             "label": "Loai",
-            "placeholder": "Chon loai"            
+            "placeholder": "Chon loai"
         },
-        "billing_type":{
+        "billing_type": {
             "label": "Type",
-            "placeholder": "Select type"             
+            "placeholder": "Select type"
         },
-        "applies_to":{
+        "applies_to": {
             "label": "Applies to",
-            "placeholder": ""   
+            "placeholder": ""
         },
-        "session_status":{
+        "session_status": {
             "label": "Trạng thái phiên chơi",
-            "placeholder": ""             
-        },        
-        "sessions_payment_status":{
+            "placeholder": ""
+        },
+        "sessions_payment_status": {
             "label": "Trạng thái thanh toán",
-            "placeholder": ""             
-        }              
+            "placeholder": ""
+        }
     },
-    "input":{
-        "stage_name":{
+    "input": {
+        "stage_name": {
             "label": "Tên giai đoạn",
             "placeholder": "Ex: Gieo hạt và Ươm cây con, Cấy cây con,...."
         },
-        "plant_name":{
+        "plant_name": {
             "label": "Tên cây",
             "placeholder": "Vd: Cà chua, cải thìa,...."
-        },   
-        "plan_name":{
+        },
+        "plan_name": {
             "label": "Tên kế hoạch canh tác",
             "placeholder": "Vd: Xà lách — Vụ mùa 2026"
-        },        
-        "sensor_key":{
+        },
+        "sensor_key": {
             "label": "Mã cảm biến (Tùy chọn)",
             "placeholder": "Vd: temperature, moisture, ec, water_level, etc...."
         },
@@ -335,97 +335,97 @@
             "label": "Điều khiển thiết bị khi trời mưa",
             "placeholder": "",
             "helper": "Khi phát hiện có mưa, hệ thống sẽ áp dụng quy tắc cho từng loại thiết bị: chọn **Tắt** để buộc thiết bị ngừng hoạt động khi trời mưa (ví dụ: tắt máy bơm để tránh nước tràn bể), chọn **Bật** để buộc thiết bị hoạt động (ví dụ: mở van thoát nước), hoặc **Bỏ qua** để thiết bị tiếp tục chạy theo lịch hoặc chế độ tự động bình thường, không bị ảnh hưởng bởi mưa. Các quy tắc này được áp dụng ngay khi phát hiện có mưa, không cần chờ đạt **Ngưỡng mưa lớn** ở trên. Ngưỡng này chỉ dùng để xác định mức độ nghiêm trọng của cảnh báo."
-        },                    
-        "search_purchase_order":{
+        },
+        "search_purchase_order": {
             "label": "Tìm bằng mã đơn hàng",
             "placeholder": "Nhập mã đơn hàng..."
         },
-        "fullName":{
+        "fullName": {
             "label": "Tên đầy đủ",
             "placeholder": ""
         },
-        "firstName":{
+        "firstName": {
             "label": "Tên",
             "placeholder": ""
         },
-        "lastName":{
+        "lastName": {
             "label": "Họ",
             "placeholder": ""
         },
-        "email":{
+        "email": {
             "label": "Email liên hệ",
             "placeholder": "abc@gmail.com",
             "helper_email_reset_new_password_verify": "Nhập địa chỉ email của bạn để nhận mã xác thực gồm 6 chữ số. Vui lòng sử dụng đúng địa chỉ email bạn đã đăng ký tài khoản."
         },
-        "phone":{
+        "phone": {
             "label": "Số di động",
             "placeholder": ""
         },
-        "title":{
+        "title": {
             "label": "Tiêu đề",
             "placeholder": ""
         },
-        "message":{
+        "message": {
             "label": "Nội dung",
             "placeholder": ""
         },
-        "address":{
+        "address": {
             "label": "Địa chỉ",
             "placeholder": ""
         },
-        "postalCode":{
+        "postalCode": {
             "label": "Mã bưu chính",
             "placeholder": "XXX-XX"
         },
-        "username":{
+        "username": {
             "label": "Tên đăng nhập",
-            "placeholder": "Nhập tên đăng nhập của bạn"  
+            "placeholder": "Nhập tên đăng nhập của bạn"
         },
-        "password":{
+        "password": {
             "label": "Mật khẩu",
-            "placeholder": "Nhập mật khẩu của bạn"  
+            "placeholder": "Nhập mật khẩu của bạn"
         },
-        "new_password":{
+        "new_password": {
             "label": "Mật khẩu mới",
             "placeholder": "Nhập mật khẩu mới",
             "helper": "Để bảo vệ tài khoản, vui lòng tạo mật khẩu mới. Mật khẩu cần có ít nhất 8 ký tự, bao gồm chữ cái, chữ số và ký tự đặc biệt."
-        },        
-        "searchByName":{
+        },
+        "searchByName": {
             "label": "Tìm theo tên",
             "placeholder": "Nhập tên sản phẩm..."
         },
-        "payment_method":{
+        "payment_method": {
             "label": "Thanh toán bằng",
             "placeholder": ""
         },
-        "card_number":{
+        "card_number": {
             "label": "Số thẻ",
             "placeholder": ""
         },
-        "expired_date":{
+        "expired_date": {
             "label": "Expiration Date",
             "placeholder": ""
         },
-        "cvv_length":{
+        "cvv_length": {
             "label": "CVV",
             "placeholder": ""
         },
-        "start_time":{
+        "start_time": {
             "label": "Thời gian bắt đầu",
             "placeholder": ""
         },
-        "end_time":{
+        "end_time": {
             "label": "Thời gian kết thúc",
             "placeholder": ""
         },
-        "repeat_days":{
+        "repeat_days": {
             "label": "Lặp lại vào các ngày",
             "placeholder": "đã chọn"
         },
         "dayStart": {
             "label": "Ngày bắt đầu",
             "placeholder": ""
-        },        
+        },
         "dayEnd": {
             "label": "Ngày kết thúc",
             "placeholder": ""
@@ -434,89 +434,89 @@
             "label": "Số lượng",
             "placeholder": ""
         },
-        "hourly_rate":{
+        "hourly_rate": {
             "label": "Giá mỗi giờ (VND)",
-            "placeholder":""
+            "placeholder": ""
         },
-        "table_name":{
+        "table_name": {
             "label": "Tên bàn",
-            "placeholder":""
+            "placeholder": ""
         },
-        "from":{
+        "from": {
             "label": "Từ",
-            "placeholder":""
+            "placeholder": ""
         },
-        "to":{
+        "to": {
             "label": "Đến",
-            "placeholder":""
+            "placeholder": ""
         },
-        "handed_over_optional":{
+        "handed_over_optional": {
             "label": "Khách đưa (không bắt buộc)",
-            "placeholder":"Nhập số tiền khách đưa"
-        },        
-        "amount_handed_over":{
+            "placeholder": "Nhập số tiền khách đưa"
+        },
+        "amount_handed_over": {
             "label": "Số tiền khách đưa",
-            "placeholder":"Nhập số tiền khách đưa"
+            "placeholder": "Nhập số tiền khách đưa"
         },
-        "amount":{
+        "amount": {
             "label": "Số tiền",
-            "placeholder":"Nhập số tiền giao dịch"
+            "placeholder": "Nhập số tiền giao dịch"
         },
-        "reason_min_length":{
+        "reason_min_length": {
             "label": "Lý do (ít nhất 3 ký tự)",
-            "placeholder":"Nhập ghi chú chi tiết..."
-        },      
-        "counted_cash":{
+            "placeholder": "Nhập ghi chú chi tiết..."
+        },
+        "counted_cash": {
             "label": "Tiền mặt thực đếm",
-            "placeholder":"Nhập tổng số tiền mặt đã kiểm đếm"
+            "placeholder": "Nhập tổng số tiền mặt đã kiểm đếm"
         },
-        "note_optional":{
+        "note_optional": {
             "label": "Ghi chú (không bắt buộc)",
-            "placeholder":"Nhập ghi chú..."
+            "placeholder": "Nhập ghi chú..."
         },
-        "opening_float":{
+        "opening_float": {
             "label": "Tiền vốn đầu ca (nhập 0 nếu không có)",
-            "placeholder":"Nhập số tiền mặt ban đầu"
-        },             
-        "change_due":{
-            "label": "Tiền thối lại",
-            "placeholder":""
+            "placeholder": "Nhập số tiền mặt ban đầu"
         },
-        "note_cancel_active_session":{
+        "change_due": {
+            "label": "Tiền thối lại",
+            "placeholder": ""
+        },
+        "note_cancel_active_session": {
             "label": "Nhập lý do (tối thiểu 3 ký tự)",
             "placeholder": "Nhập lý do..."
-        },        
-        "reset_password":{
-            "label": "Đặt lại mật khẩu",
-            "placeholder":""
         },
-        "digit_code":{
+        "reset_password": {
             "label": "Đặt lại mật khẩu",
-            "placeholder":"",
+            "placeholder": ""
+        },
+        "digit_code": {
+            "label": "Đặt lại mật khẩu",
+            "placeholder": "",
             "helper": "Vui lòng nhập mã xác thực gồm 6 chữ số mà chúng tôi đã gửi đến email của bạn. Chỉ được nhập chữ số.",
             "helper_expired_code": "Mã xác thực sẽ hết hạn sau",
             "helper_dont_received_code": "Bạn chưa nhận được mã?"
         }
     },
-    "toggle":{
+    "toggle": {
         "actuator_linked": {
             "label": "Trực tuyến"
         },
         "actuator_unlinked": {
             "label": "Ngoại tuyến"
         },
-        "actuator_isActive":{
+        "actuator_isActive": {
             "label": "Kích hoạt",
             "description": "Cho phép điều khiển và tự động hóa"
         },
-        "actuator_defaultState":{
+        "actuator_defaultState": {
             "label": "Bật khi khởi động",
             "description": "Thiết bị sẽ bật khi khởi động"
         },
-        "mode":{
+        "mode": {
             "label": "Chế độ"
-        },        
-        "interval_mode":{
+        },
+        "interval_mode": {
             "label": "Theo chu kỳ"
         },
         "time_range_mode": {
@@ -537,7 +537,7 @@
         "sensor_off": "Cảm biến ngoại tuyến"
     },
     "dataGrid": {
-        "headerName":{
+        "headerName": {
             "purchaseOrder": "Mã đơn",
             "items": "Sản phẩm",
             "subTotal": "Tổng tiền hàng",
@@ -548,7 +548,7 @@
             "actions": "Thao tác",
             "status": "Trạng thái",
             "stage_name": "Tên giai đoạn",
-            "plant_name":"Tên cây",
+            "plant_name": "Tên cây",
             "plan_name": "Tên kế hoạch canh tác",
             "used_by": "Đang dùng bởi",
             "description": "Miêu tả",
@@ -571,7 +571,7 @@
             "applies_to": "Áp dụng cho",
             "priority": "Độ ưu tiên"
         },
-        "bodyName":{
+        "bodyName": {
             "no_matching_results": "Không có kết quả phù hợp"
         },
         "fallback": {
@@ -582,8 +582,8 @@
         },
         "progress": {
             "days": "{{count}} ngày"
-        },        
-        "pagination":{
+        },
+        "pagination": {
             "to": "đến",
             "of": "của",
             "page": "trang",
@@ -596,7 +596,7 @@
             "rowPerPage": "Hiển thị {{count}} dòng trên mỗi trang"
         }
     },
-    "paging":{
+    "paging": {
         "showing": "Xem",
         "pageSize": "Xem",
         "to": "đến",
@@ -615,7 +615,7 @@
         "tphcm": "TPHCM",
         "hanoi": "Hà Nội"
     },
-    "page_title":{
+    "page_title": {
         "home": "Tranh chủ",
         "store": "Cửa hàng",
         "product": "Sản phẩm",
@@ -628,7 +628,7 @@
         "login": "Đăng nhập để tiếp tục",
         "reset_password": "Đặt lại mật khẩu"
     },
-    "section_title":{
+    "section_title": {
         "view_by_another_auth": "hoặc đăng nhập bằng",
         "view_by_info": "Thông tin",
         "view_by_go-to": "Đi đến?",
@@ -661,7 +661,7 @@
         },
         "view_by_featured_post": "Bài viết về xe hơi, đồ chơi xe",
         "view_by_filter": "Xem theo?",
-        "view_by-review_summary":{
+        "view_by-review_summary": {
             "customer_reviews": "Khách hàng đã đánh giá",
             "outOf": "/",
             "global_ratings": "Xếp hạng",
@@ -670,28 +670,28 @@
             "count_plural": "{{count}} lượt đánh giá",
             "noRating": "Hãy là người đầu tiên đánh giá"
         },
-        "view_by-add_review":{
+        "view_by-add_review": {
             "user_review": "Đánh giá?",
             "voted_star": "Bình chọn của bạn",
             "global_ratings": "Xếp hạng",
             "placeholder_message": "Viết đánh giá của bạn về sản phẩm..."
         },
-        "view_by_reviews_list":{
+        "view_by_reviews_list": {
             "review_title": "Bình luận",
             "reviewed_by": "Góp ý từ {{name}}",
             "review_helpful": "Bạn thấy hữu ích chứ?",
             "review_verified": "Đã xác minh"
         },
-        "view_by_accept_payment":{
+        "view_by_accept_payment": {
             "accenpt_payment_title": "Chấp nhận thanh toán"
         },
-        "view_by_user_shipping_info":{
+        "view_by_user_shipping_info": {
             "title": "Người nhận hàng"
         },
-        "view_by_user_payment_info":{
+        "view_by_user_payment_info": {
             "title": "Thông tin thanh toán"
         },
-        "view_by_user_order_confirmation":{
+        "view_by_user_order_confirmation": {
             "title": "Xác nhận đơn hàng"
         }
     },
@@ -702,7 +702,7 @@
         "title_list": "Devices",
         "label": "Thiết bị"
     },
-    "actuator":{
+    "actuator": {
         "title_list": "Thiết bị điều khiển",
         "actuator_types": {
             "pump": "Bơm",
@@ -720,12 +720,12 @@
         "recipe_summary": {
             "interval": "Bật {{on}} phút · Nghỉ {{off}} phút",
             "schedule": "{{start}} – {{end}}"
-        }                    
+        }
     },
-    "products":{
+    "products": {
         "page_title": "Quản lý Sản phẩm",
         "sub_title": "Quản lý danh mục sản phẩm của bạn bằng cách thêm, chỉnh sửa và duy trì thông tin sản phẩm ở một nơi, với giao diện tinh gọn để quản lý sản phẩm hiệu quả."
-    },    
+    },
     "hydro_system": {
         "page_title": "Nông Trại Thu Nhỏ",
         "sub_title": "Giám sát và tưới tiêu tự động cho khu vườn nhỏ của bạn.",
@@ -791,25 +791,25 @@
             "growth_prediction": {
                 "label": "Dự báo tăng trưởng",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "No growth prediction detected."          
+                "noData": "No growth prediction detected."
             },
             "health_growth": {
                 "label": "Sức khỏe & Sự phát triển",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "No health & growth detected."          
+                "noData": "No health & growth detected."
             },
             "anomalies": {
                 "label": "Các điểm bất thường",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "Không phát hiện các điểm bất thường."          
+                "noData": "Không phát hiện các điểm bất thường."
             },
             "recommendations": {
                 "label": "Các khuyến nghị",
                 "description": "Start/stop/restart the automation scheduler for this device",
-                "noData": "No recommendations detected."          
-            }                    
-        },        
-        "stages":{
+                "noData": "No recommendations detected."
+            }
+        },
+        "stages": {
             "stages_title": "giai đoạn phát triển",
             "stage_title": "Giai đoạn",
             "stage_info_step": "Thông tin giai đoạn",
@@ -818,14 +818,14 @@
         }
     },
     "billiard_tables": {
-        "billiard_tables_title":"Bàn Bida",
+        "billiard_tables_title": "Bàn Bida",
         "billiard_tables_description": "Mở bàn, theo dõi thời gian chơi và thêm đồ uống hoặc đồ ăn vào hóa đơn",
         "table_usage_report_title": "Báo cáo sử dụng bàn",
         "table_usage_report_description": "Số lượt chơi, thời gian và doanh thu theo từng bàn.",
         "pricing_rules_title": "Quy tắc tính giá",
         "packages_title": "Gói chơi",
         "packages_description": "Giá trọn gói cho một khoảng thời gian chơi, kèm một số sản phẩm tặng miễn phí. Thời gian vượt gói được tính theo quy tắc giá thông thường.",
-        "pricing_rules_description": "Thiết lập giờ ưu đãi, giá giờ cao điểm, tính phí theo block và mức phí tối thiểu. Mỗi phiên chơi giữ nguyên quy tắc giá được áp dụng khi bắt đầu.",           
+        "pricing_rules_description": "Thiết lập giờ ưu đãi, giá giờ cao điểm, tính phí theo block và mức phí tối thiểu. Mỗi phiên chơi giữ nguyên quy tắc giá được áp dụng khi bắt đầu.",
         "sessions_history_title": "Lịch sử phiên chơi",
         "sessions_history_description": "Xem lại các phiên chơi, thời gian sử dụng bàn và thông tin thanh toán.",
         "sessions_tab_unpaid": "Chưa thanh toán",
@@ -875,8 +875,8 @@
             "title": "Trạng thái bộ điều khiển",
             "description": "Theo dõi trạng thái các bộ điều khiển bàn bida và cập nhật điểm số. Dữ liệu tự động làm mới mỗi 30 giây.",
             "noData": "Không tìm thấy bộ điều khiển nào."
-        },        
-        "billing":{
+        },
+        "billing": {
             "pricing": "Thiết lập giá",
             "rate": "Đơn giá",
             "rule": "Cách tính giá",
@@ -901,25 +901,25 @@
             "paidBy": "Thanh toán bằng",
             "thankYou": "Cảm ơn quý khách!",
             "checkBillBeforePaying": "Vui lòng kiểm tra hóa đơn trước khi thanh toán."
-        },        
+        },
         "cards": {
             "session_billiard": {
                 "label": "Lượt chơi",
                 "table": "Bàn"
             },
-            "times_played_billiard":{
+            "times_played_billiard": {
                 "label": "Tổng lượt chơi"
             },
-            "total_time_billiard":{
+            "total_time_billiard": {
                 "label": "Tổng thời gian chơi"
             },
-            "total_revenue_billiard":{
+            "total_revenue_billiard": {
                 "label": "Tổng doanh thu"
             },
-            "total_unPaid_billiard":{
+            "total_unPaid_billiard": {
                 "label": "Chưa thanh toán"
             },
-            "total_product_revenue_billiard":{
+            "total_product_revenue_billiard": {
                 "label": "Doanh thu Nước/Đồ ăn"
             },
             "table_revenue_billiard": {
@@ -932,13 +932,13 @@
             "fee_table": "Tiền bàn",
             "fee_product": "Món gọi thêm",
             "fee_total": "Tổng cộng",
-            "items_content":{
+            "items_content": {
                 "noData": "Chưa có món gọi thêm."
             },
             "package": "Gói",
             "discount": "Giảm giá",
             "overtime": "Quá giờ",
-            "remaining":"Còn",
+            "remaining": "Còn",
             "elapsed_time": "Thời gian đã chơi"
         },
         "modals": {
@@ -946,27 +946,27 @@
                 "title": "Thêm món",
                 "description": "Thêm đồ uống hoặc đồ ăn vào hóa đơn cho bàn này."
             },
-            "void":{
+            "void": {
                 "title": "Hủy thanh toán {{amount}}",
                 "description": "Hóa đơn sẽ được mở lại và có thể thanh toán lại. Vui lòng nhập lý do để lưu vào lịch sử."
-            }, 
-            "pay":{
+            },
+            "pay": {
                 "title": "Thanh toán {{amount}}",
                 "description": ""
-            },                        
+            },
             "table": {
                 "title": "Bàn mới",
                 "description": ""
             },
-            "confirm":{
-                "stop_session":{
+            "confirm": {
+                "stop_session": {
                     "message": "Kết thúc lượt chơi? Thời gian chơi sẽ dừng và hóa đơn sẽ được chốt. Bạn không thể tiếp tục lượt chơi này sau khi xác nhận."
                 },
-                "delete_price_rule":{
+                "delete_price_rule": {
                     "message": "Bạn có chắc chắn muốn xóa quy tắc \"{{name}}\"? Các hóa đơn đang diễn ra hoặc đã hoàn tất sẽ không bị ảnh hưởng, nhưng các phiên chơi mới sẽ không còn áp dụng quy tắc này."
                 }
             },
-            "print":{
+            "print": {
                 "preview": "Xem trước khi in"
             },
             "close_shift": {
@@ -984,12 +984,12 @@
                     "choice_discount_message": "Vui lòng nhập số tiền giảm hoặc phần trăm giảm (chỉ chọn một). Cần nhập lý do khi áp dụng giảm giá. Để xóa giảm giá, nhập số tiền là 0."
                 }
             },
-            "cancel_active_session":{
+            "cancel_active_session": {
                 "title": "Hủy phiên chơi",
                 "description": "Bàn sẽ được giải phóng và hóa đơn được đưa về 0. Vui lòng nhập lý do hủy."
-            }                               
+            }
         },
-        "start":{
+        "start": {
             "open": "Chơi tự do",
             "open_note": "Không giới hạn thời gian. Hóa đơn sẽ theo dõi thời gian chơi thực tế.",
             "timed": "Chơi theo giờ",
@@ -998,7 +998,7 @@
             "package": "Gói dịch vụ",
             "no_packages": "Hiện chưa có gói dịch vụ nào. Quản lý có thể thêm một gói trong phần Gói.",
             "package_note": "Giá gói bao gồm thời gian sử dụng bàn. Thời gian vượt quá gói sẽ được tính theo giá thông thường."
-        }        
+        }
     },
     "payment": {
         "payment_title": "Quản lý Thanh toán",
@@ -1017,18 +1017,18 @@
         "line_failed": "Thanh toán thất bại",
         "line_voided": "Đã vô hiệu hóa khoản thanh toán",
         "order_paid": "Hóa đơn đã được thanh toán đầy đủ"
-    },    
+    },
     "cashier": {
         "page_header": {
             "title": "Ngăn kéo tiền mặt",
             "description": "Mở ca làm việc, ghi nhận các khoản thu chi và kiểm đếm tiền mặt khi kết thúc ca."
-        },        
+        },
         "shift": "Ca thu ngân",
         "opening_float": "Quỹ đầu ca",
         "cash_sales": "Doanh thu tiền mặt",
         "cash_voids": "Giao dịch tiền mặt đã hủy",
         "pay_ins": "Tiền nộp thêm vào quỹ",
-        "pay_outs": "Tiền chi ra từ quỹ",        
+        "pay_outs": "Tiền chi ra từ quỹ",
         "shift_closed": "đã đóng",
         "expected_cash": "Tiền mặt dự kiến",
         "expected_cash_in_drawer": "Tiền mặt dự kiến trong ngăn kéo",
@@ -1060,7 +1060,7 @@
         "system": "Hệ thống",
         "user": "Người dùng #{{id}}",
         "no_cash_shift_warning": "Hiện không có ca làm việc được mở. Nếu câu lạc bộ này yêu cầu phải có ca như vậy, thì việc thanh toán sẽ bị từ chối.",
-        "help_message_count_drawer": "Kiểm đếm tiền mặt trong ngăn kéo và nhập số tiền này làm tiền đầu ca."        
+        "help_message_count_drawer": "Kiểm đếm tiền mặt trong ngăn kéo và nhập số tiền này làm tiền đầu ca."
     },
     "bill_status": {
         "active": "Đang chơi",
@@ -1068,7 +1068,7 @@
         "pending": "Đang xử lý thanh toán",
         "paid": "Đã thanh toán",
         "cancelled": "Đã hủy"
-    },       
+    },
     "bank_account": {
         "page_header": {
             "title": "Tài khoản ngân hàng",
@@ -1090,9 +1090,9 @@
             "title": "Quản lý Bài viết",
             "description": "Tạo, chỉnh sửa và sắp xếp bài viết dễ dàng. Quản lý nội dung, danh mục và trạng thái xuất bản tất cả tại một nơi."
         }
-    },    
-    "placeholder_message":{
-        "search":{
+    },
+    "placeholder_message": {
+        "search": {
             "message_01": "Không tìm thấy sản phẩm phù hợp.",
             "message_02": "Tìm theo tên xe.",
             "message_03": "Tìm theo tên, địa chỉ hoặc quận/huyện..."
@@ -1110,19 +1110,19 @@
             "block": "Tính theo khung giờ",
             "minimum_hour": "Thời gian tối thiểu"
         },
-        "params":{
+        "params": {
             "minute_blocks": "Mỗi {{count}} phút",
             "minute_minimum": "Tối thiểu {{count}} phút"
-        }        
-    },    
+        }
+    },
     "info": {
-        "order":{
+        "order": {
             "message_01": "🧐 Đơn hàng không tìm thấy. Vui lòng quay lại sau."
         },
-        "banner":{
+        "banner": {
             "message_01": "Không tìm thấy hình ảnh..."
         },
-        "product":{
+        "product": {
             "message_01": "Không tìm thấy mặt hàng quý khách đã lựa chọn.",
             "message_02": "Hiện chưa có sản phẩm nổi bật nào."
         },
@@ -1144,20 +1144,20 @@
         "wishlist": {
             "message_01": "Yêu thích của bạn đang trống!"
         },
-        "checkout":{
+        "checkout": {
             "message_01": "Bạn có thể tiếp tục thanh toán với tư cách khách mà không cần tạo tài khoản."
         },
-        "actuator":{
+        "actuator": {
             "message_01": "Chưa có lịch nào cho thiết bị này."
         }
     },
     "warning": {
-        "cart":{
+        "cart": {
             "message_01": "{{name}} đã bị xóa khỏi giỏ hàng."
         },
-        "split_method":{
+        "split_method": {
             "split_total_warning": "Tổng thanh toán phải đúng bằng {{amount}}. Không hỗ trợ kết hợp thẻ khi chia nhỏ thanh toán."
-        }        
+        }
     },
     "error": {
         "cart": {
@@ -1165,19 +1165,19 @@
             "message_02": "Số lượng phải ít nhất là 1.",
             "message_03": "Giỏ hàng đã được làm trống."
         },
-        "order":{
+        "order": {
             "message_01": "Đơn hàng không thể hoàn thành. Vui lòng liên hệ",
             "message_02": "Lỗi: {{error}}",
             "message_03": "⛔ Vui lòng chọn sản phẩm để thanh toán.",
             "message_04": "🤔 Đơn hàng không thể hiển thị. Vui lòng quay lại sau."
         },
-        "banner":{
+        "banner": {
             "message_01": "Lỗi tải hình ảnh"
         },
-        "product":{
+        "product": {
             "message_01": "🤔 Có lỗi khi tải sản phẩm. Vui lòng thử lại sau."
         },
-        "contact":{
+        "contact": {
             "message_01": "Tin nhắn của quý khách không thể gửi. Vui lòng gọi hotline để hỗ trợ. Xin cám ơn!"
         },
         "review": {
@@ -1193,36 +1193,36 @@
         }
     },
     "success": {
-        "auth":{
+        "auth": {
             "message_01": "Bạn đã thoát đăng nhập",
             "message_02": "Đăng nhập thành công!"
         },
-        "order":{
+        "order": {
             "message_01": "Đơn hàng đã hoàn thành!",
             "message_02": ""
         },
-        "cart":{
+        "cart": {
             "message_01": "{{itemName}} đã thêm vào giỏ!",
             "message_02": "{{itemName}} đã xóa trong giỏ hàng!",
             "message_03": "{{name}} đã được thêm vào giỏ hàng."
         },
-        "wishlist":{
+        "wishlist": {
             "message_01": "{{itemName}} đã thêm vào mục yêu thích!",
             "message_02": "{{itemName}} đã xóa trong mục yêu thích!"
-        },   
-        "contact":{
+        },
+        "contact": {
             "message_01": "Tin nhắn của quý khách đã được gửi thành công!. Nhân viên của chúng tôi sẽ liên hệ trong thời gian sớm nhất."
         },
         "review": {
             "message_01": "Đánh giá của bạn đã được gửi!"
         }
     },
-    "confirm":{
-        "cart":{
+    "confirm": {
+        "cart": {
             "message_01": "{{itemName}} added to your cart!",
             "message_02": "{{itemName}} has been removed from your cart!",
             "message_03": "Bạn có chắc là xóa <b>{{itemName}}</b> khỏi giỏ hàng? Chúng tôi rất lấy làm tiếc! 😊"
-        }    
+        }
     },
     "validation": {
         "firstNameRequired": "Tên là bắt buộc",
@@ -1452,5 +1452,4 @@
             "too_long": "Quá dài"
         }
     }
-    } 
 }
