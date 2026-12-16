@@ -1259,5 +1259,182 @@
     "common": {
         "fullscreen": "Fullscreen",
         "exitFullscreen": "Exit fullscreen"
+    },
+    "tenant": {
+        "cancel": "Cancel",
+        "retry": "Retry",
+        "unauthorized": "Unauthorized: You do not have access to view this page.",
+        "no_modules": "No modules enabled",
+        "menu": {
+            "my_tenant": "My organisation",
+            "tenants": "Tenants"
+        },
+        "fields": {
+            "name": "Name",
+            "status": "Status",
+            "user_count": "Users",
+            "created": "Created",
+            "modules": "Modules",
+            "admin_email": "Admin e-mail",
+            "email": "E-mail",
+            "role": "Role",
+            "tenant": "Tenant",
+            "sent": "Sent",
+            "expires": "Expires"
+        },
+        "status": {
+            "active": "Active",
+            "suspended": "Suspended",
+            "inactive": "Inactive"
+        },
+        "modules": {
+            "billiard": "Billiard",
+            "payments": "Payments",
+            "product": "Products",
+            "hydro": "Hydroponics",
+            "cms": "CMS",
+            "ai_vision": "AI Vision",
+            "jackpot": "Jackpot",
+            "android": "Android devices",
+            "camera": "Camera"
+        },
+        "my": {
+            "title": "My organisation",
+            "subtitle": "Your organisation's details and the modules enabled for it.",
+            "rename_title": "Rename organisation"
+        },
+        "list": {
+            "title": "Tenants",
+            "subtitle": "Customer organisations on the platform: enable modules, rename, suspend or reactivate them.",
+            "search": "Search tenants"
+        },
+        "create": {
+            "button": "Create tenant",
+            "title": "Create tenant",
+            "hint": "We e-mail an invitation to the admin address. They choose their own username and password.",
+            "submit": "Create and invite"
+        },
+        "edit": {
+            "rename_title": "Rename tenant",
+            "modules_title": "Edit modules",
+            "modules_for": "Modules enabled for {{name}}",
+            "modules_note": "Changes apply immediately. Members lose access to modules that are switched off."
+        },
+        "actions": {
+            "edit_modules": "Edit modules",
+            "rename": "Rename",
+            "suspend": "Suspend",
+            "reactivate": "Reactivate",
+            "open_users": "Open users"
+        },
+        "confirm": {
+            "suspend_title": "Suspend \"{{name}}\"?",
+            "suspend_note": "Nobody in this tenant can sign in or use the app until it is reactivated. No data is deleted.",
+            "reactivate_title": "Reactivate \"{{name}}\"?",
+            "reactivate_note": "Its members can sign in again."
+        },
+        "messages": {
+            "invitation_sent": "Invitation sent to {{email}}",
+            "invitation_revoked": "Invitation revoked.",
+            "renamed": "Name updated.",
+            "modules_updated": "Modules updated.",
+            "suspended": "\"{{name}}\" suspended.",
+            "reactivated": "\"{{name}}\" reactivated.",
+            "user_deactivated": "User \"{{name}}\" deactivated.",
+            "user_reactivated": "User \"{{name}}\" reactivated."
+        },
+        "errors": {
+            "not_found": "Not found.",
+            "load_failed": "Failed to load. Please try again.",
+            "save_failed": "Something went wrong. Please try again."
+        },
+        "invite": {
+            "button": "Invite staff",
+            "title": "Invite staff",
+            "hint": "We e-mail a link to join your organisation with the selected role. The link expires after a few days.",
+            "select_tenant": "Select a tenant",
+            "submit": "Send invitation",
+            "revoke": "Revoke"
+        },
+        "invite_status": {
+            "pending": "Pending",
+            "accepted": "Accepted",
+            "revoked": "Revoked",
+            "expired": "Expired"
+        },
+        "users": {
+            "tab_users": "Users",
+            "tab_invitations": "Invitations",
+            "all_tenants": "All tenants",
+            "deactivate": "Deactivate",
+            "reactivate": "Reactivate",
+            "deactivate_confirm": "Deactivate user \"{{name}}\"?",
+            "deactivate_note": "They can no longer sign in. You can reactivate them later; nothing is deleted.",
+            "delete_warning": "Deleting is permanent. Deactivate instead if you may need this account or its history again."
+        },
+        "suspended": {
+            "title": "Organisation suspended",
+            "message": "Your organisation has been suspended. Please contact the platform administrator.",
+            "back": "Back to login"
+        },
+        "module_blocked": {
+            "title": "Not available",
+            "message": "This feature is not enabled for your organisation. Contact the platform administrator to switch it on.",
+            "back": "Go to my organisation"
+        },
+        "signup": {
+            "title": "Create your organisation",
+            "tenant_name": "Organisation name",
+            "username": "Username",
+            "password": "Password",
+            "email": "Email",
+            "phone_number": "Phone Number",
+            "first_name": "First Name",
+            "last_name": "Last Name",
+            "submit": "Create account",
+            "creating": "Creating...",
+            "clear": "Clear Form",
+            "success": "Account created! You are the admin of your new organisation."
+        },
+        "accept": {
+            "title": "Join your team",
+            "subtitle": "Choose a username and password to finish setting up your account.",
+            "joining": "You are joining",
+            "as": "as",
+            "username": "Username",
+            "username_hint": "3-50 characters: letters, digits, _ . -",
+            "username_taken": "This username is already taken.",
+            "password": "Password",
+            "password_checks": {
+                "0": "At least 8 characters",
+                "1": "At least one lowercase letter",
+                "2": "At least one uppercase letter",
+                "3": "At least one number",
+                "4": "At least one special character (@$!%*?&#^(){}[]<>~)"
+            },
+            "first_name": "First name (optional)",
+            "last_name": "Last name (optional)",
+            "phone": "Phone (optional)",
+            "submit": "Create account",
+            "success": "Account created. You can sign in now.",
+            "invalid_title": "Invitation invalid or expired",
+            "invalid_message": "This invitation link is invalid, has expired or was already used. Ask your administrator for a new one.",
+            "go_to_login": "Go to login"
+        },
+        "validation": {
+            "name_required": "Name is required",
+            "name_min": "Name must be at least 2 characters",
+            "name_max": "Name must be at most 100 characters",
+            "email_required": "E-mail is required",
+            "email_invalid": "Invalid e-mail address",
+            "role_required": "Select a role",
+            "tenant_required": "Select a tenant",
+            "username_required": "Username is required",
+            "username_format": "3-50 characters: letters, digits, _ . -",
+            "password_required": "Password is required",
+            "password_min": "Password must be at least 8 bytes",
+            "password_max": "Password must be at most 72 bytes",
+            "too_long": "Too long"
+        }
     }
 }

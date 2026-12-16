@@ -24,7 +24,9 @@ import {
   IconBuildingBank,
   IconPackage,
   IconChartBar,
-  IconDeviceDesktopAnalytics
+  IconDeviceDesktopAnalytics,
+  IconBuilding,
+  IconBuildingCommunity,
 } from '@tabler/icons-react';
 
 export interface MenuItem {
@@ -33,6 +35,10 @@ export interface MenuItem {
   to?: string;
   icon?: ComponentType<{ size?: number; className?: string }>;
   children?: MenuItem[];
+  /** Tenant business module that must be enabled (billiard, hydro, cms, ...). super_admin sees everything. */
+  module?: string;
+  /** Role names allowed to see the item. Omit for everyone. */
+  roles?: string[];
 }
 
 export const menuItems: MenuItem[] = [
@@ -44,6 +50,7 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: 'devices-controller',
+    module: 'android',
     label: 'Devices Controller',
     icon: IconDeviceMobileCheck,
     to: '/devices-controller',
@@ -51,6 +58,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'ar-detection',
+    module: 'ai_vision',
     label: 'AR Object Detection',
     icon: IconCamera,
     to: '/ar-detection',
@@ -58,6 +66,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'model-training',
+    module: 'ai_vision',
     label: 'Train YOLOv8 Model',
     icon: IconBrain,
     to: '/model-training',
@@ -65,6 +74,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'hydroponic-system',
+    module: 'hydro',
     label: `menu.portal.hydro_system.hydro_system_label`,
     icon: IconPlant,
     children: [
@@ -91,6 +101,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'jackpot',
+    module: 'jackpot',
     label: 'Jackpot',
     icon: IconCircleNumber1,
     to: '/jackpot',
@@ -98,6 +109,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'products',
+    module: 'product',
     label: 'Products',
     icon: IconCheese,
     to: '/dashboard/products',
@@ -105,6 +117,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'cms',
+    module: 'cms',
     label: 'menu.portal.cms.cms_label',
     icon: IconArticle,
     children: [
@@ -142,6 +155,7 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: 'billiard',
+    module: 'billiard',
     label: 'Billiard',
     icon: IconSportBillard,
     children: [
@@ -201,6 +215,19 @@ export const menuItems: MenuItem[] = [
     icon: IconUserShield,
     to: '/users',
   },
+  {
+    id: 'my-tenant',
+    label: 'tenant.menu.my_tenant',
+    icon: IconBuilding,
+    to: '/tenant',
+  },
+  {
+    id: 'tenants',
+    label: 'tenant.menu.tenants',
+    icon: IconBuildingCommunity,
+    to: '/tenants',
+    roles: ['super_admin'],
+  },
 
   {
     id: 'migration',
@@ -211,6 +238,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'payments',
+    module: 'payments',
     label: 'Payments',
     icon: IconCashRegister,
     to: '/payments',

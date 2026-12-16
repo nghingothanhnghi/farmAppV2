@@ -9,12 +9,19 @@ import PrivateRoute from "./components/common/PrivateRoute";
 import LinearProgress from "./components/common/LinearProgress";
 import { useAuth } from "./contexts/authContext";
 import LoginModal from "./components/Auth/LoginModal";
+import ModuleRoute from "./components/common/ModuleRoute";
+import RoleRoute from "./components/common/RoleRoute";
+import TenantSuspendedPage from "./components/TenantPage/TenantSuspendedPage";
+import ModuleNotEnabledPage from "./components/TenantPage/ModuleNotEnabledPage";
 
 // Lazy-loaded pages
 const LandingPage = lazy(() => import("./components/LandingPage/LandingPage"));
 const WishlistPage = lazy(() => import("./components/layout/Pages/WishlistPage"));
 const LoginPage = lazy(() => import("./components/Auth/LoginPage"));
 const SignUpPage = lazy(() => import("./components/Auth/SignUpPage"));
+const AcceptInvitePage = lazy(() => import("./components/Auth/AcceptInvitePage"));
+const MyTenantPage = lazy(() => import("./components/TenantPage"));
+const TenantManagementPage = lazy(() => import("./components/TenantManagementPage"));
 const EditUserPage = lazy(() => import("./components/Auth/EditUserPage"));
 const UserManagementPage = lazy(() => import("./components/UserManagementPage"));
 const ResetPasswordPage = lazy(() => import("./components/Auth/ResetPasswordPage"));
@@ -75,7 +82,11 @@ const BilliardBankInboxPage = lazy(() => import("./components/billiard").then(m 
 const BilliardBankAccountPage = lazy(() => import("./components/billiard").then(m => ({ default: m.BilliardBankAccountPage })));
 
 function App() {
-  const { showLoginModal, setShowLoginModal } = useAuth();
+  const { showLoginModal, setShowLoginModal, tenantSuspended } = useAuth();
+
+  // 403 "This tenant is suspended": session is already cleared, show the explanation instead of the app.
+  if (tenantSuspended) return <TenantSuspendedPage />;
+
   return (
     <>
       <Suspense fallback={
@@ -95,6 +106,9 @@ function App() {
           </Route>
 
 
+          {/* Public invitation page: outside every layout, no auth */}
+          <Route path="/accept-invite" element={<AcceptInvitePage />} />
+
           {/* Public pages (PageLayout) */}
           <Route element={<PageLayout />}>
             <Route path="/wishlist" element={<WishlistPage />} />
@@ -104,34 +118,38 @@ function App() {
 
           {/* ✅ NEW — Smart Home view, own layout root, outside dashboard/MainLayout */}
           <Route element={<SmartHomeLayout />}>
-            <Route
-              path="/smart-home"
-              element={
-                <PrivateRoute>
-                  <SmartHomeView />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/smart-home/:deviceId"
-              element={
-                <PrivateRoute>
-                  <SmartHomeViewWithParam />
-                </PrivateRoute>
-              }
-            />
+            <Route element={<ModuleRoute module="hydro" />}>
+              <Route
+                path="/smart-home"
+                element={
+                  <PrivateRoute>
+                    <SmartHomeView />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/smart-home/:deviceId"
+                element={
+                  <PrivateRoute>
+                    <SmartHomeViewWithParam />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
           </Route>
 
           {/* Dashboard / Admin routes (MainLayout) */}
           <Route element={<MainLayout />}>
-            <Route
-              path="/devices-controller"
-              element={
-                <PrivateRoute>
-                  <DevicePage />
-                </PrivateRoute>
-              }
-            />
+            <Route element={<ModuleRoute module="android" />}>
+              <Route
+                path="/devices-controller"
+                element={
+                  <PrivateRoute>
+                    <DevicePage />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
             <Route
               path="/users"
               element={
@@ -149,6 +167,32 @@ function App() {
               }
             />
             <Route
+              path="/tenant"
+              element={
+                <PrivateRoute>
+                  <MyTenantPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/tenants"
+              element={
+                <PrivateRoute>
+                  <RoleRoute roles={['super_admin']}>
+                    <TenantManagementPage />
+                  </RoleRoute>
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/module-not-enabled"
+              element={
+                <PrivateRoute>
+                  <ModuleNotEnabledPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
               path="/assignment-role"
               element={
                 <PrivateRoute>
@@ -156,162 +200,176 @@ function App() {
                 </PrivateRoute>
               }
             />
-            <Route
-              path="/dashboard/products"
-              element={
-                <PrivateRoute>
-                  <ProductManagementPage />
-                </PrivateRoute>
-              }
-            />
+            <Route element={<ModuleRoute module="product" />}>
+              <Route
+                path="/dashboard/products"
+                element={
+                  <PrivateRoute>
+                    <ProductManagementPage />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
 
-            <Route
-              path="/dashboard/cms"
-              element={
-                <PrivateRoute>
-                  <CmsPostManagementPage />
-                </PrivateRoute>
-              }
-            />
+            <Route element={<ModuleRoute module="cms" />}>
+              <Route
+                path="/dashboard/cms"
+                element={
+                  <PrivateRoute>
+                    <CmsPostManagementPage />
+                  </PrivateRoute>
+                }
+              />
 
-            <Route
-              path="/dashboard/cms/categories"
-              element={
-                <PrivateRoute>
-                  <CmsCategoryManagementPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/dashboard/cms/tags"
-              element={
-                <PrivateRoute>
-                  <CmsTagManagementPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/dashboard/cms/media"
-              element={
-                <PrivateRoute>
-                  <CmsMediaManagementPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/dashboard/cms/menus"
-              element={
-                <PrivateRoute>
-                  <CmsMenuManagementPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/dashboard/cms/menus/:id"
-              element={
-                <PrivateRoute>
-                  <CmsMenuBuilderPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/dashboard/cms/new"
-              element={
-                <PrivateRoute>
-                  <CmsPostCreatePage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/dashboard/cms/:id/edit"
-              element={
-                <PrivateRoute>
-                  <CmsPostEditPage />
-                </PrivateRoute>
-              }
-            />
+              <Route
+                path="/dashboard/cms/categories"
+                element={
+                  <PrivateRoute>
+                    <CmsCategoryManagementPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/dashboard/cms/tags"
+                element={
+                  <PrivateRoute>
+                    <CmsTagManagementPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/dashboard/cms/media"
+                element={
+                  <PrivateRoute>
+                    <CmsMediaManagementPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/dashboard/cms/menus"
+                element={
+                  <PrivateRoute>
+                    <CmsMenuManagementPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/dashboard/cms/menus/:id"
+                element={
+                  <PrivateRoute>
+                    <CmsMenuBuilderPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/dashboard/cms/new"
+                element={
+                  <PrivateRoute>
+                    <CmsPostCreatePage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/dashboard/cms/:id/edit"
+                element={
+                  <PrivateRoute>
+                    <CmsPostEditPage />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
 
-            <Route
-              path="/payments"
-              element={
-                <PrivateRoute>
-                  <PaymentManagementPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/jackpot"
-              element={
-                <PrivateRoute>
-                  <JackpotPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/jackpot/create"
-              element={
-                <PrivateRoute>
-                  <CreateDrawPage />
-                </PrivateRoute>
-              }
-            />
+            <Route element={<ModuleRoute module="payments" />}>
+              <Route
+                path="/payments"
+                element={
+                  <PrivateRoute>
+                    <PaymentManagementPage />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
+            <Route element={<ModuleRoute module="jackpot" />}>
+              <Route
+                path="/jackpot"
+                element={
+                  <PrivateRoute>
+                    <JackpotPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/jackpot/create"
+                element={
+                  <PrivateRoute>
+                    <CreateDrawPage />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
 
             {/* Other dashboard features */}
             <Route path="/migrate" element={<MigrationPage />} />
             <Route path="/add-transform-data" element={<MigrationWizardPage />} />
-            <Route path="/ar-detection" element={<ARDetectionPage />} />
-            <Route path="/model-training" element={<ModelTrainingPage />} />
-            <Route
-              path="/hydroponic-system"
-              element={
-                <PrivateRoute>
-                  <HydroponicSystemPage />
-                </PrivateRoute>
-              }
-            />
-            <Route path="/hydro-devices" element={<HydroponicDevicePage />} />
-            <Route path="/hydro-devices/new-device" element={<HydroponicDevicePage />} />
-            <Route path="/hydro-devices/:id" element={<HydroponicDevicePage />} />
+            <Route element={<ModuleRoute module="ai_vision" />}>
+              <Route path="/ar-detection" element={<ARDetectionPage />} />
+              <Route path="/model-training" element={<ModelTrainingPage />} />
+            </Route>
+            <Route element={<ModuleRoute module="hydro" />}>
+              <Route
+                path="/hydroponic-system"
+                element={
+                  <PrivateRoute>
+                    <HydroponicSystemPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route path="/hydro-devices" element={<HydroponicDevicePage />} />
+              <Route path="/hydro-devices/new-device" element={<HydroponicDevicePage />} />
+              <Route path="/hydro-devices/:id" element={<HydroponicDevicePage />} />
 
-            <Route
-              path="/dashboard/batches"
-              element={
-                <PrivateRoute>
-                  <PlantBatchPage />
-                </PrivateRoute>
-              }
-            />
+              <Route
+                path="/dashboard/batches"
+                element={
+                  <PrivateRoute>
+                    <PlantBatchPage />
+                  </PrivateRoute>
+                }
+              />
 
-            <Route
-              path="/dashboard/batches/new"
-              element={
-                <PrivateRoute>
-                  <PlantBatchPage />
-                </PrivateRoute>
-              }
-            />
+              <Route
+                path="/dashboard/batches/new"
+                element={
+                  <PrivateRoute>
+                    <PlantBatchPage />
+                  </PrivateRoute>
+                }
+              />
 
-            <Route
-              path="/dashboard/batches/:id"
-              element={
-                <PrivateRoute>
-                  <PlantBatchPage />
-                </PrivateRoute>
-              }
-            />
+              <Route
+                path="/dashboard/batches/:id"
+                element={
+                  <PrivateRoute>
+                    <PlantBatchPage />
+                  </PrivateRoute>
+                }
+              />
+            </Route>
             <Route path="/scheduler-health" element={<SchedulerPage />} />
 
-            <Route path="/billiard" element={<PrivateRoute><BilliardTablesPage /></PrivateRoute>} />
+            <Route element={<ModuleRoute module="billiard" />}>
+              <Route path="/billiard" element={<PrivateRoute><BilliardTablesPage /></PrivateRoute>} />
             
-            <Route path="/billiard/sessions" element={<PrivateRoute><BilliardSessionsPage /></PrivateRoute>} />
-            <Route path="/billiard/sessions/:sessionId" element={<PrivateRoute><BilliardSessionPage /></PrivateRoute>} />
-            <Route path="/billiard/reports" element={<PrivateRoute><BilliardReportsPage /></PrivateRoute>} />
-            <Route path="/billiard/pricing-rules" element={<PrivateRoute><BilliardPricingRulesPage /></PrivateRoute>} />
-            <Route path="/billiard/packages" element={<PrivateRoute><BilliardPackagesPage /></PrivateRoute>} />
-            <Route path="/billiard/controllers" element={<PrivateRoute><BilliardControllersPage /></PrivateRoute>} />
-            <Route path="/billiard/shifts" element={<PrivateRoute><BilliardShiftsPage /></PrivateRoute>} />
-            <Route path="/billiard/bank-inbox" element={<PrivateRoute><BilliardBankInboxPage /></PrivateRoute>} />
-            <Route path="/billiard/bank-account" element={<PrivateRoute><BilliardBankAccountPage /></PrivateRoute>} />
+              <Route path="/billiard/sessions" element={<PrivateRoute><BilliardSessionsPage /></PrivateRoute>} />
+              <Route path="/billiard/sessions/:sessionId" element={<PrivateRoute><BilliardSessionPage /></PrivateRoute>} />
+              <Route path="/billiard/reports" element={<PrivateRoute><BilliardReportsPage /></PrivateRoute>} />
+              <Route path="/billiard/pricing-rules" element={<PrivateRoute><BilliardPricingRulesPage /></PrivateRoute>} />
+              <Route path="/billiard/packages" element={<PrivateRoute><BilliardPackagesPage /></PrivateRoute>} />
+              <Route path="/billiard/controllers" element={<PrivateRoute><BilliardControllersPage /></PrivateRoute>} />
+              <Route path="/billiard/shifts" element={<PrivateRoute><BilliardShiftsPage /></PrivateRoute>} />
+              <Route path="/billiard/bank-inbox" element={<PrivateRoute><BilliardBankInboxPage /></PrivateRoute>} />
+              <Route path="/billiard/bank-account" element={<PrivateRoute><BilliardBankAccountPage /></PrivateRoute>} />
+            </Route>
 
           </Route>
 

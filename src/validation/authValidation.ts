@@ -8,6 +8,12 @@ export const loginSchema = Yup.object().shape({
 
 
 export const registerSchema = Yup.object().shape({
+  // Message is an i18n key (SignUpPage renders it with t()). Public sign-up creates a new tenant.
+  tenant_name: Yup.string()
+    .trim()
+    .min(2, 'tenant.validation.name_min')
+    .max(100, 'tenant.validation.name_max')
+    .required('tenant.validation.name_required'),
   username: Yup.string().required('Username is required'),
   password: Yup.string().required('Password is required'),
   email: Yup.string().email('Invalid email').required('Email is required'),

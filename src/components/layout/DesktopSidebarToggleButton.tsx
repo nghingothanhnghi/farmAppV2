@@ -10,7 +10,7 @@ import Avatar from '../common/Avatar';
 import CartButton from '../common/cart/CartButton';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../../contexts/authContext';
-import { menuItems } from '../../config/menu';
+import { useVisibleMenu } from '../../hooks/useVisibleMenu';
 import type { MenuItem } from '../../config/menu';
 import MultiLevelMenu from './MultiLevelMenu';
 
@@ -26,6 +26,7 @@ const DesktopSidebarToggleButton: React.FC<DesktopSidebarToggleButtonProps> = ({
     const { t } = useTranslation();
     const [hovered, setHovered] = useState(false);
     const { user, logout } = useAuth();
+    const menuItems = useVisibleMenu();
     const navigate = useNavigate();
 
     const [activeItem, setActiveItem] = useState<MenuItem | null>(null);

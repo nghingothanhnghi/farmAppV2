@@ -1,11 +1,18 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { getAllUsers, deleteUser } from '../../services/userService';
 import { useAlert } from '../../contexts/alertContext';
-import { toggleRoleActive, assignRoleToUser, getAllRoles, removeRoleFromUser } from '../../services/roleService';
+import { toggleRoleActive, getAllRoles } from '../../services/roleService';
+import { grantMemberRole, removeMemberRole, setMemberActive } from '../../services/memberService';
 import type { User } from '../../models/interfaces/User';
 import type { Role } from '../../models/interfaces/Role';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
+import { useAuth } from '../../contexts/authContext';
+import { useInvites } from '../../hooks/useInvites';
+import { useTenantDirectory } from '../../hooks/useTenantDirectory';
+import { toApiFailure } from '../../utils/tenantErrors';
+import type { Invite } from '../../models/interfaces/Tenant';
 import ModeToggle from '../common/ModeToggle';
 import PageTitle from '../common/PageTitle';
 import LinearProgress from '../common/LinearProgress';
@@ -16,19 +23,54 @@ import DropdownButton from '../common/DropdownButton';
 import Modal from '../common/Modal';
 import Badge from '../common/Badge';
 import Avatar from '../common/Avatar';
+import Tabs from '../common/Tabs';
+import { FloatingLabelSelect } from '../common/Form';
+import InviteStaffModal from './components/InviteStaffModal';
+import InvitationsPanel from './components/InvitationsPanel';
 import UserPermissionList from './components/UserPermissionList';
-import { IconMinus, IconAlertCircle } from '@tabler/icons-react';
+import { IconMinus, IconAlertCircle, IconUserPlus, IconUserOff, IconUserCheck } from '@tabler/icons-react';
+
+// `UserWithRoles` in schema.d.ts has no `is_active` yet. Read it when the backend sends it (regenerate with
+// `npm run gen:api`); until then `undefined` means "unknown" and both status actions stay available.
+type UserRow = User & { is_active?: boolean | null };
+
+type ConfirmMode = 'role' | 'delete' | 'deactivate';
 
 const UserManagementPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { setAlert } = useAlert();
+  const { user: me, isSuperAdmin } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
   const isRoles = useHasAnyRole(['admin', 'super_admin']);
-  const [users, setUsers] = useState<User[]>([]);
+  const [users, setUsers] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [selectedUser, setSelectedUser] = useState<UserRow | null>(null);
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
-  const [deleteMode, setDeleteMode] = useState(false); // distinguish between remove role & delete user
+  const [confirmMode, setConfirmMode] = useState<ConfirmMode>('role'); // remove role | delete user | deactivate user
+  const deleteMode = confirmMode === 'delete';
+
+  // Tabs + tenant scoping (super_admin sees every tenant and can filter by one).
+  const [activeTab, setActiveTab] = useState('users');
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const tenantFilter = isSuperAdmin ? searchParams.get('tenant') ?? '' : '';
+  const { tenants, nameOf } = useTenantDirectory(isSuperAdmin);
+  const { invites, loading: invitesLoading, error: invitesError, saving: invitesSaving, actions: inviteActions } =
+    useInvites({ enabled: isRoles && activeTab === 'invitations', clientId: tenantFilter || undefined });
+
+  const setTenantFilter = (value: string) =>
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (value) next.set('tenant', value);
+      else next.delete('tenant');
+      return next;
+    });
+
+  const visibleUsers = useMemo(
+    () => (tenantFilter ? users.filter((u) => u.client_id === tenantFilter) : users),
+    [users, tenantFilter],
+  );
 
 
   const [roles, setRoles] = useState<Role[]>([]);
@@ -62,10 +104,9 @@ const UserManagementPage: React.FC = () => {
 
   const handleAssignRole = async (userId: number, roleId: number) => {
     try {
-      await assignRoleToUser({ userId, roleId });
-
       const assignedRole = roles.find((r) => r.id === roleId);
       if (!assignedRole) return;
+      await grantMemberRole(userId, assignedRole.name);
 
       setUsers((prevUsers) =>
         prevUsers.map((user) =>
@@ -84,11 +125,7 @@ const UserManagementPage: React.FC = () => {
         type: 'success',
       });
     } catch (err) {
-      console.error('Failed to assign role:', err);
-      setAlert({
-        message: 'Failed to assign role. Please try again.',
-        type: 'error',
-      });
+      setAlert({ message: toApiFailure(err, t, 'tenant.errors.save_failed').message, type: 'error' });
     }
   };
 
@@ -106,16 +143,14 @@ const UserManagementPage: React.FC = () => {
           type: 'success',
         });
       } catch (err) {
-        console.error('Failed to delete user:', err);
-        setAlert({
-          message: 'Failed to delete user. Please try again.',
-          type: 'error',
-        });
+        setAlert({ message: toApiFailure(err, t, 'tenant.errors.save_failed').message, type: 'error' });
       }
+    } else if (confirmMode === 'deactivate') {
+      await handleSetActive(selectedUser, false);
     } else if (selectedRole) {
       // Confirm remove role
       try {
-        await removeRoleFromUser(selectedUser.id, selectedRole.id);
+        await removeMemberRole(selectedUser.id, selectedRole.name);
         setUsers((prevUsers) =>
           prevUsers.map((user) =>
             user.id === selectedUser.id
@@ -132,19 +167,34 @@ const UserManagementPage: React.FC = () => {
           type: 'success',
         });
       } catch (err) {
-        console.error('Failed to remove role:', err);
-        setAlert({
-          message: 'Failed to remove role. Please try again.',
-          type: 'error',
-        });
+        setAlert({ message: toApiFailure(err, t, 'tenant.errors.save_failed').message, type: 'error' });
       }
     }
 
-    // Cleanup
+    closeConfirm();
+  };
+
+  const closeConfirm = () => {
     setConfirmModalOpen(false);
     setSelectedUser(null);
     setSelectedRole(null);
-    setDeleteMode(false);
+    setConfirmMode('role');
+  };
+
+  /** PATCH /members/{id}/status. Server texts (e.g. "A tenant must keep at least one active admin") are shown as is. */
+  const handleSetActive = async (user: UserRow, isActive: boolean) => {
+    try {
+      await setMemberActive(user.id, isActive);
+      setUsers((prev) => prev.map((u) => (u.id === user.id ? { ...u, is_active: isActive } : u)));
+      setAlert({
+        message: t(isActive ? 'tenant.messages.user_reactivated' : 'tenant.messages.user_deactivated', {
+          name: user.username,
+        }),
+        type: 'success',
+      });
+    } catch (err) {
+      setAlert({ message: toApiFailure(err, t, 'tenant.errors.save_failed').message, type: 'error' });
+    }
   };
 
   const columnDefs = useMemo(() => [
@@ -167,6 +217,30 @@ const UserManagementPage: React.FC = () => {
     },
     { headerName: 'Username', field: 'username', width: 150, resizable: false, filter: false, },
     { headerName: 'Email', field: 'email', flex: 1, resizable: false, filter: false },
+    ...(isSuperAdmin
+      ? [{
+        headerName: t('tenant.fields.tenant'),
+        field: 'client_id',
+        width: 170,
+        resizable: false,
+        filter: false,
+        valueGetter: ({ data }: { data?: UserRow }) => nameOf(data?.client_id),
+      }]
+      : []),
+    {
+      headerName: t('tenant.fields.status'),
+      field: 'is_active',
+      width: 110,
+      resizable: false,
+      filter: false,
+      cellRenderer: ({ data }: { data?: UserRow }) =>
+        data?.is_active === undefined || data?.is_active === null ? null : (
+          <Badge
+            label={data.is_active ? t('tenant.status.active') : t('tenant.status.inactive')}
+            variant={data.is_active ? 'success' : 'gray'}
+          />
+        ),
+    },
     {
       headerName: 'Roles',
       field: 'roles',
@@ -183,19 +257,20 @@ const UserManagementPage: React.FC = () => {
               onToggle={() => handleToggle(role.id)}
               currentLabel={role.display_name}
               nextLabel={role.is_active ? 'Deactivate' : 'Activate'}
-              disabled={!isRoles}
+              disabled={!isSuperAdmin} // role.is_active is global: only the platform owner may flip it
             />
             <Button
               onClick={() => {
                 setSelectedUser(data);
                 setSelectedRole(role); // ✅ use the scoped 'role' from the current map iteration
+                setConfirmMode('role');
                 setConfirmModalOpen(true);
               }}
               variant="link"
               className='text-red-500'
               icon={<IconMinus size={18} />}
               iconOnly
-              disabled={!isRoles}
+              disabled={!isRoles || data.id === me?.id}
             />
           </div>
         ));
@@ -247,7 +322,7 @@ const UserManagementPage: React.FC = () => {
             <DropdownButton
               label="Assign Role"
               items={dropdownItems}
-              disabled={!isRoles}
+              disabled={!isRoles || data.id === me?.id}
               onSelect={(item) => handleAssignRole(data.id, parseInt(item.value))}
               variant="secondary"
               size="xs"
@@ -260,25 +335,62 @@ const UserManagementPage: React.FC = () => {
     {
       headerName: '',
       field: 'actions',
-      width: 100,
+      width: 170,
       filter: false,
       sortable: false,
       resizable: false,
       pinned: "right",
       cellStyle: { textAlign: "center" },
-      cellRenderer: ({ data }: any) => (
-        <ActionButtons
-          row={data}
-          onEdit={(row) => navigate(`/users/${row.id}/edit`)}
-          onDelete={(row) => {
-            setSelectedUser(row);
-            setDeleteMode(true); // switch to delete user mode
-            setConfirmModalOpen(true);
-          }}
-        />
-      ),
+      cellRenderer: ({ data }: { data?: UserRow }) => {
+        if (!data) return null;
+        const isSelf = data.id === me?.id; // never act on your own row
+        return (
+          <div className="flex items-center justify-center gap-1 h-full">
+            <ActionButtons
+              row={data}
+              onEdit={(row) => navigate(`/users/${row.id}/edit`)}
+              onDelete={(row) => {
+                setSelectedUser(row);
+                setConfirmMode('delete');
+                setConfirmModalOpen(true);
+              }}
+              disableDelete={!isRoles || isSelf}
+            />
+            {data.is_active !== false && (
+              <Button
+                label={t('tenant.users.deactivate')}
+                icon={<IconUserOff size={16} stroke={1.5} />}
+                iconOnly
+                variant="secondary"
+                size="xs"
+                rounded="full"
+                className="bg-transparent text-red-500"
+                disabled={!isRoles || isSelf}
+                onClick={() => {
+                  setSelectedUser(data);
+                  setConfirmMode('deactivate');
+                  setConfirmModalOpen(true);
+                }}
+              />
+            )}
+            {data.is_active !== true && (
+              <Button
+                label={t('tenant.users.reactivate')}
+                icon={<IconUserCheck size={16} stroke={1.5} />}
+                iconOnly
+                variant="secondary"
+                size="xs"
+                rounded="full"
+                className="bg-transparent text-green-600"
+                disabled={!isRoles || isSelf}
+                onClick={() => handleSetActive(data, true)}
+              />
+            )}
+          </div>
+        );
+      },
     },
-  ], [isRoles, roles, handleToggle]);
+  ], [isRoles, isSuperAdmin, roles, handleToggle, me?.id, t, nameOf]);
 
 
 
@@ -318,40 +430,112 @@ const UserManagementPage: React.FC = () => {
     return <div className="text-red-500 font-semibold text-center mt-10">Unauthorized: You do not have access to view this page.</div>;
   }
 
+  const tenantSelect = isSuperAdmin && (
+    <div className="mb-4 max-w-xs">
+      <FloatingLabelSelect
+        id="users_tenant_filter"
+        name="tenant"
+        label={t('tenant.fields.tenant')}
+        value={tenantFilter}
+        onChange={(e) => setTenantFilter(e.target.value)}
+      >
+        <option value="">{t('tenant.users.all_tenants')}</option>
+        {tenants.map((x) => (
+          <option key={x.id} value={x.id}>
+            {x.name}
+          </option>
+        ))}
+      </FloatingLabelSelect>
+    </div>
+  );
+
   return (
     <div className="flex flex-col h-full min-h-0">
       <PageTitle
         title="User Management"
         subtitle="Manage user accounts, assign roles, control role status, and review permissions to ensure each user has the appropriate level of access.  
 "
+        actions={
+          <Button
+            label={t('tenant.invite.button')}
+            variant="secondary"
+            icon={<IconUserPlus size={16} className="text-gray-500" />}
+            iconPosition="left"
+            rounded="lg"
+            onClick={() => setInviteOpen(true)}
+          />
+        }
       />
-      <div style={{ flex: '1 1 auto', minHeight: 0 }}>
-        <DataGrid
-          rowData={users}
-          columnDefs={columnDefs}
-          pagination
-          paginationPageSize={10}
-          height="auto"
-        />
-      </div>
+
+      <Tabs
+        tabs={[
+          { id: 'users', label: t('tenant.users.tab_users') },
+          { id: 'invitations', label: t('tenant.users.tab_invitations') },
+        ]}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        equalWidth={false}
+        className="mb-4"
+      />
+
+      {tenantSelect}
+
+      {activeTab === 'users' ? (
+        <div style={{ flex: '1 1 auto', minHeight: 0 }}>
+          <DataGrid
+            rowData={visibleUsers}
+            columnDefs={columnDefs}
+            pagination
+            paginationPageSize={10}
+            height="auto"
+          />
+        </div>
+      ) : (
+        <div style={{ flex: '1 1 auto', minHeight: 0 }}>
+          <InvitationsPanel
+            invites={invites}
+            loading={invitesLoading}
+            error={invitesError}
+            saving={invitesSaving}
+            onRevoke={(invite: Invite) => inviteActions.revoke(invite.id)}
+            onRetry={inviteActions.fetchInvites}
+          />
+        </div>
+      )}
+
+      <InviteStaffModal
+        isOpen={inviteOpen}
+        onClose={() => setInviteOpen(false)}
+        roles={roles}
+        saving={invitesSaving}
+        isSuperAdmin={isSuperAdmin}
+        tenants={tenants}
+        defaultTenantId={tenantFilter}
+        onSubmit={inviteActions.invite}
+      />
 
       <Modal
         showCloseButton={false}
         size='xsmall'
         isOpen={confirmModalOpen}
-        onClose={() => {
-          setConfirmModalOpen(false);
-          setSelectedUser(null);
-          setSelectedRole(null);
-          setDeleteMode(false);
-        }}
+        onClose={closeConfirm}
         content={
-          <div className="text-sm px-10 pt-6 pb-10 text-center">
+          <div className="text-sm px-10 pt-6 pb-10 text-center space-y-2">
             <IconAlertCircle size={64} className="text-red-500 mb-4 mx-auto" />
-            {deleteMode ? (
+            {confirmMode === 'delete' ? (
               <>
-                Are you sure you want to delete user{' '}
-                <strong>{selectedUser?.username}</strong>?
+                <p>
+                  Are you sure you want to delete user{' '}
+                  <strong>{selectedUser?.username}</strong>?
+                </p>
+                <p className="text-amber-600 dark:text-amber-400">{t('tenant.users.delete_warning')}</p>
+              </>
+            ) : confirmMode === 'deactivate' ? (
+              <>
+                <p>
+                  {t('tenant.users.deactivate_confirm', { name: selectedUser?.username ?? '' })}
+                </p>
+                <p className="text-gray-500 dark:text-gray-300">{t('tenant.users.deactivate_note')}</p>
               </>
             ) : (
               <>
@@ -365,7 +549,7 @@ const UserManagementPage: React.FC = () => {
         actions={
           <div className="flex gap-4">
             <Button
-              label='Yes, Remove'
+              label={confirmMode === 'deactivate' ? t('tenant.users.deactivate') : 'Yes, Remove'}
               variant="danger"
               onClick={handleConfirmRemove}
               className='min-w-[150px]'
@@ -374,7 +558,7 @@ const UserManagementPage: React.FC = () => {
             <Button
               label="Cancel"
               variant="secondary"
-              onClick={() => setConfirmModalOpen(false)}
+              onClick={closeConfirm}
               className='min-w-[150px]'
               rounded='lg'
             />
