@@ -10250,6 +10250,8 @@ export interface components {
             id: number;
             /** Client Id */
             client_id?: string | null;
+            /** Is Active */
+            is_active: boolean;
             /**
              * Created At
              * Format: date-time
@@ -10332,6 +10334,8 @@ export interface components {
             id: number;
             /** Client Id */
             client_id?: string | null;
+            /** Is Active */
+            is_active: boolean;
             /**
              * Created At
              * Format: date-time
