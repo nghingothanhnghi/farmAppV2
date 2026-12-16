@@ -473,6 +473,7 @@ const UserManagementPage: React.FC = () => {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         equalWidth={false}
+        variant='pill'
         className="mb-4"
       />
 
