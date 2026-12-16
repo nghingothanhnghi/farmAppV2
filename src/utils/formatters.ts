@@ -117,8 +117,25 @@ export const parseUtc = (iso: string): number => {
 /**
  * Formats a UTC ISO string into local date and time.
  */
+// export const formatDateTime = (iso?: string | null): string =>
+//     iso ? new Date(parseUtc(iso)).toLocaleString() : "—";
+
+/**
+ * Formats a UTC ISO string into Vietnamese date/time format.
+ * Example: 16/12/2026, 16:26
+ */
 export const formatDateTime = (iso?: string | null): string =>
-    iso ? new Date(parseUtc(iso)).toLocaleString() : "—";
+    iso
+        ? new Date(parseUtc(iso)).toLocaleString('vi-VN', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23',
+        })
+        : "—";
+
 
 // ==============================
 // Date & Time - Conversion
