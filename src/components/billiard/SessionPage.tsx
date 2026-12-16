@@ -153,12 +153,12 @@ const SessionPage: React.FC = () => {
             </h4>
             <p className='text-[0.625rem] flex align-middle gap-2 justify-center text-gray-500 dark:text-gray-400'>
               <IconClockPlay size={12} />
-              Elapsed Time
+              {t("billiard_tables.cards.elapsed_time")}
             </p>
             {remainingSeconds !== null && (
               <div>
                 <Badge
-                  label={`${remainingSeconds < 0 ? 'Overtime' : 'Remaining'} ${formatElapsed(Math.abs(remainingSeconds))}`}
+                  label={`${remainingSeconds < 0 ? t("billiard_tables.cards.overtime") : t("billiard_tables.cards.remaining")} ${formatElapsed(Math.abs(remainingSeconds))}`}
                   variant={
                     remainingSeconds < 0
                       ? 'danger'
@@ -391,15 +391,15 @@ const SessionPage: React.FC = () => {
         size="xsmall"
         isOpen={cancelOpen}
         onClose={() => !busy && setCancelOpen(false)}
-        title="Cancel active session?"
+        title={t("billiard_tables.modals.cancel_active_session.title")}
         content={<div className="space-y-3 px-6 py-5 text-sm">
           <InlineNotice variant="warning">
-            This frees the table and sets the bill to zero. A reason is required.
+           {t("billiard_tables.modals.cancel_active_session.description")}
           </InlineNotice>
           <FloatingLabelTextarea
             id="cancel-reason"
-            label="Reason (at least 3 characters)"
-            placeholder="Type reason here..."
+            label={t("input.note_cancel_active_session.label")}
+            placeholder={t("input.note_cancel_active_session.placeholder")}
             value={cancelReason}
             onChange={(event) => setCancelReason(event.target.value)}
             rows={3}
@@ -409,9 +409,9 @@ const SessionPage: React.FC = () => {
           />
         </div>}
         actions={<div className="flex gap-3">
-          <Button label={busy ? 'Cancelling...' : 'Cancel session'} variant="danger" rounded="lg" disabled={busy || cancelReason.trim().length < 3}
+          <Button label={busy ? 'Cancelling...' : t("btn.cancel_session")} variant="danger" rounded="lg" disabled={busy || cancelReason.trim().length < 3}
             onClick={async () => { const result = await actions.cancel(cancelReason.trim()); if (result) setCancelOpen(false); }} />
-          <Button label="Keep session" variant="secondary" rounded="lg" disabled={busy} onClick={() => setCancelOpen(false)} />
+          <Button label={t("btn.keep_session")} variant="secondary" rounded="lg" disabled={busy} onClick={() => setCancelOpen(false)} />
         </div>}
       />
 
