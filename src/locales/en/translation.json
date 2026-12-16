@@ -138,6 +138,8 @@
         "hide": "Hide",
         "add_payment_line": "Add Line",
         "cancel_session": "Cancel Session",
+        "keep_session": "Keep Session",
+        "deactive": "Deactivate",
         "discount_session": "Discount",
         "save_discount": "Save Discount",
         "remove_discount": "Remove Discount",
@@ -479,6 +481,10 @@
         "change_due": {
             "label": "Change due",
             "placeholder": ""
+        },
+        "note_cancel_active_session":{
+            "label": "Reason (at least 3 characters)",
+            "placeholder": "Type reason here..."
         },
         "reset_password": {
             "label": "Reset Password",
@@ -932,7 +938,8 @@
             "package": "Package",
             "discount": "Discount",
             "overtime": "Overtime ",
-            "remaining": "Remaining "
+            "remaining": "Remaining ",
+            "elapsed_time": "Elapsed Time"
         },
         "modals": {
             "items": {
@@ -976,6 +983,10 @@
                 "helpers": {
                     "choice_discount_message": "Enter either a discount amount or a percentage (not both). Please add a reason for any discount. To remove a discount, enter 0 as the amount."
                 }
+            },
+            "cancel_active_session":{
+                "title": "Cancel active session",
+                "description": "This frees the table and sets the bill to zero. A reason is required."
             }
         },
         "start": {

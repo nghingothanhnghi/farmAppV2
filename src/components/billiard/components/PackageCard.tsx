@@ -1,6 +1,7 @@
 // src/components/billiard/components/PackageCard.tsx
 import React from 'react';
 import { IconPencil, IconPlayerPause, IconPlayerPlay } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
 import Badge from '../../common/Badge';
 import Button from '../../common/Button';
 import { DEFAULT_CURRENCY, formatDuration, formatMoneyString } from '../../../utils/billiard';
@@ -15,7 +16,9 @@ interface Props {
   onReactivate: (pkg: BilliardPackage) => void;
 }
 
-const PackageCard: React.FC<Props> = ({ pkg, canManage, disabled, onEdit, onDeactivate, onReactivate }) => (
+const PackageCard: React.FC<Props> = ({ pkg, canManage, disabled, onEdit, onDeactivate, onReactivate }) => {
+  const { t } = useTranslation();
+  return (
   <div
     className={`rounded-lg shadow border border-gray-100 dark:border-white/5 bg-gradient-to-b from-white to-zinc-50 dark:from-gray-900 dark:to-gray-800 p-4 space-y-3 flex flex-col ${
       pkg.is_active ? '' : 'opacity-60'
@@ -55,7 +58,7 @@ const PackageCard: React.FC<Props> = ({ pkg, canManage, disabled, onEdit, onDeac
     {canManage && (
       <div className="flex items-center gap-2">
         <Button
-          label="Edit"
+          label={t("btn.edit")}
           variant="secondary"
           rounded="lg"
           size="sm"
@@ -67,7 +70,7 @@ const PackageCard: React.FC<Props> = ({ pkg, canManage, disabled, onEdit, onDeac
         />
         {pkg.is_active ? (
           <Button
-            label="Deactivate"
+            label={t("btn.deactivate")}
             variant="danger"
             rounded="lg"
             size="sm"
@@ -94,5 +97,6 @@ const PackageCard: React.FC<Props> = ({ pkg, canManage, disabled, onEdit, onDeac
     )}
   </div>
 );
+}
 
 export default PackageCard;

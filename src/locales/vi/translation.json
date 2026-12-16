@@ -138,6 +138,8 @@
         "hide": "Đóng lại",
         "add_payment_line": "Thêm khoản thanh toán",
         "cancel_session": "Hủy phiên",
+        "keep_session": "Giữ phien",
+        "deactive": "Deactivate",
         "discount_session": "Giảm giá",
         "save_discount": "Lưu giảm giá",
         "remove_discount": "Xóa giảm giá",
@@ -480,6 +482,10 @@
             "label": "Tiền thối lại",
             "placeholder":""
         },
+        "note_cancel_active_session":{
+            "label": "Nhập lý do (tối thiểu 3 ký tự)",
+            "placeholder": "Nhập lý do..."
+        },        
         "reset_password":{
             "label": "Đặt lại mật khẩu",
             "placeholder":""
@@ -932,7 +938,8 @@
             "package": "Gói",
             "discount": "Giảm giá",
             "overtime": "Quá giờ",
-            "remaining":"Còn"
+            "remaining":"Còn",
+            "elapsed_time": "Thời gian đã chơi"
         },
         "modals": {
             "items": {
@@ -976,7 +983,11 @@
                 "helpers": {
                     "choice_discount_message": "Vui lòng nhập số tiền giảm hoặc phần trăm giảm (chỉ chọn một). Cần nhập lý do khi áp dụng giảm giá. Để xóa giảm giá, nhập số tiền là 0."
                 }
-            }                         
+            },
+            "cancel_active_session":{
+                "title": "Hủy phiên chơi",
+                "description": "Bàn sẽ được giải phóng và hóa đơn được đưa về 0. Vui lòng nhập lý do hủy."
+            }                               
         },
         "start":{
             "open": "Chơi tự do",
@@ -1441,4 +1452,5 @@
             "too_long": "Quá dài"
         }
     }
+    } 
 }
