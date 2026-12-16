@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import Form, { FormGroup, FormLabel, FormInput, FormActions } from '../common/Form';
 import { IconCheck, IconX, IconEye, IconEyeOff } from '@tabler/icons-react';
 import * as Yup from 'yup';
@@ -10,15 +11,17 @@ import useToggle from '../../hooks/useToggle';
 import Button from '../common/Button';
 import PageTitle from '../common/PageTitle';
 import OAuthButtons from './OAuthButtons';
+import { parseApiErrors } from '../../utils/errorUtils';
 
 const SignUpPage: React.FC = () => {
+    const { t } = useTranslation();
     const { setAlert } = useAlert();
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
+        tenant_name: '',
         username: '',
         password: '',
         email: '',
-        client_id: '',
         phone_number: '',
         first_name: '',
         last_name: '',
@@ -33,13 +36,14 @@ const SignUpPage: React.FC = () => {
     const [loading, setLoading] = useState(false);
 
     const fields: [name: string, label: string, type: string, required: boolean][] = [
-        ['username', 'Username', 'text', true],
-        ['password', 'Password', 'password', true],
-        ['email', 'Email', 'email', true],
-        ['client_id', 'Client ID', 'text', false],
-        ['phone_number', 'Phone Number', 'text', false],
-        ['first_name', 'First Name', 'text', false],
-        ['last_name', 'Last Name', 'text', false],
+        // The signer becomes the admin of this new tenant (sent as `tenant_name`).
+        ['tenant_name', t('tenant.signup.tenant_name'), 'text', true],
+        ['username', t('tenant.signup.username'), 'text', true],
+        ['password', t('tenant.signup.password'), 'password', true],
+        ['email', t('tenant.signup.email'), 'email', true],
+        ['phone_number', t('tenant.signup.phone_number'), 'text', false],
+        ['first_name', t('tenant.signup.first_name'), 'text', false],
+        ['last_name', t('tenant.signup.last_name'), 'text', false],
     ];
 
 
@@ -52,10 +56,10 @@ const SignUpPage: React.FC = () => {
     // ✅ clear all form fields
     const clearForm = () => {
         setFormData({
+            tenant_name: '',
             username: '',
             password: '',
             email: '',
-            client_id: '',
             phone_number: '',
             first_name: '',
             last_name: '',
@@ -72,7 +76,7 @@ const SignUpPage: React.FC = () => {
             setFieldErrors({});
             await createUser(formData);
             setAlert({
-                message: 'User created successfully!',
+                message: t('tenant.signup.success'),
                 type: 'success',
             });
             navigate('/'); // Redirect after success
@@ -86,8 +90,13 @@ const SignUpPage: React.FC = () => {
                 });
                 setFieldErrors(errors);
             } else {
+                // 422 -> field errors under the inputs; anything else -> the server text in an alert.
+                const parsed = parseApiErrors(err);
+                const fieldOnly = { ...parsed.fieldErrors };
+                delete fieldOnly.general;
+                setFieldErrors(fieldOnly);
                 setAlert({
-                    message: err?.response?.data?.detail || 'Something went wrong',
+                    message: err?.response ? parsed.message : t('tenant.errors.save_failed'),
                     type: 'error',
                 });
             }
@@ -100,7 +109,7 @@ const SignUpPage: React.FC = () => {
         <div className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 bg-mesh transition-colors duration-300">
             <div className="w-full max-w-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-6 sm:p-10 transition-colors duration-300">
                 <PageTitle
-                    title="Create New User"
+                    title={t('tenant.signup.title')}
                 />
                 <Form onSubmit={handleSubmit} className="max-w-xl mx-auto">
                     <div className="space-y-2">
@@ -146,7 +155,7 @@ const SignUpPage: React.FC = () => {
                                     )}
 
                                     {fieldErrors[name] && (
-                                        <p className="text-red-500 text-xs mt-1">{fieldErrors[name]}</p>
+                                        <p className="text-red-500 text-xs mt-1">{t(fieldErrors[name], { defaultValue: fieldErrors[name] })}</p>
                                     )}
 
                                     {/* ✅ Password strength checklist */}
@@ -182,7 +191,7 @@ const SignUpPage: React.FC = () => {
                     <FormActions className='lg:static fixed bottom-0 left-0 right-0 p-4 lg:pl-4 lg:pr-0 bg-white dark:bg-gray-900 grid grid-cols-1 md:grid-cols-2 lg:flex lg:justify-end gap-4'>
                         <Button
                             type="submit"
-                            label={loading ? 'Creating...' : 'Create User'}
+                            label={loading ? t('tenant.signup.creating') : t('tenant.signup.submit')}
                             disabled={loading}
                             variant="primary"
                             className="w-full md:w-auto"
@@ -191,7 +200,7 @@ const SignUpPage: React.FC = () => {
                         />
                         <Button
                             type="button"
-                            label="Clear Form"
+                            label={t('tenant.signup.clear')}
                             onClick={clearForm}
                             disabled={loading}
                             variant="secondary"

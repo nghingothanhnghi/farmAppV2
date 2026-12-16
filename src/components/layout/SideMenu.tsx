@@ -2,7 +2,7 @@
 import { APP_NAME } from '../../config/constants';
 import Header from './Header';
 import Footer from './Footer';
-import { menuItems } from '../../config/menu';
+import { useVisibleMenu } from '../../hooks/useVisibleMenu';
 import MultiLevelMenu from './MultiLevelMenu';
 
 interface SideMenuProps {
@@ -10,6 +10,7 @@ interface SideMenuProps {
     onClose?: () => void;
 }
 export default function SideMenu({ open = false, onClose }: SideMenuProps) {
+    const menuItems = useVisibleMenu();
     // Only close on mobile
     const handleLinkClick = () => {
         if (typeof window !== 'undefined' && window.innerWidth < 1024) {

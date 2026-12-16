@@ -6,8 +6,9 @@ import { useAuth } from "./authContext";
 const HydroSystemContext = createContext<ReturnType<typeof useHydroSystemStore> | null>(null);
 
 export const HydroSystemProvider = ({ children }: { children: ReactNode }) => {
-  const { isAuthenticated } = useAuth();
-  const value = useHydroSystemStore(isAuthenticated); // no polling/401s when logged out
+  const { isAuthenticated, hasModule } = useAuth();
+  // No polling/401s when logged out, and no 403s for tenants without the hydro module.
+  const value = useHydroSystemStore(isAuthenticated && hasModule('hydro'));
   return <HydroSystemContext.Provider value={value}>{children}</HydroSystemContext.Provider>;
 };
 

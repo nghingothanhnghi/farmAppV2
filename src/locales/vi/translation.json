@@ -1274,5 +1274,183 @@
     "common": {
         "fullscreen": "Xem toàn màn hình",
         "exitFullscreen": "Thoát toàn màn hình"
+    },
+    "tenant": {
+        "cancel": "Hủy",
+        "retry": "Thử lại",
+        "unauthorized": "Không có quyền: bạn không được phép xem trang này.",
+        "no_modules": "Chưa bật module nào",
+        "menu": {
+            "my_tenant": "Tổ chức của tôi",
+            "tenants": "Khách hàng (Tenant)"
+        },
+        "fields": {
+            "name": "Tên",
+            "status": "Trạng thái",
+            "user_count": "Người dùng",
+            "created": "Ngày tạo",
+            "modules": "Module",
+            "admin_email": "Email quản trị viên",
+            "email": "Email",
+            "role": "Vai trò",
+            "tenant": "Tenant",
+            "sent": "Đã gửi",
+            "expires": "Hết hạn"
+        },
+        "status": {
+            "active": "Đang hoạt động",
+            "suspended": "Tạm ngưng",
+            "inactive": "Ngừng hoạt động"
+        },
+        "modules": {
+            "billiard": "Billiard",
+            "payments": "Thanh toán",
+            "product": "Sản phẩm",
+            "hydro": "Thủy canh",
+            "cms": "CMS",
+            "ai_vision": "AI Vision",
+            "jackpot": "Jackpot",
+            "android": "Thiết bị Android",
+            "camera": "Camera"
+        },
+        "my": {
+            "title": "Tổ chức của tôi",
+            "subtitle": "Thông tin tổ chức của bạn và các module đã được bật.",
+            "rename_title": "Đổi tên tổ chức"
+        },
+        "list": {
+            "title": "Khách hàng (Tenant)",
+            "subtitle": "Các tổ chức khách hàng trên nền tảng: bật module, đổi tên, tạm ngưng hoặc kích hoạt lại.",
+            "search": "Tìm tenant"
+        },
+        "create": {
+            "button": "Tạo tenant",
+            "title": "Tạo tenant",
+            "hint": "Chúng tôi gửi email mời đến địa chỉ quản trị viên. Họ tự chọn tên đăng nhập và mật khẩu.",
+            "submit": "Tạo và gửi lời mời"
+        },
+        "edit": {
+            "rename_title": "Đổi tên tenant",
+            "modules_title": "Chỉnh sửa module",
+            "modules_for": "Module được bật cho {{name}}",
+            "modules_note": "Thay đổi có hiệu lực ngay. Thành viên sẽ mất quyền truy cập các module bị tắt."
+        },
+        "actions": {
+            "edit_modules": "Chỉnh sửa module",
+            "rename": "Đổi tên",
+            "suspend": "Tạm ngưng",
+            "reactivate": "Kích hoạt lại",
+            "open_users": "Xem người dùng"
+        },
+        "confirm": {
+            "suspend_title": "Tạm ngưng \"{{name}}\"?",
+            "suspend_note": "Không ai trong tenant này có thể đăng nhập hoặc dùng ứng dụng cho đến khi được kích hoạt lại. Dữ liệu không bị xóa.",
+            "reactivate_title": "Kích hoạt lại \"{{name}}\"?",
+            "reactivate_note": "Các thành viên có thể đăng nhập trở lại."
+        },
+        "messages": {
+            "invitation_sent": "Đã gửi lời mời đến {{email}}",
+            "invitation_revoked": "Đã thu hồi lời mời.",
+            "renamed": "Đã cập nhật tên.",
+            "modules_updated": "Đã cập nhật module.",
+            "suspended": "Đã tạm ngưng \"{{name}}\".",
+            "reactivated": "Đã kích hoạt lại \"{{name}}\".",
+            "user_deactivated": "Đã vô hiệu hóa người dùng \"{{name}}\".",
+            "user_reactivated": "Đã kích hoạt lại người dùng \"{{name}}\"."
+        },
+        "errors": {
+            "not_found": "Không tìm thấy.",
+            "load_failed": "Không tải được dữ liệu. Vui lòng thử lại.",
+            "save_failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+        },
+        "invite": {
+            "button": "Mời nhân viên",
+            "title": "Mời nhân viên",
+            "hint": "Chúng tôi gửi email chứa liên kết tham gia tổ chức của bạn với vai trò đã chọn. Liên kết hết hạn sau vài ngày.",
+            "select_tenant": "Chọn tenant",
+            "submit": "Gửi lời mời",
+            "revoke": "Thu hồi"
+        },
+        "invite_status": {
+            "pending": "Đang chờ",
+            "accepted": "Đã chấp nhận",
+            "revoked": "Đã thu hồi",
+            "expired": "Hết hạn"
+        },
+        "users": {
+            "tab_users": "Người dùng",
+            "tab_invitations": "Lời mời",
+            "all_tenants": "Tất cả tenant",
+            "deactivate": "Vô hiệu hóa",
+            "reactivate": "Kích hoạt lại",
+            "deactivate_confirm": "Vô hiệu hóa người dùng \"{{name}}\"?",
+            "deactivate_note": "Họ sẽ không thể đăng nhập. Bạn có thể kích hoạt lại sau; không có gì bị xóa.",
+            "delete_warning": "Xóa là vĩnh viễn. Hãy vô hiệu hóa nếu bạn có thể cần tài khoản hoặc lịch sử của họ sau này."
+        },
+        "suspended": {
+            "title": "Tổ chức đã bị tạm ngưng",
+            "message": "Tổ chức của bạn đã bị tạm ngưng. Vui lòng liên hệ quản trị viên nền tảng.",
+            "back": "Quay lại đăng nhập"
+        },
+        "module_blocked": {
+            "title": "Không khả dụng",
+            "message": "Tính năng này chưa được bật cho tổ chức của bạn. Hãy liên hệ quản trị viên nền tảng để bật.",
+            "back": "Đến tổ chức của tôi"
+        },
+        "signup": {
+            "title": "Tạo tổ chức của bạn",
+            "tenant_name": "Tên tổ chức",
+            "username": "Tên đăng nhập",
+            "password": "Mật khẩu",
+            "email": "Email",
+            "phone_number": "Số điện thoại",
+            "first_name": "Tên",
+            "last_name": "Họ",
+            "submit": "Tạo tài khoản",
+            "creating": "Đang tạo...",
+            "clear": "Xóa biểu mẫu",
+            "success": "Đã tạo tài khoản! Bạn là quản trị viên của tổ chức mới."
+        },
+        "accept": {
+            "title": "Tham gia nhóm của bạn",
+            "subtitle": "Chọn tên đăng nhập và mật khẩu để hoàn tất thiết lập tài khoản.",
+            "joining": "Bạn đang tham gia",
+            "as": "với vai trò",
+            "username": "Tên đăng nhập",
+            "username_hint": "3-50 ký tự: chữ cái, chữ số, _ . -",
+            "username_taken": "Tên đăng nhập này đã được sử dụng.",
+            "password": "Mật khẩu",
+            "password_checks": {
+                "0": "Ít nhất 8 ký tự",
+                "1": "Ít nhất một chữ thường",
+                "2": "Ít nhất một chữ hoa",
+                "3": "Ít nhất một chữ số",
+                "4": "Ít nhất một ký tự đặc biệt (@$!%*?&#^(){}[]<>~)"
+            },
+            "first_name": "Tên (không bắt buộc)",
+            "last_name": "Họ (không bắt buộc)",
+            "phone": "Số điện thoại (không bắt buộc)",
+            "submit": "Tạo tài khoản",
+            "success": "Đã tạo tài khoản. Bạn có thể đăng nhập ngay.",
+            "invalid_title": "Lời mời không hợp lệ hoặc đã hết hạn",
+            "invalid_message": "Liên kết lời mời này không hợp lệ, đã hết hạn hoặc đã được sử dụng. Hãy nhờ quản trị viên gửi lời mời mới.",
+            "go_to_login": "Đến trang đăng nhập"
+        },
+        "validation": {
+            "name_required": "Vui lòng nhập tên",
+            "name_min": "Tên phải có ít nhất 2 ký tự",
+            "name_max": "Tên tối đa 100 ký tự",
+            "email_required": "Vui lòng nhập email",
+            "email_invalid": "Địa chỉ email không hợp lệ",
+            "role_required": "Vui lòng chọn vai trò",
+            "tenant_required": "Vui lòng chọn tenant",
+            "username_required": "Vui lòng nhập tên đăng nhập",
+            "username_format": "3-50 ký tự: chữ cái, chữ số, _ . -",
+            "password_required": "Vui lòng nhập mật khẩu",
+            "password_min": "Mật khẩu phải có ít nhất 8 byte",
+            "password_max": "Mật khẩu tối đa 72 byte",
+            "too_long": "Quá dài"
+        }
+    }
     } 
 }

@@ -1,16 +1,10 @@
 // src/services/userService.ts
 import apiClient from '../api/client';
 import type { User } from '../models/interfaces/User';
+import type { components } from '../api/schema';
 
-interface CreateUserPayload {
-  username: string;
-  password: string;
-  email: string;
-  client_id: string;
-  first_name?: string;
-  last_name?: string;
-  phone_number?: string;
-}
+// From the generated schema. Public sign-up must send `tenant_name`: the signer becomes that tenant's admin.
+type CreateUserPayload = components['schemas']['UserCreate'];
 
 
 interface UpdateUserPayload {
