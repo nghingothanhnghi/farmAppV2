@@ -72,8 +72,7 @@ const MyTenantPage: React.FC = () => {
   return (
     <div className="flex flex-col h-full min-h-0">
       <PageTitle title={t('tenant.my.title')} subtitle={t('tenant.my.subtitle')} />
-
-      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col space-y-4'>
+      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 p-4 space-y-4'>
         <dl className="divide-y divide-gray-200 dark:divide-gray-800 border-y border-gray-200 dark:border-gray-800">
           <Row label={t('tenant.fields.name')}>{tenant.name}</Row>
           <Row label={t('tenant.fields.status')}>

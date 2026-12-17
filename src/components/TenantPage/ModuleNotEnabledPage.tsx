@@ -12,18 +12,18 @@ const ModuleNotEnabledPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="flex flex-col h-full min-h-0">
-      <PageTitle title={t('tenant.module_blocked.title')} />
-      <div className="flex flex-col items-center justify-center text-center space-y-4 mt-10">
-        <IconLock size={64} stroke={1.5} className="text-gray-400" />
+    <div className="flex flex-col h-full min-h-0 items-center justify-center text-center space-y-6 mt-20">
+      <IconLock size={64} stroke={1.5} className="text-gray-400" />
+      <div className='space-y-2'>
+        <h1 className='text-xl font-semibold text-zinc-950 sm:text-xl/8 dark:text-white'>{t('tenant.module_blocked.title')}</h1>
         <p className="max-w-md text-sm text-gray-600 dark:text-gray-400">{t('tenant.module_blocked.message')}</p>
-        <Button
-          label={t('tenant.module_blocked.back')}
-          variant="secondary"
-          rounded="lg"
-          onClick={() => navigate('/tenant')}
-        />
       </div>
+      <Button
+        label={t('tenant.module_blocked.back')}
+        variant="outline"
+        rounded="lg"
+        onClick={() => navigate('/tenant')}
+      />
     </div>
   );
 };
