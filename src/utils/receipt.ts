@@ -83,6 +83,7 @@ export function buildReceiptHtml(bill: BillResponse, t: TFunction, shopName = 'B
   table { width: 100%; border-collapse: collapse; }
   .sub td { padding-bottom: 3px; font-size: 11px; }
   .total td { font-weight: bold; font-size: 14px; }
+  h1{ margin-top:20px}
 </style></head><body>
   <h1>${esc(shopName)}</h1>
   <div class="c">${esc(title)}</div>

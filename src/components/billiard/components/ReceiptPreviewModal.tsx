@@ -27,11 +27,11 @@ const ReceiptPreviewModal: React.FC<Props> = ({ isOpen, onClose, bill }) => {
       onClose={onClose}
       title={t("billiard_tables.modals.print.preview")}
       content={
-        <div className="px-10 pb-4">
+        <div className="px-10">
           <iframe
             title="Receipt preview"
             srcDoc={html}
-            className="w-full h-[55vh] bg-white"
+            className="w-full h-[60vh] bg-white"
           />
         </div>
       }
