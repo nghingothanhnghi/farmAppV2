@@ -3,9 +3,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { IconLock } from '@tabler/icons-react';
+import { IconLock, IconBuildingCommunity } from '@tabler/icons-react';
 import Button from '../common/Button';
-import PageTitle from '../common/PageTitle';
 
 const ModuleNotEnabledPage: React.FC = () => {
   const { t } = useTranslation();
@@ -20,8 +19,9 @@ const ModuleNotEnabledPage: React.FC = () => {
       </div>
       <Button
         label={t('tenant.module_blocked.back')}
-        variant="outline"
         rounded="lg"
+        icon={<IconBuildingCommunity/>}
+        iconPosition='left'
         onClick={() => navigate('/tenant')}
       />
     </div>
