@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import Button from '../../common/Button';
 import DataGrid from '../../common/dataGrid/dataGrid';
+import ActionButtons from '../../common/dataGrid/actionButton';
 import type { SessionListItem } from '../../../models/interfaces/Billiard';
 import {
     formatClubDateTime,
@@ -33,28 +34,35 @@ const SessionsList: React.FC<SessionsListProps> = ({
 
     const columnDefs = useMemo(() => [
         {
-            headerName: t('billiard.session'),
-            field: 'session_id',
-            width: 110,
-            filter: false,
-            cellRenderer: (params: { value: number }) => (
-                <span className="font-semibold text-blue-600 dark:text-blue-400">
-                    #{params.value}
-                </span>
-            ),
-        },
-        {
             headerName: t('dataGrid.headerName.table_name'),
             field: 'table_name',
             flex: 1,
             minWidth: 130,
-            valueGetter: (params: { data?: SessionListItem }) =>
-                showClub && params.data?.club_name
-                    ? `${params.data.club_name} · ${params.data.table_name}`
-                    : params.data?.table_name,
+            filter: true,
+            valueGetter: (params: { data?: SessionListItem }) => {
+                if (!params.data) return '';
+
+                const { session_id, table_name, club_name } = params.data;
+
+                const displayName =
+                    showClub && club_name
+                        ? `${club_name} · ${table_name}`
+                        : table_name;
+
+                return `#${session_id} · ${displayName}`;
+            },
+            cellRenderer: (params: { value: string }) => (
+                <span>
+                    <span className="font-semibold text-blue-600 dark:text-blue-400">
+                        {params.value.split(' · ')[0]}
+                    </span>
+                    {' · '}
+                    {params.value.split(' · ').slice(1).join(' · ')}
+                </span>
+            ),
         },
         {
-            headerName: t('common.status'),
+            headerName: t('select.session_status.label'),
             field: 'status',
             width: 125,
             filter: false,
@@ -62,7 +70,7 @@ const SessionsList: React.FC<SessionsListProps> = ({
                 t(`billiard.session_status.${params.value}`, params.value),
         },
         {
-            headerName: t('billiard.payment_status'),
+            headerName: t('select.sessions_payment_status.label'),
             field: 'payment_state',
             width: 140,
             filter: false,
@@ -110,6 +118,24 @@ const SessionsList: React.FC<SessionsListProps> = ({
                     <span className="text-gray-400">—</span>
                 ),
         },
+        {
+            headerName: "",
+            field: "actions",
+            width: 100,
+            filter: false,
+            sortable: false,
+            resizable: false,
+            pinned: "right",
+            cellStyle: { textAlign: "center" },
+            cellRenderer: ({ data }: { data?: SessionListItem }) =>
+                data ? (
+                    <ActionButtons
+                        row={data}
+                        onView={() => onOpen(data.session_id)}
+                    />
+                ) : null,
+        },
+
     ], [t, showClub]);
 
     return (
@@ -120,10 +146,10 @@ const SessionsList: React.FC<SessionsListProps> = ({
                 height="auto"
                 // Paging is the server's (Load more): no second, client-side pager on top of it.
                 pagination={false}
-                // Guide: tap a row to open its bill (the pay screen decides from the bill, not the row).
-                onRowClicked={(e: { data?: SessionListItem }) => {
-                    if (e.data) onOpen(e.data.session_id);
-                }}
+            // Guide: tap a row to open its bill (the pay screen decides from the bill, not the row).
+            // onRowClicked={(e: { data?: SessionListItem }) => {
+            //     if (e.data) onOpen(e.data.session_id);
+            // }}
             />
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500 dark:text-gray-400">
                 <span>

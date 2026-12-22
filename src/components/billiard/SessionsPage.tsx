@@ -186,7 +186,7 @@ const SessionsPage: React.FC = () => {
                     onTabChange={(value) => setTab(value as Tab)}
                     variant="pill"
                     equalWidth={false}
-                    syncWithUrl={false}
+                    // syncWithUrl={false}
                     rightActions={
                         <Button
                             label={t('btn.refresh')}

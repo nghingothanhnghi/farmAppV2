@@ -476,7 +476,7 @@ const TablesPage: React.FC = () => {
       )}
 
       {selectMode && (
-        <div className="sticky bottom-4 z-10 mt-6 flex items-center justify-between gap-4 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-lg dark:border-white/10 dark:bg-gray-900">
+        <div className="sticky bottom-4 z-10 mt-6 flex items-center justify-between gap-4 rounded-full border border-gray-200 bg-white px-4 py-3 shadow-lg dark:border-white/10 dark:bg-gray-900">
           <span className="text-sm text-gray-700 dark:text-gray-200">
             {t('billiard_tables.bulk_stop.selected', {
               count: ticked.length,
