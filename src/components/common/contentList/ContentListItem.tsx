@@ -1,3 +1,4 @@
+// src/components/common/contentList/ContentListItem.tsx
 import React from 'react';
 
 interface ContentListItemProps {

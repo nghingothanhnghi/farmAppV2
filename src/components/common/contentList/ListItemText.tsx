@@ -1,3 +1,4 @@
+// src/components/common/contentList/ListItemText.tsx
 import React from 'react';
 
 interface ListItemTextProps {

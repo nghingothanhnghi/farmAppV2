@@ -1,3 +1,4 @@
+// src/components/common/contentList/ContentList.tsx
 import React from 'react';
 
 interface ContentListProps {
@@ -14,7 +15,8 @@ const ContentList: React.FC<ContentListProps> = ({
     return (
         <ul
             className={`
-                ${divided ? 'divide-y divide-gray-200 dark:divide-gray-700' : ''}
+                ${divided ? 'divide-y divide-gray-200 dark:divide-white/5' : ''}
+                ${!divided ? '[&>li]:py-0 [&>li:first-child]:pt-0 [&>li:last-child]:pb-0' : ''}
                 ${className}
             `}
         >
