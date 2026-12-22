@@ -191,7 +191,6 @@ const MyTenantPage: React.FC = () => {
             }
             actions={
               <div className="flex justify-end gap-2 w-full">
-
                 <Button
                   label={saving ? t('btn.saving') : t('btn.save')}
                   variant="primary"
