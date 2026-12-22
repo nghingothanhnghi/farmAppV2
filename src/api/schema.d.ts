@@ -907,6 +907,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/devices/{device_serial}/tenant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Device Tenant
+         * @description Platform super admin: give a registered device to a tenant (omit client_id to take it back).
+         */
+        put: operations["set_device_tenant_devices__device_serial__tenant_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/tap": {
         parameters: {
             query?: never;
@@ -1015,6 +1035,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/scheduler/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Scheduler health check
+         * @description Jobs of the modules enabled for the caller's tenant. The platform super admin sees every job.
+         */
+        get: operations["scheduler_health_scheduler_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/screen/devices/{device_serial}/screenshot": {
         parameters: {
             query?: never;
@@ -1067,23 +1107,6 @@ export interface paths {
          * @description Get a list of all devices with their screen capabilities.
          */
         get: operations["list_devices_with_info_screen_devices_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/scheduler/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Scheduler health check */
-        get: operations["scheduler_health_scheduler_health_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -12143,6 +12166,39 @@ export interface operations {
             };
         };
     };
+    set_device_tenant_devices__device_serial__tenant_put: {
+        parameters: {
+            query?: {
+                client_id?: string;
+            };
+            header?: never;
+            path: {
+                device_serial: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     tap_all_tap_post: {
         parameters: {
             query?: never;
@@ -12296,6 +12352,26 @@ export interface operations {
             };
         };
     };
+    scheduler_health_scheduler_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
     get_screenshot_screen_devices__device_serial__screenshot_get: {
         parameters: {
             query?: never;
@@ -12348,26 +12424,6 @@ export interface operations {
         };
     };
     list_devices_with_info_screen_devices_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    scheduler_health_scheduler_health_get: {
         parameters: {
             query?: never;
             header?: never;
