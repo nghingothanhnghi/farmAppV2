@@ -99,10 +99,10 @@ const MyTenantPage: React.FC = () => {
   return (
     <div className="flex flex-col h-full min-h-0">
       <PageTitle title={t('tenant.my.title')} subtitle={t('tenant.my.subtitle')} />
-      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 p-4 space-y-4'>
+      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 px-4 pt-4 pb-6 space-y-4'>
         <ContentList>
           <ContentListItem
-            left={<ListItemText title={t('tenant.fields.name')} />}
+            left={<ListItemText title={t('tenant.fields.name')} description={t('input.tenant_name.helper')} />}
             right={
               <div className="flex items-center justify-end gap-3">
                 <span className="text-sm text-gray-900 dark:text-gray-100">
@@ -123,7 +123,7 @@ const MyTenantPage: React.FC = () => {
             }
           />
           <ContentListItem
-            left={<ListItemText title={t('tenant.fields.status')} />}
+            left={<ListItemText title={t('tenant.fields.status')} description="Current status of your organisation." />}
             right={
               <Badge
                 label={tenant.is_active ? t('tenant.status.active') : t('tenant.status.suspended')}
@@ -132,7 +132,7 @@ const MyTenantPage: React.FC = () => {
             }
           />
           <ContentListItem
-            left={<ListItemText title={t('tenant.fields.user_count')} />}
+            left={<ListItemText title={t('tenant.fields.user_count')} description="Number of members in your organisation." />}
             right={
               <span className="text-sm text-gray-900 dark:text-gray-100">
                 {tenant.user_count ?? '–'}
@@ -140,7 +140,7 @@ const MyTenantPage: React.FC = () => {
             }
           />
           <ContentListItem
-            left={<ListItemText title={t('tenant.fields.created')} />}
+            left={<ListItemText title={t('tenant.fields.created')} description="Date your organisation was created." />}
             right={
               <span className="text-sm text-gray-900 dark:text-gray-100">
                 {tenant.created_at
@@ -150,7 +150,7 @@ const MyTenantPage: React.FC = () => {
             }
           />
           <ContentListItem
-            left={<ListItemText title={t('tenant.fields.modules')} />}
+            left={<ListItemText title={t('tenant.fields.modules')} description="Modules available to your organisation." />}
             right={<ModuleBadges modules={tenant.modules} />}
             className="items-start"
             rightClassName="max-w-[65%]"

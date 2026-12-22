@@ -281,6 +281,11 @@
             "label": "Sensor Key (Optional)",
             "placeholder": "Ex: temperature, moisture, ec, water_level, etc...."
         },
+        "tenant_name":{
+            "label": "Tenant Name",
+            "placeholder": "",
+            "helper": "The name of your organisation."            
+        },
         "minimum_moisture": {
             "label": "Minimum Moisture",
             "placeholder": "Ex: 30%",

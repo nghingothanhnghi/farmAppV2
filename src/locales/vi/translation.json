@@ -281,6 +281,11 @@
             "label": "Mã cảm biến (Tùy chọn)",
             "placeholder": "Vd: temperature, moisture, ec, water_level, etc...."
         },
+        "tenant_name":{
+            "label": "Tên tổ chức",
+            "placeholder": "",
+            "helper": "Tên tổ chức của bạn."            
+        },        
         "minimum_moisture": {
             "label": "Độ ẩm tối thiểu",
             "placeholder": "VD: 30%",
