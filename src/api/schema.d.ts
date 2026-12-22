@@ -4478,7 +4478,7 @@ export interface paths {
         };
         /**
          * Get All Templates
-         * @description Get all transformation templates
+         * @description Transformation templates of the caller's tenant (all of them for the super admin)
          */
         get: operations["get_all_templates_templates_get"];
         put?: never;
