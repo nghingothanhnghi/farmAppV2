@@ -4,9 +4,11 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as Yup from 'yup';
 import Form, { FormActions, FormGroup, FloatingLabelInput } from '../common/Form';
+import { IconEdit } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Badge from '../common/Badge';
+import Modal from '../common/Modal';
 import LinearProgress from '../common/LinearProgress';
 import ModuleBadges from './components/ModuleBadges';
 import { useAuth } from '../../contexts/authContext';
@@ -15,13 +17,9 @@ import useHasAnyRole from '../../hooks/useHasAnyRole';
 import { renameMyTenant } from '../../services/tenantService';
 import { tenantRenameSchema } from '../../validation/tenantValidation';
 import { toApiFailure } from '../../utils/tenantErrors';
-
-const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
-  <div className="grid gap-1 sm:grid-cols-3 sm:gap-6 py-3">
-    <dt className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</dt>
-    <dd className="sm:col-span-2 text-sm text-gray-900 dark:text-gray-100">{children}</dd>
-  </div>
-);
+import ContentList from '../common/contentList/ContentList';
+import ContentListItem from '../common/contentList/ContentListItem';
+import ListItemText from '../common/contentList/ListItemText';
 
 const MyTenantPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -32,6 +30,7 @@ const MyTenantPage: React.FC = () => {
   const [name, setName] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
     if (tenant) setName(tenant.name);
@@ -45,24 +44,52 @@ const MyTenantPage: React.FC = () => {
 
   const dirty = name.trim() !== tenant.name;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleOpenEdit = () => {
+    setName(tenant.name);
     setFieldError(null);
+    setEditing(true);
+  };
+
+  const handleCloseEdit = () => {
+    if (saving) return;
+
+    setName(tenant.name);
+    setFieldError(null);
+    setEditing(false);
+  };
+
+  const handleSave = async () => {
+    if (!canEdit || saving || !dirty) return;
+
+    setFieldError(null);
+
     try {
       await tenantRenameSchema.validate({ name });
     } catch (err) {
-      if (err instanceof Yup.ValidationError) setFieldError(t(err.message));
+      if (err instanceof Yup.ValidationError) {
+        setFieldError(t(err.message));
+      }
       return;
     }
 
     setSaving(true);
+
     try {
       await renameMyTenant({ name: name.trim() });
       await refreshTenant();
-      setAlert({ type: 'success', message: t('tenant.messages.renamed') });
+      setEditing(false);
+
+      setAlert({
+        type: 'success',
+        message: t('tenant.messages.renamed'),
+      });
     } catch (err) {
       const failure = toApiFailure(err, t, 'tenant.errors.save_failed');
-      if (failure.fieldErrors.name) setFieldError(failure.fieldErrors.name);
+
+      if (failure.fieldErrors.name) {
+        setFieldError(failure.fieldErrors.name);
+      }
+
       setAlert({ type: 'error', message: failure.message });
     } finally {
       setSaving(false);
@@ -73,51 +100,118 @@ const MyTenantPage: React.FC = () => {
     <div className="flex flex-col h-full min-h-0">
       <PageTitle title={t('tenant.my.title')} subtitle={t('tenant.my.subtitle')} />
       <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 p-4 space-y-4'>
-        <dl className="divide-y divide-gray-200 dark:divide-gray-800 border-y border-gray-200 dark:border-gray-800">
-          <Row label={t('tenant.fields.name')}>{tenant.name}</Row>
-          <Row label={t('tenant.fields.status')}>
-            <Badge
-              label={tenant.is_active ? t('tenant.status.active') : t('tenant.status.suspended')}
-              variant={tenant.is_active ? 'success' : 'danger'}
-            />
-          </Row>
-          <Row label={t('tenant.fields.user_count')}>{tenant.user_count ?? '–'}</Row>
-          <Row label={t('tenant.fields.created')}>
-            {tenant.created_at ? new Date(tenant.created_at).toLocaleDateString(i18n.language) : '–'}
-          </Row>
-          <Row label={t('tenant.fields.modules')}>
-            <ModuleBadges modules={tenant.modules} />
-          </Row>
-        </dl>
+        <ContentList>
+          <ContentListItem
+            left={<ListItemText title={t('tenant.fields.name')} />}
+            right={
+              <div className="flex items-center justify-end gap-3">
+                <span className="text-sm text-gray-900 dark:text-gray-100">
+                  {tenant.name}
+                </span>
+
+                {canEdit && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    rounded="lg"
+                    icon={<IconEdit size={16} />}
+                    label={t('btn.edit')}
+                    onClick={handleOpenEdit}
+                  />
+                )}
+              </div>
+            }
+          />
+          <ContentListItem
+            left={<ListItemText title={t('tenant.fields.status')} />}
+            right={
+              <Badge
+                label={tenant.is_active ? t('tenant.status.active') : t('tenant.status.suspended')}
+                variant={tenant.is_active ? 'success' : 'danger'}
+              />
+            }
+          />
+          <ContentListItem
+            left={<ListItemText title={t('tenant.fields.user_count')} />}
+            right={
+              <span className="text-sm text-gray-900 dark:text-gray-100">
+                {tenant.user_count ?? '–'}
+              </span>
+            }
+          />
+          <ContentListItem
+            left={<ListItemText title={t('tenant.fields.created')} />}
+            right={
+              <span className="text-sm text-gray-900 dark:text-gray-100">
+                {tenant.created_at
+                  ? new Date(tenant.created_at).toLocaleDateString(i18n.language)
+                  : '–'}
+              </span>
+            }
+          />
+          <ContentListItem
+            left={<ListItemText title={t('tenant.fields.modules')} />}
+            right={<ModuleBadges modules={tenant.modules} />}
+            className="items-start"
+            rightClassName="max-w-[65%]"
+          />
+        </ContentList>
 
         {canEdit && (
-          <Form onSubmit={handleSubmit} className="space-y-4">
-            <h2 className="text-base font-semibold text-zinc-950 dark:text-white">{t('tenant.my.rename_title')}</h2>
-            <FormGroup className="space-y-1">
-              <FloatingLabelInput
-                id="tenant_name"
-                name="name"
-                type="text"
-                label={t('tenant.fields.name')}
-                value={name}
-                alwaysFloat
-                onChange={(e) => setName(e.target.value)}
-                disabled={saving}
-                required
-              />
-              {fieldError && <p className="text-red-500 text-xs">{fieldError}</p>}
-            </FormGroup>
-            <FormActions className="flex justify-end gap-4">
-              <Button
-                type="submit"
-                label={saving ? t('btn.saving') : t('btn.save')}
-                variant="primary"
-                rounded="lg"
-                disabled={saving || !dirty}
-              />
-            </FormActions>
-          </Form>
+          <Modal
+            isOpen={editing}
+            onClose={handleCloseEdit}
+            title={t('tenant.my.rename_title')}
+            size="small"
+            content={
+              <div className="px-7 pb-4 space-y-4">
+                <FormGroup className="space-y-1">
+                  <FloatingLabelInput
+                    id="tenant_name"
+                    name="name"
+                    type="text"
+                    label={t('tenant.fields.name')}
+                    value={name}
+                    alwaysFloat
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      setFieldError(null);
+                    }}
+                    disabled={saving}
+                    required
+                  />
+
+                  {fieldError && (
+                    <p className="text-xs text-red-500">
+                      {fieldError}
+                    </p>
+                  )}
+                </FormGroup>
+              </div>
+            }
+            actions={
+              <div className="flex justify-end gap-2 w-full">
+
+                <Button
+                  label={saving ? t('btn.saving') : t('btn.save')}
+                  variant="primary"
+                  rounded="lg"
+                  disabled={saving || !dirty}
+                  onClick={handleSave}
+                />
+                <Button
+                  label={t('btn.cancel')}
+                  variant="secondary"
+                  rounded="lg"
+                  disabled={saving}
+                  onClick={handleCloseEdit}
+                />
+
+              </div>
+            }
+          />
         )}
+
       </div>
     </div>
   );
