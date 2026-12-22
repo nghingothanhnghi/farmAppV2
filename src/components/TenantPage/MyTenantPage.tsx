@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as Yup from 'yup';
-import Form, { FormActions, FormGroup, FloatingLabelInput } from '../common/Form';
+import { FormGroup, FloatingLabelInput } from '../common/Form';
 import { IconEdit } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
