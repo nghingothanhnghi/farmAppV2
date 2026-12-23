@@ -1284,7 +1284,8 @@
     "tenant": {
         "cancel": "Hủy",
         "retry": "Thử lại",
-        "unauthorized": "Không có quyền: bạn không được phép xem trang này.",
+        "access_denied": "Không có quyền truy cập",
+        "unauthorized": "Bạn không được phép xem trang này.",
         "no_modules": "Chưa bật module nào",
         "menu": {
             "my_tenant": "Tổ chức của tôi",

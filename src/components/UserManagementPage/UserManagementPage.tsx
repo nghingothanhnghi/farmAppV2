@@ -18,6 +18,7 @@ import PageTitle from '../common/PageTitle';
 import LinearProgress from '../common/LinearProgress';
 import DataGrid from '../common/dataGrid/dataGrid';
 import ActionButtons from '../common/dataGrid/actionButton';
+import AccessDenied from '../common/AccessDenied';
 import Button from '../common/Button';
 import DropdownButton from '../common/DropdownButton';
 import Modal from '../common/Modal';
@@ -425,7 +426,7 @@ const UserManagementPage: React.FC = () => {
   />;
 
   if (!isRoles) {
-    return <div className="text-red-500 font-semibold text-center mt-10">Unauthorized: You do not have access to view this page.</div>;
+    return <AccessDenied />
   }
 
   const tenantSelect = isSuperAdmin && (

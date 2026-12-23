@@ -6,6 +6,7 @@ import { IconArrowLeft, IconMoodEmpty, IconSearch } from '@tabler/icons-react';
 import Spinner from '../common/Spinner';
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
+import AccessDenied from '../common/AccessDenied';
 import EmptyState from '../common/EmptyState';
 import { FloatingLabelInput } from '../common/Form';
 import { useAlert } from '../../contexts/alertContext';
@@ -39,11 +40,7 @@ const ReportsPage: React.FC = () => {
   };
 
   if (!canView) {
-    return (
-      <div className="text-red-500 font-semibold text-center mt-10">
-        Unauthorized: You do not have access to view this page.
-      </div>
-    );
+    return <AccessDenied />
   }
 
   return (

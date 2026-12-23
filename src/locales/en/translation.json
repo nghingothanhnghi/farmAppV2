@@ -1280,6 +1280,7 @@
     "tenant": {
         "cancel": "Cancel",
         "retry": "Retry",
+        "access_denied": "Access denied",
         "unauthorized": "Unauthorized: You do not have access to view this page.",
         "no_modules": "No modules enabled",
         "menu": {

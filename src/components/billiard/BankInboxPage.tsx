@@ -9,6 +9,7 @@ import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Badge from '../common/Badge';
 import Modal from '../common/Modal';
+import AccessDenied from '../common/AccessDenied';
 import Tabs from '../common/Tabs';
 import EmptyState from '../common/EmptyState';
 import Spinner from '../common/Spinner';
@@ -37,11 +38,7 @@ const BankInboxPage: React.FC = () => {
   const [note, setNote] = useState('');
 
   if (!canView) {
-    return (
-      <div className="text-red-500 font-semibold text-center mt-10">
-        Unauthorized: You do not have access to view this page.
-      </div>
-    );
+    return <AccessDenied />
   }
 
   const closeIgnore = () => {

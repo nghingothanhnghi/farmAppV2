@@ -9,6 +9,7 @@ import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Badge from '../common/Badge';
 import Modal from '../common/Modal';
+import AccessDenied from '../common/AccessDenied';
 import Spinner from '../common/Spinner';
 import InlineNotice from '../common/InlineNotice';
 import { FormGroup, FormInput, FormLabel } from '../common/Form';
@@ -59,11 +60,7 @@ const BankAccountPage: React.FC = () => {
   const [historyTab, setHistoryTab] = useState<'accounts' | 'events'>('accounts');
 
   if (!canManage) {
-    return (
-      <div className="mt-10 text-center font-semibold text-red-500">
-        Unauthorized: You do not have access to view this page.
-      </div>
-    );
+    return <AccessDenied />
   }
 
   const trimmed = {

@@ -5,6 +5,7 @@ import { IconAlertTriangle, IconArrowLeft, IconPlus, IconRefresh, IconServer } f
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Badge from '../common/Badge';
+import AccessDenied from '../common/AccessDenied';
 import EmptyState from '../common/EmptyState';
 import LinearProgress from '../common/LinearProgress';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
@@ -41,7 +42,7 @@ const ControllersPage: React.FC = () => {
   };
 
   if (!canView) {
-    return <div className="mt-10 text-center font-semibold text-red-500">Unauthorized: You do not have access to view this page.</div>;
+    return <AccessDenied />
   }
 
   return (
