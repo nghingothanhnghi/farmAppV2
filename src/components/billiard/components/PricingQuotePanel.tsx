@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import { IconSportBillard, IconTimeDuration30 } from '@tabler/icons-react';
 import Button from '../../common/Button';
+import ContentList from '../../common/contentList/ContentList';
+import ContentListItem from '../../common/contentList/ContentListItem';
+import ListItemText from '../../common/contentList/ListItemText';
 import { FormGroup, FloatingLabelInput, FloatingLabelSelect } from '../../common/Form';
 import { billiardService } from '../../../services/billiard_service';
 import { usePackages } from '../../../hooks/usePackages';
@@ -14,15 +17,6 @@ import type { BilliardTable, PricingQuote } from '../../../models/interfaces/Bil
 interface Props {
   tables: BilliardTable[];
 }
-
-const Row: React.FC<{ label: string; value: React.ReactNode; bold?: boolean }> = ({ label, value, bold }) => (
-  <div className="grid grid-cols-1 gap-1 p-3 sm:grid-cols-3 sm:gap-4">
-    <dt className="font-medium text-gray-900 dark:text-white">{label}</dt>
-    <dd className={bold ? 'text-base font-bold text-gray-900 dark:text-white' : 'text-gray-800 dark:text-gray-100'}>
-      {value}
-    </dd>
-  </div>
-);
 
 const PricingQuotePanel: React.FC<Props> = ({ tables }) => {
   const [tableId, setTableId] = useState('');
@@ -128,30 +122,50 @@ const PricingQuotePanel: React.FC<Props> = ({ tables }) => {
       </div>
 
       {error && <p className="text-red-500 text-xs">{error}</p>}
-
       {quote && (
-        <dl className="-my-3 divide-y divide-gray-200 text-sm dark:divide-gray-700">
-          <Row label="Priced for" value={formatDateTime(quote.at)} />
-          <Row label="Rule" value={quote.rule_name || 'No rule matched (table rate)'} />
+        <ContentList className="text-sm">
+          <ContentListItem
+            left={<ListItemText title="Priced for" />}
+            right={formatDateTime(quote.at)}
+          />
+          <ContentListItem
+            left={<ListItemText title="Rule" />}
+            right={quote.rule_name || 'No rule matched (table rate)'}
+          />
           {quote.rule_type && (
-            <Row label="Billing" value={`${getBillingPolicyLabel(quote.rule_type)}${paramsText ? ` · ${paramsText}` : ''}`} />
+            <ContentListItem
+              left={<ListItemText title="Billing" />}
+              right={`${getBillingPolicyLabel(quote.rule_type)}${paramsText ? ` · ${paramsText}` : ''}`}
+            />
           )}
           {quote.hourly_rate != null && quote.hourly_rate !== '' && (
-            <Row label="Rate" value={`${formatMoneyString(quote.hourly_rate, currency)} / h`} />
+            <ContentListItem
+              left={<ListItemText title="Rate" />}
+              right={`${formatMoneyString(quote.hourly_rate, currency)} / h`}
+            />
           )}
           {quote.package_name && (
-            <Row
-              label="Package"
-              value={`${quote.package_name}${quote.package_minutes != null ? ` · ${formatDuration(quote.package_minutes)}` : ''}${
-                quote.package_price != null ? ` · ${formatMoneyString(quote.package_price, currency)}` : ''
-              }`}
+            <ContentListItem
+              left={<ListItemText title="Package" />}
+              right={`${quote.package_name}${quote.package_minutes != null ? ` · ${formatDuration(quote.package_minutes)}` : ''}${quote.package_price != null ? ` · ${formatMoneyString(quote.package_price, currency)}` : ''
+                }`}
             />
           )}
           {Number(quote.overtime_minutes ?? 0) > 0 && (
-            <Row label="Extra time (billed by the rule)" value={formatDuration(Number(quote.overtime_minutes))} />
+            <ContentListItem
+              left={<ListItemText title="Extra time (billed by the rule)" />}
+              right={formatDuration(Number(quote.overtime_minutes))}
+            />
           )}
-          <Row label={`Table fee (${quote.minutes} min)`} value={formatMoneyString(quote.fee, currency)} bold />
-        </dl>
+          <ContentListItem
+            left={<ListItemText title={`Table fee (${quote.minutes} min)`} />}
+            right={
+              <span className="text-base font-bold">
+                {formatMoneyString(quote.fee, currency)}
+              </span>
+            }
+          />
+        </ContentList>
       )}
     </div>
   );
