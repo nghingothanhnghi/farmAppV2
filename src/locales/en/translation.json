@@ -110,6 +110,7 @@
         "print": "Print",
         "print_preview_bill": "Print Bill (Ack)",
         "print_receipt": "Print Receipt",
+        "preview_pricing": "Preview Price",
         "pay": "Pay",
         "confirming": "Confirming...",
         "processing": "Processing...",

@@ -58,7 +58,7 @@ const PricingRulesPage: React.FC = () => {
         actions={
           <>
             <Button
-              label="Preview price"
+              label={t("btn.preview_pricing")}
               variant="secondary"
               icon={<IconCalculator size={16} />}
               iconPosition="left"
