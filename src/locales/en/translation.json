@@ -1281,7 +1281,7 @@
         "cancel": "Cancel",
         "retry": "Retry",
         "access_denied": "Access denied",
-        "unauthorized": "Unauthorized: You do not have access to view this page.",
+        "unauthorized": "You don't have permission to use this feature. Please contact a manager.",
         "no_modules": "No modules enabled",
         "menu": {
             "my_tenant": "My organisation",

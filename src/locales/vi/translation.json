@@ -1285,7 +1285,7 @@
         "cancel": "Hủy",
         "retry": "Thử lại",
         "access_denied": "Không có quyền truy cập",
-        "unauthorized": "Bạn không được phép xem trang này.",
+        "unauthorized": "Bạn không được phân quyền sử dụng tính năng này. Vui lòng liên hệ quản lý.",
         "no_modules": "Chưa bật module nào",
         "menu": {
             "my_tenant": "Tổ chức của tôi",

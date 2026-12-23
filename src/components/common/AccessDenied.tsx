@@ -33,7 +33,7 @@ const AccessDenied: React.FC<AccessDeniedProps> = ({
             `}
         >
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-500 dark:bg-red-500/10 dark:text-red-400">
-                {icon ?? <IconLockAccess size={24} />}
+                {icon ?? <IconLockAccess size={64} />}
             </div>
             <div className='space-y-2'>
                 <h1 className="text-xl font-semibold text-zinc-950 sm:text-xl/8 dark:text-white">
