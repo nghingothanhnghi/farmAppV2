@@ -219,8 +219,10 @@ const TenantManagementPage: React.FC = () => {
           name="search"
           type="search"
           label={t('tenant.list.search')}
+          placeholder='Nhap ten to chuc'
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
+          alwaysFloat
         />
       </div>
 
