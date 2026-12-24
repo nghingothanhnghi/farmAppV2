@@ -47,6 +47,7 @@ export const menuItems: MenuItem[] = [
     label: 'Scheduler Health',
     icon: IconCalendarCheck,
     to: '/scheduler-health',
+    roles: ['super_admin', 'admin'],
   },
   {
     id: 'devices-controller',
@@ -244,5 +245,6 @@ export const menuItems: MenuItem[] = [
     label: 'Payments',
     icon: IconCashRegister,
     to: '/payments',
+    roles: ['super_admin'],
   },
 ];
