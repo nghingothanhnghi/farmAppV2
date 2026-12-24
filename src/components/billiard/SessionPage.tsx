@@ -288,7 +288,7 @@ const SessionPage: React.FC = () => {
               onClick={() => setDiscountOpen(true)} />
           )}
           {!reviewPending && (
-            <Button label={t("btn.pay")} rounded="lg" disabled={busy} onClick={() => setPayOpen(true)} />
+            <Button label={t("btn.pay")} rounded="lg" disabled={busy} onClick={() => setPayOpen(true)} className='min-w-[150px]' />
           )}
         </div>
       )}
