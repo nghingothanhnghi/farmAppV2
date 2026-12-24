@@ -29,6 +29,8 @@ import {
   IconBuildingCommunity,
 } from '@tabler/icons-react';
 
+import { ADMIN_ROLES, MANAGER_ROLES, SUPER_ADMIN_ROLES } from './roleAccess';
+
 export interface MenuItem {
   id: string;
   label: string;
@@ -47,7 +49,7 @@ export const menuItems: MenuItem[] = [
     label: 'Scheduler Health',
     icon: IconCalendarCheck,
     to: '/scheduler-health',
-    roles: ['super_admin', 'admin'],
+    roles: ADMIN_ROLES,
   },
   {
     id: 'devices-controller',
@@ -169,30 +171,35 @@ export const menuItems: MenuItem[] = [
       },
       {
         id: 'billiard-bank-inbox',
+        roles: MANAGER_ROLES,
         label: 'menu.portal.billiard.bank_inbox',
         icon: IconCategory2,
         to: '/billiard/bank-inbox',
       },
       {
         id: 'billiard-bank-account',
+        roles: MANAGER_ROLES,
         label: 'menu.portal.billiard.bank_account',
         icon: IconBuildingBank,
         to: '/billiard/bank-account',
       },
       {
         id: 'billiard-reports',
+        roles: MANAGER_ROLES,
         label: 'menu.portal.billiard.reports',
         icon: IconChartBar,
         to: '/billiard/reports',
       },
       {
         id: 'billiard-pricing-rules',
+        roles: MANAGER_ROLES,
         label: 'menu.portal.billiard.pricing_rules',
         icon: IconTag,
         to: '/billiard/pricing-rules',
       },
       {
         id: 'billiard-packages',
+        roles: MANAGER_ROLES,
         label: 'menu.portal.billiard.packages',
         icon: IconPackage,
         to: '/billiard/packages',
@@ -205,6 +212,7 @@ export const menuItems: MenuItem[] = [
       },
       {
         id: 'billiard-controllers',
+        roles: MANAGER_ROLES,
         label: 'menu.portal.billiard.controllers',
         icon: IconDeviceDesktopAnalytics,
         to: '/billiard/controllers',
@@ -213,6 +221,7 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: 'users',
+    roles: ADMIN_ROLES,
     label: 'Users',
     icon: IconUserShield,
     to: '/users',
@@ -245,6 +254,6 @@ export const menuItems: MenuItem[] = [
     label: 'Payments',
     icon: IconCashRegister,
     to: '/payments',
-    roles: ['super_admin'],
+    roles: SUPER_ADMIN_ROLES,
   },
 ];
