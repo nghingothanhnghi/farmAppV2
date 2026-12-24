@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { deviceAdbService } from '../../../services/deviceAdbService';
 import Button from '../../common/Button';
 import Spinner from '../../common/Spinner';
+import { useAuth } from '../../../contexts/authContext';
 
 interface AdbStatus {
   status: string;
@@ -15,6 +16,8 @@ interface AdbStatus {
 }
 
 const DeviceConnectionGuide: React.FC = () => {
+  // ADB status and restart are server-wide actions: super_admin only.
+  const { isSuperAdmin } = useAuth();
   const [adbStatus, setAdbStatus] = useState<AdbStatus | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,8 +51,10 @@ const DeviceConnectionGuide: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchAdbStatus();
-  }, []);
+    if (isSuperAdmin) fetchAdbStatus();
+  }, [isSuperAdmin]);
+
+  if (!isSuperAdmin) return null;
 
   return (
     <div className="bg-white border border-gray-100 dark:bg-gray-900 dark:border-gray-700 shadow rounded-lg p-6">

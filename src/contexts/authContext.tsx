@@ -148,15 +148,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const getUser = async () => {
         try {
             const userData = await authService.getCurrentUser();
-            setUser(userData);
-
             // /auth/me now includes `roles`; only fall back to the extra
             // request for backends that don't return them yet.
             const userRoles = Array.isArray(userData.roles) && userData.roles.length > 0
                 ? userData.roles
                 : await authService.getUserRoles(userData.id);
-            setRoles(userRoles);
+            // Load the tenant BEFORE publishing the user: `hasModule` answers true while the tenant
+            // is unknown, so module-gated loading must not see an authenticated user without it.
             await refreshTenant();
+            setRoles(userRoles);
+            setUser(userData);
         } catch (error) {
             logout(); // token might be invalid or expired
         } finally {

@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
 import { useProduct } from "../hooks/useProduct";
+import { useAuth } from "./authContext";
 
 interface ProductProviderProps {
   children: ReactNode;
@@ -9,7 +10,8 @@ interface ProductProviderProps {
 const ProductContext = createContext<ReturnType<typeof useProduct> | null>(null);
 
 export const ProductProvider = ({ children }: ProductProviderProps) => {
-  const product = useProduct();
+  const { isAuthenticated, hasModule } = useAuth();
+  const product = useProduct(isAuthenticated && hasModule('product'));
 
   return (
     <ProductContext.Provider value={product}>

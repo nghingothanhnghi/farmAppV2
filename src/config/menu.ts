@@ -58,7 +58,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'ar-detection',
-    module: 'ai_vision',
+    module: 'camera',
     label: 'AR Object Detection',
     icon: IconCamera,
     to: '/ar-detection',
@@ -66,7 +66,8 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'model-training',
-    module: 'ai_vision',
+    module: 'camera',
+    roles: ['super_admin'],
     label: 'Train YOLOv8 Model',
     icon: IconBrain,
     to: '/model-training',
@@ -231,6 +232,7 @@ export const menuItems: MenuItem[] = [
 
   {
     id: 'migration',
+    module: 'data_pipeline',
     label: 'Data Migration',
     icon: IconAnalyze,
     to: '/migrate',

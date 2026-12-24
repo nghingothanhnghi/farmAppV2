@@ -112,9 +112,9 @@ export const objectDetectionService = {
     const wsBaseUrl = (API_BASE_URL || 'http://localhost:8000')
       .replace(/^http/, 'ws')
       .replace(/\/$/, '');
-    const wsUrl = `${wsBaseUrl}/object-detection/ws`;
-    console.log('[ObjectDetection WS] Connecting to', wsUrl);
-    return new WebSocket(wsUrl);
+    const token = localStorage.getItem('token') ?? '';
+    // Do not log this URL: it carries the token.
+    return new WebSocket(`${wsBaseUrl}/object-detection/ws?token=${encodeURIComponent(token)}`);
   },
 
   /**

@@ -9,6 +9,7 @@ import Tabs from "../common/Tabs";
 import WaterLevelBucket from '../common/chartCustom/WaterLevelBucket';
 import { IconPlus, IconArtboard, IconDashboard, IconTimeline, IconPhotoSensor, IconSettings, IconEyeSearch, IconGitCherryPick, IconActivity } from '@tabler/icons-react';
 import { useHydroSystem } from '../../hooks/useHydroSystem';
+import { useAuth } from '../../contexts/authContext';
 import type { SystemStatusPerDevice } from '../../models/interfaces/HydroSystem';
 
 // Import dashboard components
@@ -41,6 +42,8 @@ const HydroponicSystemPage: React.FC = () => {
   } = useHydroSystem();
 
   const { t } = useTranslation();
+  const { isSuperAdmin, hasModule } = useAuth();
+  const canUseCamera = hasModule('camera');
   const navigate = useNavigate();
 
   const [activeDeviceId, setActiveDeviceId] = useState<number | null>(null);
@@ -233,7 +236,7 @@ const HydroponicSystemPage: React.FC = () => {
         <div className="space-y-6">
           <div className='flex flex-col lg:flex-row gap-6 lg:h-[calc(100vh-325px)]'>
             <div className='flex-1 min-h-0'>
-              <CameraByLocation location={currentDevice?.location} />
+              {canUseCamera && <CameraByLocation location={currentDevice?.location} />}
             </div>
             <div className='lg:w-[350px] space-y-2 flex flex-col min-h-0'>
               {/* Location Panel */}
@@ -289,6 +292,7 @@ const HydroponicSystemPage: React.FC = () => {
                 onStop={() => { if (currentDevice?.device_id) actions.stopSystemScheduler(currentDevice.device_id); }}
                 onRestart={() => { if (currentDevice?.device_id) actions.restartSystemScheduler(currentDevice.device_id); }}
                 loading={loading}
+                canControl={isSuperAdmin}
                 title={t("hydro_system.cards.systemScheduler.label")}
                 summary={t("hydro_system.cards.systemScheduler.description")}
               />
@@ -422,14 +426,14 @@ const HydroponicSystemPage: React.FC = () => {
         </div>
       ),
     },
-    {
+    ...(canUseCamera ? [{
       id: "hardware",
       label: t("hydro_system.panels.hardwareDetection"),
       icon: <IconPhotoSensor stroke={2} size={18} />,
       content: activeTab === "hardware" && currentDevice?.location && (
         <HardwareDetection location={currentDevice.location} />
       ),
-    },
+    }] : []),
     {
       id: "ai-vision",
       label: t("hydro_system.panels.aiVision"),

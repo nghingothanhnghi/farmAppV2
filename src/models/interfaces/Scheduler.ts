@@ -3,6 +3,7 @@ export interface JobStatus {
   id: string;
   name: string;
   status: "running" | "stopped";
+  module?: string;
 }
 
 export interface SchedulerHealth {

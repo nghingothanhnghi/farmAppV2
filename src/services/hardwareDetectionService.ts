@@ -183,14 +183,12 @@ export const hardwareDetectionService = {
 
   connectWebSocket({
     locations = [],
-    userId = null,
     onMessage,
     onOpen,
     onError,
     onClose,
   }: {
     locations?: string[];
-    userId?: number | null;
     onMessage: (msg: any) => void;
     onOpen?: () => void;
     onError?: (event: Event) => void;
@@ -215,10 +213,10 @@ export const hardwareDetectionService = {
     // (it declares `locations: Optional[str]`, so repeated keys would keep only the last one)
     if (locations.length > 0) params.set('locations', locations.join(','));
 
-    if (userId !== null) params.append('user_id', String(userId));
+    // The server takes the user from the token.
+    params.set('token', localStorage.getItem('token') ?? '');
 
     const wsUrl = `${wsBaseUrl}/ws/hardware-detection?${params.toString()}`;
-    console.log('[WebSocket] Creating new connection to:', wsUrl);
 
     const socket = new WebSocket(wsUrl);
     hardwareSocket = socket;

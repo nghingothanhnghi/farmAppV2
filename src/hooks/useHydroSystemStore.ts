@@ -37,7 +37,7 @@ const createControlAction = (
     message,
 });
 
-export const useHydroSystemStore = (enabled = true) => {
+export const useHydroSystemStore = (enabled = true, cameraEnabled = true) => {
     const wsConnectedRef = useRef(false);
     const [deviceStatusList, setDeviceStatusList] = useState<SystemStatusPerDevice[]>([]);
     const [sensorData, setSensorData] = useState<SensorReading[]>([]);
@@ -425,15 +425,14 @@ export const useHydroSystemStore = (enabled = true) => {
 
     // WebSocket Connection Management
     // WebSocket Connection Management
-    const connectHardwareWebSocket = useCallback((locations: string[] = [], userId?: number) => {
+    const connectHardwareWebSocket = useCallback((locations: string[] = []) => {
         // Ref (not state) so the guard is never stale
-        if (wsConnectedRef.current) return;
+        if (!cameraEnabled || wsConnectedRef.current) return;
         wsConnectedRef.current = true;
 
         try {
             hardwareDetectionService.connectWebSocket({
                 locations,
-                userId,
                 onMessage: (message) => {
                     switch (message.type) {
                         case 'ping':
@@ -514,7 +513,7 @@ export const useHydroSystemStore = (enabled = true) => {
             setError('Failed to connect hardware detection WebSocket');
             console.error(err);
         }
-    }, []);
+    }, [cameraEnabled]);
 
     const disconnectHardwareWebSocket = useCallback(() => {
         wsConnectedRef.current = false;
@@ -653,17 +652,23 @@ export const useHydroSystemStore = (enabled = true) => {
         fetchSystemStatusPerDevice();
         fetchSensorData();
 
-        if (includeHardwareDetection) {
+        if (includeHardwareDetection && cameraEnabled) {
             fetchHardwareDetections(location);
             fetchDetectionSummaries(location);
             if (location) {
                 fetchLocationStatus(location);
             }
         }
-    }, [fetchSystemStatusPerDevice, fetchSensorData, fetchHardwareDetections, fetchDetectionSummaries, fetchLocationStatus]);
+    }, [fetchSystemStatusPerDevice, fetchSensorData, fetchHardwareDetections, fetchDetectionSummaries, fetchLocationStatus, cameraEnabled]);
 
     useEffect(() => {
         if (!enabled) {
+            // Logged out or module off: do not keep the previous session's data.
+            setDeviceStatusList([]);
+            setSensorData([]);
+            setAlerts([]);
+            setControlActions([]);
+            setError(null);
             setLoading(false);
             return;
         }
@@ -674,9 +679,10 @@ export const useHydroSystemStore = (enabled = true) => {
                 await Promise.all([
                     fetchSystemStatusPerDevice(),
                     fetchSensorData(),
-                    fetchAvailableLocations(),
-                    fetchHardwareTypes(),
-                    fetchConditionStatuses()
+                    // Hardware detection endpoints need the camera module.
+                    ...(cameraEnabled
+                        ? [fetchAvailableLocations(), fetchHardwareTypes(), fetchConditionStatuses()]
+                        : []),
                 ]);
             } catch {
                 setError('Failed to load initial data');
@@ -685,7 +691,7 @@ export const useHydroSystemStore = (enabled = true) => {
             }
         };
         init();
-    }, [enabled, fetchSystemStatusPerDevice, fetchSensorData, fetchAvailableLocations, fetchHardwareTypes, fetchConditionStatuses]);
+    }, [enabled, cameraEnabled, fetchSystemStatusPerDevice, fetchSensorData, fetchAvailableLocations, fetchHardwareTypes, fetchConditionStatuses]);
 
     useEffect(() => {
         // Only poll when logged in and devices exist
@@ -695,6 +701,15 @@ export const useHydroSystemStore = (enabled = true) => {
         return () => clearInterval(interval);
     }, [enabled, deviceStatusList.length, refreshData]);
 
+
+    useEffect(() => {
+        if (cameraEnabled) return;
+        disconnectHardwareWebSocket();
+        setHardwareDetections([]);
+        setLocationStatus({});
+        setDetectionSummaries([]);
+        setAvailableLocations([]);
+    }, [cameraEnabled, disconnectHardwareWebSocket]);
 
     // Cleanup WebSocket on unmount
     useEffect(() => {

@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { jackpotService } from '../services/jackpotService';
 import type { Draw, DrawCreateInput, Ticket, PrizeResult, TicketCreateInput, JackpotRules, PrizeHistorySummary, TicketCountStat, NumberFrequencyStat, SalesSummaryResponse, NextSuggestionResponse } from '../models/interfaces/Jackpot';
-export const useJackpot = () => {
+export const useJackpot = (enabled = true) => {
   const [rules, setRules] = useState<JackpotRules | null>(null);
   const [latestDraw, setLatestDraw] = useState<Draw | null>(null);
   const [currentDraw, setCurrentDraw] = useState<Draw | null>(null);
@@ -44,14 +44,10 @@ export const useJackpot = () => {
     }
   }, []);
 
-  /** ✅ Fetch or create the next *scheduled* draw */
+  /** ✅ Fetch the next *scheduled* draw (the backend creates it if none exists) */
   const fetchCurrentDraw = useCallback(async () => {
     try {
-      let draw = await jackpotService.getCurrentDraw();
-      if (!draw) {
-        console.warn('No scheduled draw found — creating one...');
-        draw = await jackpotService.createDraw({ draw_type: 'automatic' });
-      }
+      const draw = await jackpotService.getCurrentDraw();
 
       if (draw && draw.status === 'scheduled') {
         setCurrentDraw(draw);
@@ -252,6 +248,20 @@ export const useJackpot = () => {
 
   // 🔄 Initial fetch + auto polling every minute
   useEffect(() => {
+    if (!enabled) {
+      // Logged out or module off: no requests, no polling, no data from the previous session.
+      setRules(null);
+      setLatestDraw(null);
+      setCurrentDraw(null);
+      setTickets([]);
+      setPrizeHistory(null);
+      setTicketCountStats([]);
+      setNumberFrequency(null);
+      setSalesSummary(null);
+      setNextSuggestion(null);
+      setError(null);
+      return;
+    }
     fetchInitialData();
 
     const interval = setInterval(async () => {
@@ -267,7 +277,7 @@ export const useJackpot = () => {
     }, 60_000);
 
     return () => clearInterval(interval);
-  }, [fetchInitialData, fetchCurrentDraw, fetchLatestDraw]);
+  }, [enabled, fetchInitialData, fetchCurrentDraw, fetchLatestDraw]);
 
 
   useEffect(() => {

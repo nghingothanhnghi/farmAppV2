@@ -1281,6 +1281,10 @@
         "fullscreen": "Xem toàn màn hình",
         "exitFullscreen": "Thoát toàn màn hình"
     },
+    "product_detail": {
+        "load_failed": "Không tải được sản phẩm này.",
+        "not_found": "Không tìm thấy sản phẩm."
+    },
     "tenant": {
         "cancel": "Hủy",
         "retry": "Thử lại",
@@ -1318,7 +1322,8 @@
             "ai_vision": "AI Vision",
             "jackpot": "Jackpot",
             "android": "Thiết bị Android",
-            "camera": "Camera"
+            "camera": "Camera",
+            "data_pipeline": "Xử lý dữ liệu"
         },
         "my": {
             "title": "Tổ chức của tôi",

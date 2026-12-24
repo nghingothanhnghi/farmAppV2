@@ -10,6 +10,8 @@ interface SchedulerControlPanelProps {
   onStop: () => void;
   onRestart: () => void;
   loading?: boolean;
+  /** Start/stop/restart are super_admin only on the server; others just see the state. */
+  canControl?: boolean;
   // optionally supply a short title or show additional info
   title?: string;
   summary?: string;
@@ -21,6 +23,7 @@ const SchedulerControlPanel: React.FC<SchedulerControlPanelProps> = ({
   onStop,
   onRestart,
   loading = false,
+  canControl = true,
   title = 'System Automation',
   summary = 'Automated control based on sensor readings and thresholds',
 }) => {
@@ -67,40 +70,42 @@ const SchedulerControlPanel: React.FC<SchedulerControlPanelProps> = ({
           {summary}
         </div>
 
-        <div className="w-[180px] flex items-center justify-end space-x-2">
-          <ButtonGroup>
-            <Button
-              label={t("btn.start")}
-              icon={<IconPlayerPlay size={14} />}
-              iconOnly
-              variant="secondary"
-              onClick={handleStart}
-              disabled={loading || running === true}
-              className="flex-1"
-              size='xs'
-            />
-            <Button
-              label={t("btn.stop")}
-              icon={<IconPlayerStop size={14} />}
-              iconOnly
-              variant="secondary"
-              onClick={handleStop}
-              disabled={loading || running === false}
-              className="flex-1"
-              size='xs'
-            />
-            <Button
-              label={t("btn.restart")}
-              icon={<IconRefresh size={14} />}
-              iconOnly
-              variant="secondary"
-              onClick={handleRestart}
-              disabled={loading || running === false}
-              className="flex-1"
-              size='xs'
-            />
-          </ButtonGroup>
-        </div>
+        {canControl && (
+          <div className="w-[180px] flex items-center justify-end space-x-2">
+            <ButtonGroup>
+              <Button
+                label={t("btn.start")}
+                icon={<IconPlayerPlay size={14} />}
+                iconOnly
+                variant="secondary"
+                onClick={handleStart}
+                disabled={loading || running === true}
+                className="flex-1"
+                size='xs'
+              />
+              <Button
+                label={t("btn.stop")}
+                icon={<IconPlayerStop size={14} />}
+                iconOnly
+                variant="secondary"
+                onClick={handleStop}
+                disabled={loading || running === false}
+                className="flex-1"
+                size='xs'
+              />
+              <Button
+                label={t("btn.restart")}
+                icon={<IconRefresh size={14} />}
+                iconOnly
+                variant="secondary"
+                onClick={handleRestart}
+                disabled={loading || running === false}
+                className="flex-1"
+                size='xs'
+              />
+            </ButtonGroup>
+          </div>
+        )}
       </div>
     </div>
   );

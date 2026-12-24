@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import { plantBatchService } from "../services/plantBatchService";
 import type { PlantBatch } from "../models/interfaces/PlantBatch";
 
-export function usePlantBatches() {
+export function usePlantBatches(enabled = true) {
     const [batches, setBatches] = useState<PlantBatch[]>([]);
     const [currentBatch, setCurrentBatch] = useState<PlantBatch | null>(null);
 
@@ -123,8 +123,15 @@ export function usePlantBatches() {
     };
 
     useEffect(() => {
+        if (!enabled) {
+            // Logged out or module off: do not keep the previous session's data.
+            setBatches([]);
+            setCurrentBatch(null);
+            setError(null);
+            return;
+        }
         fetchBatches();
-    }, [fetchBatches]);
+    }, [enabled, fetchBatches]);
 
     return {
         batches,

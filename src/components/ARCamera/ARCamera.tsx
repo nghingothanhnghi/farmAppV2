@@ -3,6 +3,7 @@
 
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { useAlert } from '../../contexts/alertContext';
+import { useAuth } from '../../contexts/authContext';
 import { objectDetectionService } from '../../services/objectDetectionService';
 import { useCamera } from '../../hooks/useCamera';
 import { useStreaming } from '../../hooks/useStreaming';
@@ -16,6 +17,7 @@ import type { ARCameraProps, Detection, DetectionResult } from '../../models/int
 
 const ARCamera: React.FC<ARCameraProps> = ({ modelName = 'default', captureInterval = 500, onDetection, streamMode = 'http', showAnnotatedImage = true }) => {
   const { setAlert } = useAlert();
+  const { isSuperAdmin } = useAuth();
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -99,7 +101,7 @@ const ARCamera: React.FC<ARCameraProps> = ({ modelName = 'default', captureInter
           availableModels={availableModels}
           selectedModel={selectedModel}
           onSelect={setSelectedModel}
-          onDeleteRequest={confirmDeleteModel}
+          onDeleteRequest={isSuperAdmin ? confirmDeleteModel : undefined}
         />
       </div>
       <Modal

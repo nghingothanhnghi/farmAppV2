@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import { productService } from "../services/productService";
 import type { Product, ProductCreate, ProductUpdate, ProductVariant } from "../models/interfaces/Product";
 
-export const useProduct = () => {
+export const useProduct = (enabled = true) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [variantSKUs, setVariantSKUs] = useState<string[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -189,9 +189,17 @@ export const useProduct = () => {
 
   // Auto load products, variants on mount
   useEffect(() => {
+    if (!enabled) {
+      // Logged out or module off: do not keep the previous session's data.
+      setProducts([]);
+      setSelectedProduct(null);
+      setVariantSKUs([]);
+      setError(null);
+      return;
+    }
     fetchProducts();
     fetchAllVariantSKUs();   // 👈 NEW
-  }, [fetchProducts, fetchAllVariantSKUs]);
+  }, [enabled, fetchProducts, fetchAllVariantSKUs]);
 
   return {
     products,

@@ -22,7 +22,7 @@ import { IconPlus } from '@tabler/icons-react';
 const JackpotPage: React.FC = () => {
     const navigate = useNavigate();
     const [showAnnouncement, setShowAnnouncement] = useState(false);
-    const { user } = useAuth();
+    const { user, isSuperAdmin } = useAuth();
     const { latestDraw, currentDraw, rules, tickets, loading, error, actions, prizeHistory, ticketCountStats, numberFrequency, salesSummary, nextSuggestion } = useJackpotContext();
     const [numbers, setNumbers] = useState<number[]>([]);
     const [playType, setPlayType] = useState<PlayType>('basic');
@@ -191,6 +191,7 @@ const JackpotPage: React.FC = () => {
                 title="Jackpot 6/55"
                 subtitle="Tham gia quay số trúng thưởng với giải đặc biệt lên đến hàng tỷ đồng!. Chọn 6 số bất kỳ từ 01 đến 55."
                 actions={
+                    isSuperAdmin ? (
                     <Button
                         variant="secondary"
                         icon={<IconPlus size={18} />}
@@ -200,6 +201,7 @@ const JackpotPage: React.FC = () => {
                         className='bg-transparent'
                         onClick={() => navigate('/jackpot/create')}
                     />
+                    ) : undefined
                 }
             />
             <Tabs tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />

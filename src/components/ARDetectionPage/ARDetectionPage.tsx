@@ -6,8 +6,10 @@ import type { DetectionResult, Detection } from '../../models/interfaces/Camera'
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import './ARDetectionPage.css';
+import { useAuth } from '../../contexts/authContext';
 
 const ARDetectionPage: React.FC = () => {
+  const { isSuperAdmin } = useAuth();
   const navigate = useNavigate();
   const [detectionResults, setDetectionResults] = useState<DetectionResult | null>(null);
   const [streamMode, setStreamMode] = useState<'websocket' | 'http'>('http');
@@ -46,12 +48,14 @@ const ARDetectionPage: React.FC = () => {
         title="AR Object Detection"
         actions={
           <>
-            <Button
-              label="Train Custom Model"
-              onClick={() => navigate('/model-training')}
-              variant="secondary"
-              rounded='lg'
-            />
+            {isSuperAdmin && (
+              <Button
+                label="Train Custom Model"
+                onClick={() => navigate('/model-training')}
+                variant="secondary"
+                rounded='lg'
+              />
+            )}
             <Button
               label={showModelSelector ? 'Hide Model Options' : 'Show Model Options'}
               onClick={toggleModelSelector}

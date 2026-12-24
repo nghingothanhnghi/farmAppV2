@@ -7,7 +7,8 @@ interface Props {
     availableModels: string[];
     selectedModel: string;
     onSelect: (model: string) => void;
-    onDeleteRequest: (model: string) => void;
+    /** Omit to hide the delete buttons. */
+    onDeleteRequest?: (model: string) => void;
 }
 
 const ModelSelector: React.FC<Props> = ({ availableModels, selectedModel, onSelect, onDeleteRequest }) => {
@@ -47,7 +48,7 @@ const ModelSelector: React.FC<Props> = ({ availableModels, selectedModel, onSele
                         active={selectedModel === model}
                         onClick={() => onSelect(model)}
                     />
-                    {model !== 'default' && (
+                    {model !== 'default' && onDeleteRequest && (
                         <button onClick={() => onDeleteRequest(model)} className="text-red-500 hover:text-red-700 ml-2">
                             <IconMinus size={18} />
                         </button>

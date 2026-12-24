@@ -1,6 +1,7 @@
 // src/context/PlantBatchContext.tsx
 import React, { createContext, useContext } from "react";
 import { usePlantBatches } from "../hooks/usePlantBatches";
+import { useAuth } from "./authContext";
 import type { PlantBatch } from "../models/interfaces/PlantBatch";
 
 type PlantBatchContextType = {
@@ -20,7 +21,8 @@ type PlantBatchContextType = {
 const PlantBatchContext = createContext<PlantBatchContextType | undefined>(undefined);
 
 export const PlantBatchProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const value = usePlantBatches();
+  const { isAuthenticated, hasModule } = useAuth();
+  const value = usePlantBatches(isAuthenticated && hasModule('hydro'));
 
   return (
     <PlantBatchContext.Provider value={value}>

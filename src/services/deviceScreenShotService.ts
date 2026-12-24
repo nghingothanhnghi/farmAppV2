@@ -38,7 +38,8 @@ export const deviceScreenShotService = {
     // Convert http/https to ws/wss
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const host = API_BASE_URL.replace(/^https?:\/\//, '');
-    const wsUrl = `${protocol}//${host}/screen/stream/${deviceSerial}`;
+    const token = localStorage.getItem('token') ?? '';
+    const wsUrl = `${protocol}//${host}/screen/stream/${deviceSerial}?token=${encodeURIComponent(token)}`;
     const ws = new WebSocket(wsUrl);
 
     ws.onmessage = (event) => {

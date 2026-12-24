@@ -112,7 +112,9 @@ function App() {
           {/* Public pages (PageLayout) */}
           <Route element={<PageLayout />}>
             <Route path="/wishlist" element={<WishlistPage />} />
-            <Route path="/products/:id" element={<ProductDetailPage />} />
+            <Route element={<ModuleRoute module="product" />}>
+              <Route path="/products/:id" element={<PrivateRoute><ProductDetailPage /></PrivateRoute>} />
+            </Route>
           </Route>
 
 
@@ -302,18 +304,31 @@ function App() {
                 path="/jackpot/create"
                 element={
                   <PrivateRoute>
-                    <CreateDrawPage />
+                    <RoleRoute roles={['super_admin']}>
+                      <CreateDrawPage />
+                    </RoleRoute>
                   </PrivateRoute>
                 }
               />
             </Route>
 
             {/* Other dashboard features */}
-            <Route path="/migrate" element={<MigrationPage />} />
-            <Route path="/add-transform-data" element={<MigrationWizardPage />} />
-            <Route element={<ModuleRoute module="ai_vision" />}>
-              <Route path="/ar-detection" element={<ARDetectionPage />} />
-              <Route path="/model-training" element={<ModelTrainingPage />} />
+            <Route element={<ModuleRoute module="data_pipeline" />}>
+              <Route path="/migrate" element={<PrivateRoute><MigrationPage /></PrivateRoute>} />
+              <Route path="/add-transform-data" element={<PrivateRoute><MigrationWizardPage /></PrivateRoute>} />
+            </Route>
+            <Route element={<ModuleRoute module="camera" />}>
+              <Route path="/ar-detection" element={<PrivateRoute><ARDetectionPage /></PrivateRoute>} />
+              <Route
+                path="/model-training"
+                element={
+                  <PrivateRoute>
+                    <RoleRoute roles={['super_admin']}>
+                      <ModelTrainingPage />
+                    </RoleRoute>
+                  </PrivateRoute>
+                }
+              />
             </Route>
             <Route element={<ModuleRoute module="hydro" />}>
               <Route

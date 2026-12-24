@@ -1277,6 +1277,10 @@
         "fullscreen": "Fullscreen",
         "exitFullscreen": "Exit fullscreen"
     },
+    "product_detail": {
+        "load_failed": "Could not load this product.",
+        "not_found": "Product not found."
+    },
     "tenant": {
         "cancel": "Cancel",
         "retry": "Retry",
@@ -1314,7 +1318,8 @@
             "ai_vision": "AI Vision",
             "jackpot": "Jackpot",
             "android": "Android devices",
-            "camera": "Camera"
+            "camera": "Camera",
+            "data_pipeline": "Data pipeline"
         },
         "my": {
             "title": "My organisation",
