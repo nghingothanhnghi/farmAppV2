@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 import {
   IconAlertCircle,
   IconCirclePlus,
+  IconDeviceMobile,
   IconPencil,
   IconPlayerPause,
   IconPlayerPlay,
@@ -23,6 +24,7 @@ import { FloatingLabelInput } from '../common/Form';
 import ModuleBadges from '../TenantPage/components/ModuleBadges';
 import TenantFormModal from './components/TenantFormModal';
 import TenantEditModal, { type TenantEditMode } from './components/TenantEditModal';
+import TenantDevicesModal from './components/TenantDevicesModal';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
 import { useTenants } from '../../hooks/useTenants';
 import { useAlert } from '../../contexts/alertContext';
@@ -49,6 +51,7 @@ const TenantManagementPage: React.FC = () => {
   const [createOpen, setCreateOpen] = useState(false);
   const [editing, setEditing] = useState<{ tenant: Tenant; mode: TenantEditMode } | null>(null);
   const [toggling, setToggling] = useState<Tenant | null>(null);
+  const [devicesFor, setDevicesFor] = useState<Tenant | null>(null);
 
   // Debounce the search box; a new search always starts on page 1.
   useEffect(() => {
@@ -118,7 +121,7 @@ const TenantManagementPage: React.FC = () => {
       {
         headerName: '',
         field: 'actions',
-        width: 190,
+        width: 220,
         filter: false,
         sortable: false,
         resizable: false,
@@ -157,6 +160,16 @@ const TenantManagementPage: React.FC = () => {
                 rounded="full"
                 className={data.is_active ? 'bg-transparent text-red-500' : 'bg-transparent text-green-600'}
                 onClick={() => setToggling(data)}
+              />
+              <Button
+                label={t('tenant.actions.assign_phones')}
+                icon={<IconDeviceMobile size={16} stroke={1.5} />}
+                iconOnly
+                variant="secondary"
+                size="xs"
+                rounded="full"
+                className="bg-transparent"
+                onClick={() => setDevicesFor(data)}
               />
               <Button
                 label={t('tenant.actions.open_users')}
@@ -250,6 +263,8 @@ const TenantManagementPage: React.FC = () => {
         knownModules={knownModules}
         onSubmit={actions.update}
       />
+
+      <TenantDevicesModal tenant={devicesFor} onClose={() => setDevicesFor(null)} />
 
       <Modal
         showCloseButton={false}

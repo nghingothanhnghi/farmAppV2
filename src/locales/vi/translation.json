@@ -1347,12 +1347,23 @@
             "modules_for": "Module được bật cho {{name}}",
             "modules_note": "Thay đổi có hiệu lực ngay. Thành viên sẽ mất quyền truy cập các module bị tắt."
         },
+        "devices": {
+            "title": "Điện thoại của {{name}}",
+            "assigned": "Đã gán",
+            "assign": "Gán",
+            "move": "Chuyển sang đây",
+            "remove": "Gỡ",
+            "sync": "Quét điện thoại",
+            "empty": "Chưa có điện thoại nào được đăng ký. Hãy kết nối điện thoại với máy chủ rồi quét.",
+            "no_android": "Tenant này chưa bật module Android nên thành viên không dùng được điện thoại đã gán."
+        },
         "actions": {
             "edit_modules": "Chỉnh sửa module",
             "rename": "Đổi tên",
             "suspend": "Tạm ngưng",
             "reactivate": "Kích hoạt lại",
-            "open_users": "Xem người dùng"
+            "open_users": "Xem người dùng",
+            "assign_phones": "Gán điện thoại"
         },
         "confirm": {
             "suspend_title": "Tạm ngưng \"{{name}}\"?",

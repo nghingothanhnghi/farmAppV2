@@ -1343,12 +1343,23 @@
             "modules_for": "Modules enabled for {{name}}",
             "modules_note": "Changes apply immediately. Members lose access to modules that are switched off."
         },
+        "devices": {
+            "title": "Phones for {{name}}",
+            "assigned": "Assigned",
+            "assign": "Assign",
+            "move": "Move here",
+            "remove": "Remove",
+            "sync": "Scan phones",
+            "empty": "No registered phones. Connect a phone to the server, then scan.",
+            "no_android": "This tenant does not have the Android module, so its members cannot use assigned phones."
+        },
         "actions": {
             "edit_modules": "Edit modules",
             "rename": "Rename",
             "suspend": "Suspend",
             "reactivate": "Reactivate",
-            "open_users": "Open users"
+            "open_users": "Open users",
+            "assign_phones": "Assign phones"
         },
         "confirm": {
             "suspend_title": "Suspend \"{{name}}\"?",
