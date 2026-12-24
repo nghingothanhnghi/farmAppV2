@@ -42,7 +42,11 @@ const ProductDetailPage: React.FC = () => {
     <div>
       <h1>{product.name}</h1>
       <img src={product.image_url} alt={product.name} />
-      <p>{product.description}</p>
+      {/* HTML from the rich text editor; the API strips scripts before sending it. */}
+      <div
+        className="[&_h2]:text-xl [&_h3]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_a]:underline"
+        dangerouslySetInnerHTML={{ __html: product.description ?? '' }}
+      />
     </div>
   );
 };
