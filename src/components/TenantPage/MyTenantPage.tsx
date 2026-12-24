@@ -114,6 +114,7 @@ const MyTenantPage: React.FC = () => {
                     type="button"
                     variant="outline"
                     rounded="lg"
+                    size='sm'
                     icon={<IconEdit size={16} />}
                     label={t('btn.edit')}
                     onClick={handleOpenEdit}
