@@ -7,6 +7,8 @@ import PageTitle from "../common/PageTitle";
 import Button from "../common/Button";
 import SideContentPanel from "../common/SideContentPanel";
 import { useSideContent } from "../../hooks/useSideContent";
+import useHasAnyRole from "../../hooks/useHasAnyRole";
+import { MANAGER_ROLES } from "../../config/roleAccess";
 import ProductForm from "./components/ProductForm";
 
 type PanelState =
@@ -17,6 +19,8 @@ type PanelState =
 const ProductManagementPage: React.FC = () => {
     const { sideOpen, openSide, closeSide } = useSideContent();
     const { t } = useTranslation();
+    // Staff can only view; the server enforces the same rule.
+    const canEdit = useHasAnyRole(MANAGER_ROLES);
 
     // ✅ NEW: store state instead of JSX
     const [panel, setPanel] = useState<PanelState>(null);
@@ -43,7 +47,7 @@ const ProductManagementPage: React.FC = () => {
             <PageTitle
                 title={t("products.page_title")}
                 subtitle={t("products.sub_title")}
-                actions={(
+                actions={canEdit && (
                     <Button
                         type="button"
                         label={t("btn.add_product")}
@@ -56,7 +60,7 @@ const ProductManagementPage: React.FC = () => {
                 )}
             />
             <div className="mx-auto">
-                <ProductList onEdit={handleEditProduct} />
+                <ProductList canEdit={canEdit} onEdit={handleEditProduct} />
             </div>
             {/* ✅ Slide-in side panel */}
             {/* ✅ Render ProductForm HERE (stable) */}

@@ -13,12 +13,14 @@ interface ProductCardProps {
     product: Product;
     onDelete?: (id: number) => void;
     onEdit?: (id: number) => void;
+    canEdit?: boolean;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
     product,
     onDelete,
-    onEdit
+    onEdit,
+    canEdit = false,
 }) => {
     const { t } = useTranslation();
     const [isHovered, setIsHovered] = useState(false);
@@ -82,27 +84,31 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             >
                 <div className="bg-white dark:bg-gray-900 space-x-1 rounded-full shadow-md flex items-center p-1">
                     <CartActionButton product={product} size="sm" rounded="full" />
-                    <Button
-                        variant="secondary"
-                        icon={<IconEdit size={18} />}
-                        iconOnly
-                        label={t("btn.edit")}
-                        className="bg-transparent"
-                        onClick={() => onEdit?.(product.id)}
-                        rounded="full"
-                        size="sm"
-                    />
+                    {canEdit && (
+                        <>
+                        <Button
+                            variant="secondary"
+                            icon={<IconEdit size={18} />}
+                            iconOnly
+                            label={t("btn.edit")}
+                            className="bg-transparent"
+                            onClick={() => onEdit?.(product.id)}
+                            rounded="full"
+                            size="sm"
+                        />
 
-                    <Button
-                        variant="secondary"
-                        icon={<IconTrash size={18} />}
-                        iconOnly
-                        label="Delete"
-                        className='bg-transparent'
-                        onClick={() => onDelete?.(product.id)}
-                        rounded='full'
-                        size="sm"
-                    />
+                        <Button
+                            variant="secondary"
+                            icon={<IconTrash size={18} />}
+                            iconOnly
+                            label="Delete"
+                            className='bg-transparent'
+                            onClick={() => onDelete?.(product.id)}
+                            rounded='full'
+                            size="sm"
+                        />
+                        </>
+                    )}
                 </div>
             </HoverSlideIn>
         </div>
