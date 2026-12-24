@@ -1107,8 +1107,15 @@
     },
     "paymentMethods": {
         "cash": "Cash",
+        "cash_helper": "Collected at the counter",
         "creditCard": "Credit Card",
-        "transferBank": "Bank Transfer"
+        "creditCard_helper": "Pay by credit or debit card",
+        "split": "Split",
+        "split_helper": "Cash and bank transfer together",
+        "transferBank": "Bank Transfer",
+        "transferBank_helper": "Customer scans a QR and transfers",
+        "transferBank_title": "Customer scans a QR code and transfers the payment.",
+        "transferBank_description": "No bank account is set up, so the transfer will show no QR. Ask a manager to set it up."
     },
     "pricing": {
         "ruleTypes": {

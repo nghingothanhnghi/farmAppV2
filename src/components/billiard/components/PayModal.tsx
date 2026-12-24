@@ -472,7 +472,7 @@ const PayModal: React.FC<Props> = ({
                               <div className='flex-1'>
                                 <div className='flex items-center justify-between mb-1'>
                                   <h4 className="text-sm font-bold text-gray-600 dark:text-gray-300">
-                                    Customer scans a QR code and transfers the payment.
+                                    {t("paymentMethods.transferBank_title")}
                                   </h4>
                                 </div>
                                 {bankLoaded && (
@@ -481,7 +481,7 @@ const PayModal: React.FC<Props> = ({
                                   >
                                     {bankAccount
                                       ? `Paying to: ${bankAccount.account_name}, ${maskAccountNo(bankAccount.account_no)}`
-                                      : 'No bank account is set up, so the transfer will show no QR. Ask a manager to set it up.'}
+                                      : t("paymentMethods.transferBank_description")}
                                   </p>
                                 )}
                               </div>

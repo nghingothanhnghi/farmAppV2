@@ -1106,8 +1106,14 @@
     },
     "paymentMethods": {
         "cash": "Tiền mặt",
+        "cash_helper": "Thanh toán trực tiếp tại quầy.",        
         "creditCard": "Thẻ tín dụng",
-        "transferBank": "Chuyển khoản ngân hàng"
+        "creditCard_helper": "Thanh toán bằng thẻ tín dụng",
+        "split": "Thanh toán kết hợp",
+        "split_helper": "Kết hợp thanh toán bằng tiền mặt và chuyển khoản ngân hàng.",        
+        "transferBank": "Chuyển khoản ngân hàng",
+        "transferBank_title": "Khách hàng quét mã QR và thực hiện chuyển khoản thanh toán.",
+        "transferBank_description": "Hiện chưa thiết lập tài khoản ngân hàng nên mã QR sẽ không được hiển thị. Vui lòng liên hệ quản lý để được hỗ trợ thiết lập tài khoản ngân hàng."        
     },
     "pricing": {
         "ruleTypes": {
