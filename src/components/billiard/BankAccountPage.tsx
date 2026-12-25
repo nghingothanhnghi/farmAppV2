@@ -10,6 +10,9 @@ import Button from '../common/Button';
 import Badge from '../common/Badge';
 import Modal from '../common/Modal';
 import AccessDenied from '../common/AccessDenied';
+import ContentList from '../common/contentList/ContentList';
+import ContentListItem from '../common/contentList/ContentListItem';
+import ListItemText from '../common/contentList/ListItemText';
 import Spinner from '../common/Spinner';
 import InlineNotice from '../common/InlineNotice';
 import { FormGroup, FormInput, FormLabel } from '../common/Form';
@@ -191,14 +194,6 @@ const BankAccountPage: React.FC = () => {
     }
   };
 
-  const row = (label: string, value: string | null) =>
-    value ? (
-      <div className="flex justify-between gap-4 text-sm">
-        <dt className="text-gray-500 dark:text-gray-400">{label}</dt>
-        <dd className="text-right font-medium text-gray-900 dark:text-white break-all">{value}</dd>
-      </div>
-    ) : null;
-
   return (
     <div className="space-y-6">
       <PageTitle
@@ -240,13 +235,31 @@ const BankAccountPage: React.FC = () => {
               </div>
               {current ? (
                 <>
-                  <dl className="space-y-1.5">
-                    {row('Account holder', current.account_name)}
-                    {row('Account number', current.account_no)}
-                    {row('Bank BIN', current.bank_bin)}
-                    {row('Bank code', current.bank_code)}
-                    {row('Saved', formatDateTime(current.created_at))}
-                  </dl>
+                  <ContentList divided={false}>
+                    <ContentListItem
+                      left={<ListItemText title="Account holder" />}
+                      right={current.account_name}
+                    />
+                    <ContentListItem
+                      left={<ListItemText title="Account number" />}
+                      right={current.account_no}
+                    />
+                    <ContentListItem
+                      left={<ListItemText title="Bank BIN" />}
+                      right={current.bank_bin}
+                    />
+                    {current.bank_code && (
+                      <ContentListItem
+                        left={<ListItemText title="Bank code" />}
+                        right={current.bank_code}
+                      />
+                    )}
+                    <ContentListItem
+                      left={<ListItemText title="Saved" />}
+                      right={formatDateTime(current.created_at)}
+                    />
+                  </ContentList>
+
                   <div className="flex justify-end gap-2">
                     <Button label="Correct name" variant="secondary" rounded="lg" size="sm" onClick={() => openRename(current)} />
                     <Button label="Turn off" variant="danger" rounded="lg" size="sm" onClick={() => setDeactivateOpen(true)} />
@@ -329,25 +342,62 @@ const BankAccountPage: React.FC = () => {
                 <Button label="Accounts" size="sm" rounded="full" variant={historyTab === 'accounts' ? 'primary' : 'secondary'} onClick={() => setHistoryTab('accounts')} />
                 <Button label="Events" size="sm" rounded="full" variant={historyTab === 'events' ? 'primary' : 'secondary'} onClick={() => setHistoryTab('events')} />
               </div>
+              <ContentList>
+                {historyTab === 'accounts'
+                  ? accounts.map((a: BankAccount) => (
+                    <ContentListItem
+                      key={a.id}
+                      left={
+                          <ListItemText 
+                            title={a.account_name} 
+                            description={`${a.bank_code ? `${a.bank_code} · ` : ''}${a.bank_bin} · ${maskAccountNo(a.account_no)} · ${formatDateTime(a.created_at)}`} />
+                      }
+                      right={
+                        <Badge
+                          label={a.is_active ? 'Active' : 'Inactive'}
+                          variant={a.is_active ? 'success' : 'gray'}
+                          size="xsmall"
+                        />
+                      }
+                    />
+                  ))
+                  : events.map((ev: BankAccountEvent) => (
+                    <ContentListItem
+                      key={ev.id}
+                      left={
+                        <ListItemText
+                          title={EVENT_LABELS[ev.event_type] ?? ev.event_type.replace(/_/g, ' ')}
+                        />
+                      }
+                      right={formatDateTime(ev.created_at)}
+                    />
+                  ))}
+
+                {(historyTab === 'accounts' ? accounts.length : events.length) === 0 && (
+                  <ContentListItem
+                    left={<ListItemText title="Nothing here yet." />}
+                  />
+                )}
+              </ContentList>
               <ul className="divide-y divide-gray-200 rounded-lg border border-gray-100 bg-white dark:divide-white/5 dark:border-white/5 dark:bg-gray-900">
                 {historyTab === 'accounts'
                   ? accounts.map((a: BankAccount) => (
-                      <li key={a.id} className="flex items-center justify-between gap-3 p-3 text-sm">
-                        <div className="min-w-0">
-                          <p className="truncate font-medium text-gray-900 dark:text-white">{a.account_name}</p>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
-                            {a.bank_code ? `${a.bank_code} · ` : ''}{a.bank_bin} · {maskAccountNo(a.account_no)} · {formatDateTime(a.created_at)}
-                          </p>
-                        </div>
-                        <Badge label={a.is_active ? 'Active' : 'Inactive'} variant={a.is_active ? 'success' : 'gray'} size="xsmall" />
-                      </li>
-                    ))
+                    <li key={a.id} className="flex items-center justify-between gap-3 p-3 text-sm">
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-gray-900 dark:text-white">{a.account_name}</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          {a.bank_code ? `${a.bank_code} · ` : ''}{a.bank_bin} · {maskAccountNo(a.account_no)} · {formatDateTime(a.created_at)}
+                        </p>
+                      </div>
+                      <Badge label={a.is_active ? 'Active' : 'Inactive'} variant={a.is_active ? 'success' : 'gray'} size="xsmall" />
+                    </li>
+                  ))
                   : events.map((ev: BankAccountEvent) => (
-                      <li key={ev.id} className="flex items-center justify-between gap-3 p-3 text-sm">
-                        <span className="text-gray-900 dark:text-white">{EVENT_LABELS[ev.event_type] ?? ev.event_type.replace(/_/g, ' ')}</span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400">{formatDateTime(ev.created_at)}</span>
-                      </li>
-                    ))}
+                    <li key={ev.id} className="flex items-center justify-between gap-3 p-3 text-sm">
+                      <span className="text-gray-900 dark:text-white">{EVENT_LABELS[ev.event_type] ?? ev.event_type.replace(/_/g, ' ')}</span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">{formatDateTime(ev.created_at)}</span>
+                    </li>
+                  ))}
                 {(historyTab === 'accounts' ? accounts.length : events.length) === 0 && (
                   <li className="p-3 text-center text-xs text-gray-500 dark:text-gray-400">Nothing here yet.</li>
                 )}
@@ -360,7 +410,7 @@ const BankAccountPage: React.FC = () => {
       {/* Summary before saving */}
       <Modal
         isOpen={confirmOpen}
-        onClose={busy ? () => {} : () => setConfirmOpen(false)}
+        onClose={busy ? () => { } : () => setConfirmOpen(false)}
         title="Save this account?"
         size="small"
         content={
@@ -383,7 +433,7 @@ const BankAccountPage: React.FC = () => {
       {/* Correct the holder name / bank code (bank and number cannot be edited) */}
       <Modal
         isOpen={renameOpen}
-        onClose={busy ? () => {} : () => setRenameOpen(false)}
+        onClose={busy ? () => { } : () => setRenameOpen(false)}
         title="Correct the account"
         size="small"
         content={
@@ -413,7 +463,7 @@ const BankAccountPage: React.FC = () => {
       {/* Confirm before turning off */}
       <Modal
         isOpen={deactivateOpen}
-        onClose={busy ? () => {} : () => setDeactivateOpen(false)}
+        onClose={busy ? () => { } : () => setDeactivateOpen(false)}
         title="Turn off the bank account?"
         size="small"
         content={
