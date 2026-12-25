@@ -1,5 +1,6 @@
 // src/models/interfaces/CashDrawer.ts
 // Shifts (/payments/shifts...). Money = decimal STRINGS ("1000000.00"); VND has no decimals.
+import type { BillPaymentMethod } from './Billiard';
 
 export interface Shift {
   id: number;
@@ -19,7 +20,8 @@ export interface Shift {
 }
 
 export interface MethodTotals {
-  method: string;
+  // method: string;
+  method: BillPaymentMethod,
   received_count: number;
   received_total: string;
   voided_total: string;

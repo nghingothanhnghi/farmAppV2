@@ -8,6 +8,7 @@ import type { Shift, ShiftSummary } from '../../../models/interfaces/CashDrawer'
 import {
   getShiftStatusLabel,
   getShiftStatusVariant,
+  getPaymentModeLabel,
 } from '../../../utils/status';
 
 const Row: React.FC<{ label: string; value: React.ReactNode; bold?: boolean }> = ({ label, value, bold }) => (
@@ -112,7 +113,7 @@ const ShiftSummaryView: React.FC<{ shift: ShiftSummary }> = ({ shift }) => {
           {shift.methods.map((m) => (
             <div key={m.method} className="flex items-center justify-between gap-3 text-sm">
               <span className="text-gray-700 dark:text-gray-200">
-                {m.method.replace('_', ' ')} · {m.received_count}
+                 {getPaymentModeLabel(m.method)} · {m.received_count}
               </span>
               <span className="text-gray-800 dark:text-gray-100">
                 {formatMoneyString(m.net_total)}
