@@ -19,6 +19,7 @@ import Badge from '../common/Badge';
 import Modal from '../common/Modal';
 import DataGrid from '../common/dataGrid/dataGrid';
 import Pagination from '../common/Pagination';
+import AccessDenied from '../common/AccessDenied';
 import LinearProgress from '../common/LinearProgress';
 import { FloatingLabelInput } from '../common/Form';
 import ModuleBadges from '../TenantPage/components/ModuleBadges';
@@ -189,7 +190,7 @@ const TenantManagementPage: React.FC = () => {
   );
 
   if (!isSuperAdmin) {
-    return <div className="text-red-500 font-semibold text-center mt-10">{t('tenant.unauthorized')}</div>;
+    return <AccessDenied/>;
   }
 
   const suspending = toggling?.is_active ?? true;
