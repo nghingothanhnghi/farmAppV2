@@ -37,6 +37,9 @@
                 "packages": "Packages",
                 "shifts": "Shifts",
                 "controllers": "Controllers"
+            },
+            "products": {
+                "product_label": "Products"
             }
         }
     },
@@ -147,7 +150,10 @@
         "add_product": "Add Product",
         "reserve_table": "Reserve",
         "release": "Release",
-        "maintenance": "Maintenance"
+        "maintenance": "Maintenance",
+        "more_filters": "More Filters",
+        "hide_advanced_filters": "Hide Advanced Filters",
+        "clear_filters": "Clear filters"
     },
     "badge_status": {
         "inStock": "In Stock",
@@ -268,7 +274,17 @@
             "label": "Language",
             "placeholder": "Select a language",
             "helper": "Choose your preferred language for the app."
-        }        
+        },
+        "min_price":{
+            "label": "Min Price",
+            "placeholder": "",
+            "helper": ""            
+        },
+        "max_price":{
+            "label": "Max Price",
+            "placeholder": "",
+            "helper": ""            
+        }   
     },
     "input": {
         "stage_name": {
@@ -408,6 +424,14 @@
             "label": "Search by Name",
             "placeholder": ""
         },
+        "filterByDescription":{
+            "label": "Filter by description",
+            "placeholder": ""
+        },
+        "filterByVariantName": {
+            "label": "Variant Name",
+            "placeholder": "Type a Variant Name"
+        },              
         "payment_method": {
             "label": "Pay by",
             "placeholder": ""
@@ -1127,7 +1151,8 @@
         "search": {
             "message_01": "No matching products found.",
             "message_02": "Find by car name,..",
-            "message_03": "Search by name, address, or district..."
+            "message_03": "Search by name, address, or district...",
+            "message_04": "Search by product name..."
         }
     },
     "paymentMethods": {
@@ -1163,7 +1188,8 @@
         },
         "product": {
             "message_01": "No products found for the selected filters.",
-            "message_02": "No featured products available at the moment."
+            "message_02": "No featured products available at the moment.",
+            "message_03": "No products available."
         },
         "post": {
             "message_01": "No description available...",

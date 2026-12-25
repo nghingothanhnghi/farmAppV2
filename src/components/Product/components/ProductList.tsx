@@ -1,5 +1,6 @@
 // src/components/ProductList.tsx
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useProductContext } from "../../../contexts/productContext";
 import { ProductCard } from "./ProductCard";
 import Spinner from "../../common/Spinner";
@@ -18,6 +19,8 @@ interface ProductListProps {
 }
 
 export const ProductList: React.FC<ProductListProps> = ({ onEdit, canEdit = false }) => {
+    const { t } = useTranslation();
+
     const { products, loading, error, actions } = useProductContext();
     const { filters, setFilters, filteredProducts } = useItemFilter(products);
     const { setAlert } = useAlert();
@@ -66,7 +69,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onEdit, canEdit = fals
             {filteredProducts.length === 0 ? (
                 <EmptyState
                     animationData={noDataAnimation}
-                    message="No products available"
+                    message={t("info.product.message_03")}
                 />
             ) : (
                 <div

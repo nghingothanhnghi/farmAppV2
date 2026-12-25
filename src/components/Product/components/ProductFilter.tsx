@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import useToggle from "../../../hooks/useToggle";
 import { FormInput, FormSelect } from "../../common/Form";
 import Button from "../../common/Button";
@@ -25,6 +26,8 @@ interface ProductFilterProps {
 }
 
 export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilters }) => {
+  const { t } = useTranslation();
+
   const { value: expanded, toggle, setOff } = useToggle(false);
   const clearFilters = () => {
     setFilters({
@@ -48,7 +51,7 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilter
           <FormInput
             type="text"
             id="productName"
-            placeholder="Search by product name..."
+            placeholder={t("placeholder_message.search.message_04")}
             value={filters.name ?? ""}
             onChange={(e) => setFilters((f) => ({ ...f, name: e.target.value }))}
             className="w-full"
@@ -78,11 +81,13 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilter
         <Button
           type="button"
           onClick={toggle}
-          variant="link"
+          variant="secondary"
+          size="sm"
           icon={<IconAdjustmentsHorizontal size={16} />}
           iconPosition="left"
-          label={expanded ? "Hide advanced filters" : "More filters"}
-          className="shrink-0 text-gray-700 dark:text-gray-300"
+          label={expanded ? t("btn.hide_advanced_filters") : t("btn.more_filters")}
+          className="shrink-0"
+          rounded="lg"
         />
       </div>
 
@@ -93,7 +98,7 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilter
           <FormInput
             type="text"
             id="description"
-            placeholder="Filter by description"
+            placeholder={t("input.filterByDescription.placeholder")}
             value={filters.description ?? ""}
             onChange={(e) => setFilters((f) => ({ ...f, description: e.target.value }))}
             className="min-w-[150]"
@@ -111,7 +116,7 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilter
             }
             className="min-w-[150]"
           >
-            <option value="">Min price</option>
+            <option value="">{t("select.min_price.label")}</option>
             <option value="0">0</option>
             <option value="1000000">1,000,000</option>
             <option value="3000000">3,000,000</option>
@@ -132,7 +137,7 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilter
             }
             className="min-w-[150]"
           >
-            <option value="">Max price</option>
+            <option value="">{t("select.max_price.label")}</option>
             <option value="1000000">1,000,000</option>
             <option value="3000000">3,000,000</option>
             <option value="5000000">5,000,000</option>
@@ -145,7 +150,7 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilter
           <FormInput
             type="text"
             id="variantName"
-            placeholder="variant name"
+            placeholder={t("input.filterByVariantName.placeholder")}
             value={filters.variantName ?? ""}
             onChange={(e) => setFilters((f) => ({ ...f, variantName: e.target.value }))}
             className="min-w-[150]"
@@ -164,10 +169,11 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({ filters, setFilter
           {/* Clear All */}
           <Button
             type="button"
-            label="Clear Filters"
+            label={t("btn.clear_filters")}
             variant="secondary"
             onClick={clearFilters}
             rounded="lg"
+            size="sm"
           />
         </div>
       )}

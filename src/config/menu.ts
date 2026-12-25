@@ -114,7 +114,7 @@ export const menuItems: MenuItem[] = [
   {
     id: 'products',
     module: 'product',
-    label: 'Products',
+    label: 'menu.portal.products.product_label',
     icon: IconCheese,
     to: '/dashboard/products',
   },

@@ -37,7 +37,10 @@
                 "packages": "Gói chơi",
                 "shifts": "Ca thu ngân",
                 "controllers": "Bộ điều khiển"
-            }
+            },
+            "products": {
+                "product_label": "Sản phẩm"
+            }            
         }
     },
     "btn": {
@@ -147,7 +150,10 @@
         "add_product": "Thêm sản phẩm",
         "reserve_table": "Đặt bàn",
         "release": "Bỏ",
-        "maintenance": "Bảo trì"
+        "maintenance": "Bảo trì",
+        "more_filters": "Bộ lọc khác",
+        "hide_advanced_filters": "Ẩn bộ lọc nâng cao",
+        "clear_filters": "Xóa bộ lọc"
     },
     "badge_status": {
         "inStock": "Còn hàng",
@@ -268,7 +274,17 @@
             "label": "Ngôn ngữ",
             "placeholder": "Chọn ngôn ngữ",
             "helper": "Chọn ngôn ngữ bạn muốn sử dụng trên ứng dụng."
-        }           
+        },
+        "min_price":{
+            "label": "Giá thấp nhất",
+            "placeholder": "",
+            "helper": "Mức giá tối thiểu của sản phẩm."            
+        },
+        "max_price":{
+            "label": "Giá cao nhất",
+            "placeholder": "",
+            "helper": "Mức giá tối đa của sản phẩm."            
+        }                   
     },
     "input": {
         "stage_name": {
@@ -408,6 +424,14 @@
             "label": "Tìm theo tên",
             "placeholder": "Nhập tên sản phẩm..."
         },
+        "filterByDescription":{
+            "label": "Lọc theo mô tả",
+            "placeholder": "Nhập mô tả sản phẩm..."
+        },
+        "filterByVariantName": {
+            "label": "Phân loại",
+            "placeholder": "Nhập phân loại"
+        },               
         "payment_method": {
             "label": "Thanh toán bằng",
             "placeholder": ""
@@ -1126,7 +1150,8 @@
         "search": {
             "message_01": "Không tìm thấy sản phẩm phù hợp.",
             "message_02": "Tìm theo tên xe.",
-            "message_03": "Tìm theo tên, địa chỉ hoặc quận/huyện..."
+            "message_03": "Tìm theo tên, địa chỉ hoặc quận/huyện...",
+            "message_04": "Tìm kiếm theo tên sản phẩm..."
         }
     },
     "paymentMethods": {
@@ -1161,7 +1186,8 @@
         },
         "product": {
             "message_01": "Không tìm thấy mặt hàng quý khách đã lựa chọn.",
-            "message_02": "Hiện chưa có sản phẩm nổi bật nào."
+            "message_02": "Hiện chưa có sản phẩm nổi bật nào.",
+            "message_03": "Không có sản phẩm nào."
         },
         "post": {
             "message_01": "Không tìm thấy nội dung. Vui lòng quay lại sau nhé...",
