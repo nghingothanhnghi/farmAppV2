@@ -137,14 +137,15 @@ ${isOpen
                       onClick={() => onTabChange?.(tab.id)}
                       whileTap={{ scale: 0.97 }}
                       className={`
-          relative w-full text-left px-3 py-2 rounded-lg text-sm
-          ${tab.icon ? 'flex items-center' : ''}
-          transition-colors duration-200
-          ${isActive
+                        relative w-full text-left px-3 py-2 rounded-lg text-sm
+                        cursor-pointer
+                        ${tab.icon ? 'flex items-center' : ''}
+                        transition-colors duration-200
+                        ${isActive
                           ? 'text-black dark:text-gray-100'
                           : 'text-gray-700 dark:text-gray-100'
                         }
-        `}
+                    `}
                     >
                       {/* Animated active background */}
                       {isActive && (

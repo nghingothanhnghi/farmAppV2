@@ -263,7 +263,12 @@
         "sessions_payment_status": {
             "label": "Trạng thái thanh toán",
             "placeholder": ""
-        }
+        },
+        "language":{
+            "label": "Ngôn ngữ",
+            "placeholder": "Chọn ngôn ngữ",
+            "helper": "Chọn ngôn ngữ bạn muốn sử dụng trên ứng dụng."
+        }           
     },
     "input": {
         "stage_name": {
@@ -361,6 +366,7 @@
         "email": {
             "label": "Email liên hệ",
             "placeholder": "abc@gmail.com",
+            "helper": "Email dùng để liên hệ và nhận các thông báo quan trọng về tài khoản.",
             "helper_email_reset_new_password_verify": "Nhập địa chỉ email của bạn để nhận mã xác thực gồm 6 chữ số. Vui lòng sử dụng đúng địa chỉ email bạn đã đăng ký tài khoản."
         },
         "phone": {
@@ -385,11 +391,13 @@
         },
         "username": {
             "label": "Tên đăng nhập",
-            "placeholder": "Nhập tên đăng nhập của bạn"
+            "placeholder": "Nhập tên đăng nhập của bạn",
+            "helper": "Tên người dùng của bạn trên ứng dụng."
         },
         "password": {
             "label": "Mật khẩu",
-            "placeholder": "Nhập mật khẩu của bạn"
+            "placeholder": "Nhập mật khẩu của bạn",
+            "helper": "Bảo vệ tài khoản bằng mật khẩu."
         },
         "new_password": {
             "label": "Mật khẩu mới",
@@ -502,7 +510,7 @@
             "helper": "Vui lòng nhập mã xác thực gồm 6 chữ số mà chúng tôi đã gửi đến email của bạn. Chỉ được nhập chữ số.",
             "helper_expired_code": "Mã xác thực sẽ hết hạn sau",
             "helper_dont_received_code": "Bạn chưa nhận được mã?"
-        }
+        }     
     },
     "toggle": {
         "actuator_linked": {
@@ -529,6 +537,23 @@
             "label": "Theo khung giờ"
         }
     },
+    "settings": {
+        "title": "Cài đặt",
+        "open": "Mở cài đặt",
+        "close": "Đóng",
+        "tabs": {
+            "general": "Chung",
+            "account": "Tài khoản"
+        }
+    },    
+    "account_settings":{
+        "title": "Cài đặt tài khoản",
+        "description": "Xem và quản lý thông tin tài khoản của bạn bên dưới."
+    },
+    "general_settings":{
+        "title": "Cài đặt chung",
+        "description": "Xem và điều chỉnh các tùy chọn chung của bạn bên dưới."
+    },    
     "actuator_reason": {
         "idle": "Đang chờ",
         "manual_on": "Bật thủ công",

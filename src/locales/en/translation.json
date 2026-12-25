@@ -263,7 +263,12 @@
         "sessions_payment_status":{
             "label": "Payment Status",
             "placeholder": ""             
-        }
+        },
+        "language":{
+            "label": "Language",
+            "placeholder": "Select a language",
+            "helper": "Choose your preferred language for the app."
+        }        
     },
     "input": {
         "stage_name": {
@@ -361,6 +366,7 @@
         "email": {
             "label": "Email",
             "placeholder": "abc@gmail.com",
+            "helper": "Your email address is used for account communication and important updates.",
             "helper_email_reset_new_password_verify": "Enter your email address to receive a 6-digit reset code. Make sure it's the same email you used to register."
         },
         "phone": {
@@ -385,11 +391,13 @@
         },
         "username": {
             "label": "Username (email)",
-            "placeholder": "Enter your username"
+            "placeholder": "Enter your username",
+            "helper": "Your unique handle on App."
         },
         "password": {
             "label": "Password",
-            "placeholder": "Enter your password"
+            "placeholder": "Enter your password",
+            "helper": "Keep your account safe with a strong password."
         },
         "new_password": {
             "label": "New Password",
@@ -528,6 +536,23 @@
         "time_range_mode": {
             "label": "Time range mode"
         }
+    },
+    "settings": {
+        "title": "Settings",
+        "open": "Open settings",
+        "close": "Close",
+        "tabs": {
+            "general": "General",
+            "account": "Account"
+        }
+    },
+    "account_settings":{
+        "title": "Account Settings",
+        "description": "Review your account details below."
+    },
+    "general_settings":{
+        "title": "General Settings",
+        "description": "Review your general preferences below."
     },
     "actuator_reason": {
         "idle": "Idle",

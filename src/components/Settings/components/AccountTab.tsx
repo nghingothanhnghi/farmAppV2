@@ -1,10 +1,15 @@
 // src/components/Settings/components/AccountTab.tsx
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../contexts/authContext';
-import { FormGroup, FormLabel, FormInput } from '../../common/Form';
+import { FormInput } from '../../common/Form';
+import ContentList from '../../common/contentList/ContentList';
+import ContentListItem from '../../common/contentList/ContentListItem';
+import ListItemText from '../../common/contentList/ListItemText';
 
 const AccountTab: React.FC = () => {
+    const { t } = useTranslation();
     const { user: authUser } = useAuth();
     const user = {
         username: authUser?.username ?? '',
@@ -15,60 +20,69 @@ const AccountTab: React.FC = () => {
 
     return (
         <div className="space-y-4">
-            <div className="mb-7">
-                <h3 className="text-lg font-semibold">Account Settings</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Review your account details below.</p>
+            <div className="mb-11">
+                <h3 className="text-lg font-semibold">{t("account_settings.title")}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{t("account_settings.description")}</p>
             </div>
-            <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
-                <div className='space-y-1'>
-                    <FormLabel htmlFor="username">Username</FormLabel>
-                    <p className="text-[11px] text-gray-400">Your unique handle on App</p>
-                </div>
-                <div>
-                    <FormInput
-                        type="text"
-                        id="username"
-                        value={user.username}
-                        onChange={() => { }}
-                        required
-                        disabled
-                    />
-                </div>
-            </FormGroup>
-            <hr role="presentation" className="my-5 w-full border-t border-zinc-950/5 dark:border-white/5"></hr>
-            <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
-                <div className='space-y-1'>
-                    <FormLabel htmlFor="email">Email</FormLabel>
-                    <p className="text-[11px] text-gray-400">The email address linked to your account</p>
-                </div>
-                <div>
-                    <FormInput
-                        type="text"
-                        id="email"
-                        value={user.email}
-                        onChange={() => { }}
-                        required
-                        disabled
-                    />
-                </div>
-            </FormGroup>
-            <hr role="presentation" className="my-5 w-full border-t border-zinc-950/5 dark:border-white/5"></hr>
-            <FormGroup className='grid gap-x-8 gap-y-6 sm:grid-cols-2'>
-                <div className='space-y-1'>
-                    <FormLabel htmlFor="password">Password</FormLabel>
-                    <p className="text-[11px] text-gray-400">Your account password</p>
-                </div>
-                <div>
-                    <FormInput
-                        type="password"
-                        id="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
-                        disabled
-                    />
-                </div>
-            </FormGroup>
+
+            <ContentList>
+                <ContentListItem
+                    left={
+                        <ListItemText
+                            title={t("input.username.label")}
+                            description={t("input.username.helper")}
+                        />
+                    }
+                    right={
+                        <FormInput
+                            type="text"
+                            id="username"
+                            value={user.username}
+                            onChange={() => { }}
+                            required
+                            disabled
+                        />
+                    }
+                />
+
+                <ContentListItem
+                    left={
+                        <ListItemText
+                            title={t("input.email.label")}
+                            description={t("input.email.helper")}
+                        />
+                    }
+                    right={
+                        <FormInput
+                            type="text"
+                            id="email"
+                            value={user.email}
+                            onChange={() => { }}
+                            required
+                            disabled
+                        />
+                    }
+                />
+
+                <ContentListItem
+                    left={
+                        <ListItemText
+                            title={t("input.password.label")}
+                            description={t("input.password.helper")}
+                        />
+                    }
+                    right={
+                        <FormInput
+                            type="password"
+                            id="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••"
+                            disabled
+                        />
+                    }
+                />
+            </ContentList>
         </div>
     );
 };

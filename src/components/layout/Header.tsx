@@ -1,5 +1,6 @@
 // src/components/layout/Header.tsx
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconDeviceGamepad3, IconSettings, IconUserCog, IconLayoutSidebarLeftCollapse } from '@tabler/icons-react';
 import DropdownButton from '../common/DropdownButton';
 import Button from '../common/Button';
@@ -18,6 +19,8 @@ type HeaderProps = {
 };
 
 const Header: React.FC<HeaderProps> = ({ brandUrl, appName, onClose }) => {
+  const { t } = useTranslation();
+
   const {
     alerts,
     controlActions,
@@ -28,6 +31,19 @@ const Header: React.FC<HeaderProps> = ({ brandUrl, appName, onClose }) => {
 
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
+
+  const sidebarTabs = [
+    {
+      id: 'general',
+      label: t('settings.tabs.general'),
+      icon: <IconSettings size={18} />,
+    },
+    {
+      id: 'account',
+      label: t('settings.tabs.account'),
+      icon: <IconUserCog size={18} />,
+    },
+  ];
 
   return (
     <React.Fragment>
@@ -88,10 +104,7 @@ const Header: React.FC<HeaderProps> = ({ brandUrl, appName, onClose }) => {
         onClose={handleCloseModal}
         title={<h2 className="text-lg font-semibold">Settings</h2>}
         variant="sidebar"
-        sidebarTabs={[
-          { id: 'general', label: 'General', icon: <IconSettings size={18} /> },
-          { id: 'account', label: 'Account', icon: <IconUserCog size={18} /> },
-        ]}
+        sidebarTabs={sidebarTabs}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         content={
