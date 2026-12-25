@@ -4,7 +4,7 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { IconArrowLeft, IconBuildingBank, IconUpload } from '@tabler/icons-react';
+import { IconArrowLeft, IconUpload } from '@tabler/icons-react';
 import PageTitle from '../common/PageTitle';
 import Button from '../common/Button';
 import Badge from '../common/Badge';
@@ -229,10 +229,12 @@ const BankAccountPage: React.FC = () => {
         {loading ? (
           <Spinner className="mx-auto mt-10" />
         ) : error ? (
-          <div className="space-y-3 rounded-lg border border-red-200 bg-red-50 p-6 text-center">
-            <p className="text-sm text-red-700">{error}</p>
-            <Button label="Retry" variant="secondary" rounded="lg" onClick={reload} />
-          </div>
+          <InlineNotice variant="danger" action={{
+            label: "Retry",
+            onClick: reload,
+          }}>
+            {error}
+          </InlineNotice>
         ) : (
           <>
             {/* Current account */}
