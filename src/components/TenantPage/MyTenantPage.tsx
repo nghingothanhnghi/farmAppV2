@@ -26,7 +26,7 @@ const MyTenantPage: React.FC = () => {
   const { setAlert } = useAlert();
   const { tenant, loading, refreshTenant } = useAuth();
   const canEdit = useHasAnyRole(['admin']);
-
+  const isModerator = useHasAnyRole(['moderator']);
   const [name, setName] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -150,12 +150,20 @@ const MyTenantPage: React.FC = () => {
               </span>
             }
           />
-          <ContentListItem
-            left={<ListItemText title={t('tenant.fields.modules')} description="Modules available to your organisation." />}
-            right={<ModuleBadges modules={tenant.modules} />}
-            className="items-start"
-            rightClassName="max-w-[65%]"
-          />
+          {!isModerator && (
+            <ContentListItem
+              left={
+                <ListItemText
+                  title={t('tenant.fields.modules')}
+                  description="Modules available to your organisation."
+                />
+              }
+              right={<ModuleBadges modules={tenant.modules} />}
+              className="items-start"
+              rightClassName="max-w-[65%]"
+            />
+          )}
+
         </ContentList>
 
         {canEdit && (
