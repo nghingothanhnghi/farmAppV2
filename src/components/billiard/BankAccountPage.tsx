@@ -24,6 +24,11 @@ import { bankAccountErrorMessage, getStatus, maskAccountNo } from '../../utils/b
 import { formatDateTime } from '../../utils/formatters';
 import { BANK_QR_ACCEPT, BANK_QR_MAX_BYTES } from '../../models/interfaces/BankAccount';
 import type { BankAccount, BankAccountEvent } from '../../models/interfaces/BankAccount';
+import { ValidationError } from 'yup';
+import {
+  bankAccountSchema,
+  bankAccountRenameSchema,
+} from '../../validation/bankAccountSchema';
 
 const EVENT_LABELS: Record<string, string> = {
   account_created: 'Account saved',
@@ -31,9 +36,6 @@ const EVENT_LABELS: Record<string, string> = {
   account_renamed: 'Account renamed',
   account_deactivated: 'Account turned off',
 };
-
-const BIN_RE = /^\d{6}$/;
-const ACCOUNT_NO_RE = /^[A-Za-z0-9]{4,32}$/;
 
 const BankAccountPage: React.FC = () => {
   const { t } = useTranslation();
@@ -73,20 +75,18 @@ const BankAccountPage: React.FC = () => {
     bank_code: bankCode.trim().toUpperCase(),
   };
 
-  // Same rules as the server, so the manager sees the problem before sending.
-  const validate = (): string | null => {
-    if (!BIN_RE.test(trimmed.bank_bin)) return 'Bank BIN must be exactly 6 digits.';
-    if (!ACCOUNT_NO_RE.test(trimmed.account_no)) return 'Account number must be 4 to 32 letters or digits.';
-    if (trimmed.account_name.length < 2 || trimmed.account_name.length > 100)
-      return 'Account holder name must be 2 to 100 characters.';
-    if (trimmed.bank_code.length > 20) return 'Bank code can be at most 20 characters.';
-    return null;
-  };
-
   const handleReview = () => {
-    const problem = validate();
-    setFormError(problem);
-    if (!problem) setConfirmOpen(true);
+    try {
+      bankAccountSchema.validateSync(trimmed, { abortEarly: true });
+      setFormError(null);
+      setConfirmOpen(true);
+    } catch (err) {
+      setFormError(
+        err instanceof ValidationError
+          ? err.message
+          : 'Please check the bank account details.'
+      );
+    }
   };
 
   const handleSave = async () => {
@@ -153,26 +153,40 @@ const BankAccountPage: React.FC = () => {
 
   const handleRename = async () => {
     if (!current) return;
-    const name = renameName.trim();
-    if (name.length < 2 || name.length > 100) {
-      setRenameError('Account holder name must be 2 to 100 characters.');
+
+    const values = {
+      account_name: renameName.trim(),
+      bank_code: renameCode.trim().toUpperCase(),
+    };
+
+    try {
+      bankAccountRenameSchema.validateSync(values, {
+        abortEarly: true,
+      });
+    } catch (err) {
+      setRenameError(
+        err instanceof ValidationError
+          ? err.message
+          : 'Please check the account details.'
+      );
       return;
     }
-    if (renameCode.trim().length > 20) {
-      setRenameError('Bank code can be at most 20 characters.');
-      return;
-    }
+
     setBusy(true);
+
     try {
       await bankAccountService.rename(current.id, {
-        account_name: name,
-        bank_code: renameCode.trim() ? renameCode.trim().toUpperCase() : null,
+        account_name: values.account_name,
+        bank_code: values.bank_code || null,
       });
+
       setRenameOpen(false);
       setAlert({ type: 'success', message: 'Account updated.' });
       await reload();
     } catch (err) {
-      setRenameError(bankAccountErrorMessage(err, 'Failed to update the account'));
+      setRenameError(
+        bankAccountErrorMessage(err, 'Failed to update the account')
+      );
     } finally {
       setBusy(false);
     }
@@ -225,7 +239,7 @@ const BankAccountPage: React.FC = () => {
             <section className="space-y-3 rounded-lg border border-gray-100 bg-white p-4 shadow dark:border-white/5 dark:bg-gray-900">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-sm font-medium text-gray-800 dark:text-gray-100">
-                  <IconBuildingBank size={18} /> Current account
+                  Current account
                 </h2>
                 <Badge
                   label={current ? 'Active' : 'Not set'}
@@ -235,28 +249,33 @@ const BankAccountPage: React.FC = () => {
               </div>
               {current ? (
                 <>
-                  <ContentList divided={false}>
+                  <ContentList className='my-7'>
                     <ContentListItem
                       left={<ListItemText title="Account holder" />}
                       right={current.account_name}
+                      rightClassName='text-sm text-gray-600 dark:text-gray-400'
                     />
                     <ContentListItem
                       left={<ListItemText title="Account number" />}
                       right={current.account_no}
+                      rightClassName='text-sm text-gray-600 dark:text-gray-400'
                     />
                     <ContentListItem
                       left={<ListItemText title="Bank BIN" />}
                       right={current.bank_bin}
+                      rightClassName='text-sm text-gray-600 dark:text-gray-400'
                     />
                     {current.bank_code && (
                       <ContentListItem
                         left={<ListItemText title="Bank code" />}
                         right={current.bank_code}
+                        rightClassName='text-sm text-gray-600 dark:text-gray-400'
                       />
                     )}
                     <ContentListItem
                       left={<ListItemText title="Saved" />}
                       right={formatDateTime(current.created_at)}
+                      rightClassName='text-sm text-gray-600 dark:text-gray-400'
                     />
                   </ContentList>
 
@@ -342,15 +361,15 @@ const BankAccountPage: React.FC = () => {
                 <Button label="Accounts" size="sm" rounded="full" variant={historyTab === 'accounts' ? 'primary' : 'secondary'} onClick={() => setHistoryTab('accounts')} />
                 <Button label="Events" size="sm" rounded="full" variant={historyTab === 'events' ? 'primary' : 'secondary'} onClick={() => setHistoryTab('events')} />
               </div>
-              <ContentList>
+              <ContentList className='rounded-lg border border-gray-100 bg-white p-4 shadow dark:border-white/5 dark:bg-gray-900'>
                 {historyTab === 'accounts'
                   ? accounts.map((a: BankAccount) => (
                     <ContentListItem
                       key={a.id}
                       left={
-                          <ListItemText 
-                            title={a.account_name} 
-                            description={`${a.bank_code ? `${a.bank_code} · ` : ''}${a.bank_bin} · ${maskAccountNo(a.account_no)} · ${formatDateTime(a.created_at)}`} />
+                        <ListItemText
+                          title={a.account_name}
+                          description={`${a.bank_code ? `${a.bank_code} · ` : ''}${a.bank_bin} · ${maskAccountNo(a.account_no)} · ${formatDateTime(a.created_at)}`} />
                       }
                       right={
                         <Badge
@@ -370,6 +389,7 @@ const BankAccountPage: React.FC = () => {
                         />
                       }
                       right={formatDateTime(ev.created_at)}
+                      rightClassName='text-xs text-gray-600 dark:text-gray-400'
                     />
                   ))}
 
@@ -379,29 +399,6 @@ const BankAccountPage: React.FC = () => {
                   />
                 )}
               </ContentList>
-              <ul className="divide-y divide-gray-200 rounded-lg border border-gray-100 bg-white dark:divide-white/5 dark:border-white/5 dark:bg-gray-900">
-                {historyTab === 'accounts'
-                  ? accounts.map((a: BankAccount) => (
-                    <li key={a.id} className="flex items-center justify-between gap-3 p-3 text-sm">
-                      <div className="min-w-0">
-                        <p className="truncate font-medium text-gray-900 dark:text-white">{a.account_name}</p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
-                          {a.bank_code ? `${a.bank_code} · ` : ''}{a.bank_bin} · {maskAccountNo(a.account_no)} · {formatDateTime(a.created_at)}
-                        </p>
-                      </div>
-                      <Badge label={a.is_active ? 'Active' : 'Inactive'} variant={a.is_active ? 'success' : 'gray'} size="xsmall" />
-                    </li>
-                  ))
-                  : events.map((ev: BankAccountEvent) => (
-                    <li key={ev.id} className="flex items-center justify-between gap-3 p-3 text-sm">
-                      <span className="text-gray-900 dark:text-white">{EVENT_LABELS[ev.event_type] ?? ev.event_type.replace(/_/g, ' ')}</span>
-                      <span className="text-xs text-gray-500 dark:text-gray-400">{formatDateTime(ev.created_at)}</span>
-                    </li>
-                  ))}
-                {(historyTab === 'accounts' ? accounts.length : events.length) === 0 && (
-                  <li className="p-3 text-center text-xs text-gray-500 dark:text-gray-400">Nothing here yet.</li>
-                )}
-              </ul>
             </section>
           </>
         )}
