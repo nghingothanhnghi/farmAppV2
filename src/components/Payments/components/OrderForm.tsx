@@ -1,14 +1,18 @@
-// src/components/payment/OrderForm.tsx
-import React, { useState, useEffect } from "react";
+// src/components/Payments/components/OrderForm.tsx
+import React, { useState, useEffect, useRef } from "react";
 import { formatCurrency, parseLocaleNumber } from "../../../utils/formatters";
+import { parseApiErrors } from "../../../utils/errorUtils";
 import WizardLayout from "../../common/WizardLayout";
 import { useAuth } from "../../../contexts/authContext";
+import { useAlert } from "../../../contexts/alertContext";
 import { paymentService } from "../../../services/paymentService";
 import type { PaymentCreate } from "../../../models/interfaces/Payment";
 import { FormGroup, FormLabel, FormInput, FormSelect } from "../../common/Form";
+import InlineNotice from "../../common/InlineNotice";
 import { useCart } from "../../../contexts/cartContext";
 import CartItemList from "../../common/cart/CartItemList";
 import CartSummary from "../../common/cart/CartSummary";
+
 interface OrderFormProps {
   onCreated?: (payment: any) => void;
   mode?: "create" | "edit";
@@ -19,9 +23,11 @@ interface OrderFormProps {
 
 const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initialData, onUpdated, onCartEmpty }) => {
   const { user, isAuthenticated, setShowLoginModal } = useAuth();
+  const { setAlert } = useAlert();
   const { items, totalAmount, clearCart } = useCart();
   const [currentStep, setCurrentStep] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [order, setOrder] = useState<Partial<PaymentCreate & { status?: string; extra_metadata?: any }>>({
     client_id: initialData?.client_id || "",
     provider: initialData?.provider || "manual",
@@ -30,83 +36,109 @@ const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initi
     status: initialData?.status || "pending",
     extra_metadata: initialData?.extra_metadata || {},
   });
+  const [confirmation, setConfirmation] = useState<any>(null);
 
-  // 🧠 Pre-fill order amount from cart when creating new payment
+  // Blocks a second submit before React has re-rendered
+  const submittingRef = useRef(false);
+  // Lets us tell "cart was just emptied" apart from "cart was already empty"
+  const previousItemCount = useRef(items.length);
+
+  // Sync the order amount with the cart when creating a payment
   useEffect(() => {
-  if (mode !== "create") return;
+    const previousCount = previousItemCount.current;
+    previousItemCount.current = items.length;
 
-  // 1️⃣ Cart becomes empty → clear amount + metadata
-  if (items.length === 0) {
+    if (mode !== "create") return;
+
+    if (items.length === 0) {
+      // Opened with an empty cart: keep the panel open for manual entry.
+      // submittingRef: we emptied the cart ourselves after a successful payment.
+      if (previousCount === 0 || submittingRef.current) return;
+
+      setOrder(prev => ({ ...prev, amount: 0, extra_metadata: {} }));
+      onCartEmpty?.();
+      return;
+    }
+
     setOrder(prev => ({
       ...prev,
-      amount: 0,
-      extra_metadata: {},
+      amount: totalAmount,
+      extra_metadata: {
+        ...prev.extra_metadata,
+        cart_items: items.map(i => ({
+          id: i.id,
+          name: i.name,
+          price: i.price,
+          quantity: i.quantity,
+          total: i.total,
+        })),
+      },
     }));
-    onCartEmpty?.();   // 👈 CLOSE SIDE PANEL
-    return;
-  }
+  }, [items, totalAmount, mode]);
 
-  // 2️⃣ Cart has items → sync amount + cart items
-  setOrder(prev => ({
-    ...prev,
-    amount: totalAmount,
-    extra_metadata: {
-      ...prev.extra_metadata,
-      cart_items: items.map(i => ({
-        id: i.id,
-        name: i.name,
-        price: i.price,
-        quantity: i.quantity,
-        total: i.total,
-      })),
-    },
-  }));
-}, [items, totalAmount, mode]);
+  /** Returns true when the payment was saved. */
+  const submit = async (): Promise<boolean> => {
+    if (!isAuthenticated || !user) {
+      setShowLoginModal(true);
+      return false;
+    }
+    if (submittingRef.current) return false;
 
+    submittingRef.current = true;
+    setLoading(true);
+    setSubmitError(null);
 
-  const [confirmation, setConfirmation] = useState<any>(null);
+    let succeeded = false;
+    try {
+      if (mode === "edit" && initialData) {
+        const updated = await paymentService.updatePayment(initialData.id, {
+          status: order.status || initialData.status,
+          extra_metadata: order.extra_metadata || initialData.extra_metadata,
+        });
+        setConfirmation(updated);
+        onUpdated?.(updated);
+      } else {
+        const created = await paymentService.createPayment({
+          ...order,
+          user_id: user.id,
+          client_id: order.client_id ?? "default-client",
+          provider: order.provider ?? "manual",
+          amount: Number(order.amount),
+        } as PaymentCreate);
+        setConfirmation(created);
+        onCreated?.(created);
+        clearCart();
+      }
+      succeeded = true;
+      return true;
+    } catch (err: any) {
+      const message =
+        err?.response?.status === 403
+          ? "You don't have permission to do this. Please contact an administrator."
+          : parseApiErrors(err).message;
+      setSubmitError(message);
+      setAlert({ type: "error", message });
+      return false;
+    } finally {
+      setLoading(false);
+      // Stay locked after success so the same order can't be sent twice
+      if (!succeeded) submittingRef.current = false;
+    }
+  };
 
   const goNext = async () => {
     if (currentStep === steps.length - 1) return;
 
-    // ✅ On last step, submit
-    if (currentStep === steps.length - 2) {
-      if (!isAuthenticated || !user) {
-        setShowLoginModal(true);
-        return;
-      }
-      try {
-        setLoading(true);
-        if (mode === "edit" && initialData) {
-          // For edit, only update status (based on PaymentUpdate interface)
-          const updated = await paymentService.updatePayment(initialData.id, {
-            status: order.status || initialData.status, // Assuming status is added to order state
-            extra_metadata: order.extra_metadata || initialData.extra_metadata,
-          });
-          setConfirmation(updated);
-          onUpdated?.(updated);
-        } else {
-          const created = await paymentService.createPayment({
-            ...order,
-            user_id: user.id,
-            client_id: order.client_id ?? "default-client",
-            provider: order.provider ?? "manual",
-            amount: Number(order.amount),
-          } as PaymentCreate);
-          setConfirmation(created);
-          // ✅ Notify parent so tab label updates
-          onCreated?.(created);
-          clearCart(); // 🧠 Clear cart after successful payment
-        }
-      } finally {
-        setLoading(false);
-      }
-    }
+    // The step before the last one submits
+    if (currentStep === steps.length - 2 && !(await submit())) return;
 
     setCurrentStep((prev) => prev + 1);
   };
 
-  const goBack = () => setCurrentStep((prev) => Math.max(prev - 1, 0));
+  const goBack = () => {
+    setSubmitError(null);
+    setCurrentStep((prev) => Math.max(prev - 1, 0));
+  };
 
   const steps = [
     {
@@ -149,22 +181,15 @@ const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initi
               <FormLabel htmlFor="amount">Amount</FormLabel>
             </div>
             <div className="flex items-center gap-2">
-              {/* Amount Input */}
               <FormInput
                 id="amount"
                 type="text"
                 inputMode="decimal"
                 value={order.amount ? formatCurrency(order.amount) : ""}
-                onChange={(e) => {
-                  const inputValue = e.target.value;
-                  const parsedValue = parseLocaleNumber(inputValue);
-                  setOrder({ ...order, amount: parsedValue });
-                }}
+                onChange={(e) => setOrder({ ...order, amount: parseLocaleNumber(e.target.value) })}
                 className="flex-1"
                 placeholder="Enter amount"
               />
-
-              {/* Currency Input (short width) */}
               <FormInput
                 id="currency"
                 type="text"
@@ -197,16 +222,29 @@ const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initi
     },
     {
       title: "Review",
+      // No Back/Next while the request is running
+      hideBack: loading,
+      hideNext: loading,
       component: (
         <div className="space-y-4 p-4">
           <p><strong>Client:</strong> {order.client_id || "N/A"}</p>
           <p><strong>Provider:</strong> {order.provider}</p>
-          <p><strong>Amount:</strong>   {order.amount
+          <p><strong>Amount:</strong> {order.amount
             ? `${formatCurrency(order.amount)} ${order.currency ?? ""}`
-            : "N/A"} </p>
+            : "N/A"}</p>
           {mode === "edit" && <p><strong>Status:</strong> {order.status}</p>}
           {!isAuthenticated && (
             <p className="text-red-500">⚠️ You must log in before confirming.</p>
+          )}
+          {loading && (
+            <p role="status" className="text-sm text-gray-500">
+              {mode === "edit" ? "Updating payment..." : "Creating order..."}
+            </p>
+          )}
+          {submitError && (
+            <InlineNotice variant="danger">
+              {submitError} Press Next to try again.
+            </InlineNotice>
           )}
         </div>
       ),
@@ -215,8 +253,7 @@ const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initi
       title: "Confirmation",
       component: (
         <div className="space-y-4 text-center">
-          {loading && <p>Creating order...</p>}
-          {confirmation ? (
+          {confirmation && (
             <>
               <h2 className="text-xl font-semibold text-green-600">
                 ✅ {mode === "edit" ? "Payment Updated!" : "Order Created!"}
@@ -224,8 +261,6 @@ const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initi
               <p>{mode === "edit" ? "Payment" : "Order"} ID: {confirmation.id}</p>
               <p>Status: {confirmation.status}</p>
             </>
-          ) : (
-            <p>No order created yet.</p>
           )}
         </div>
       ),
@@ -242,6 +277,6 @@ const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initi
       navPosition="absolute"
     />
   );
-}
+};
 
-export default OrderForm
+export default OrderForm;
