@@ -536,6 +536,46 @@
             "helper": "Please enter the 6-digit code we sent to your email. Only numbers are allowed.",
             "helper_expired_code": "This code will expire in",
             "helper_dont_received_code": "Don't received code?"
+        },
+        "product_name":{
+            "label": "Product Name",
+            "placeholder": "",
+            "helper": "Enter the name customers will see."            
+        },
+        "product_sku":{
+            "label": "SKU",
+            "placeholder": "",
+            "helper": "Enter a unique code to identify this product, or keep them, they will auto generated."            
+        },
+        "product_dsc":{
+            "label": "Description",
+            "placeholder": "",
+            "helper": "Add details about the product."            
+        },  
+        "product_base_price":{
+            "label": "Base Price",
+            "placeholder": "",
+            "helper": "Set the product's default selling price."            
+        },  
+        "product_featured_image":{
+            "label": "Product Image",
+            "placeholder": "",
+            "helper": "recognize the product."            
+        },  
+        "product_variant_name":{
+            "label": "Variant Name",
+            "placeholder": "",
+            "helper": "recognize the product."            
+        },  
+        "product_variant_sku":{
+            "label": "SKU",
+            "placeholder": "",
+            "helper": "recognize the product."            
+        },  
+        "product_variant_base_price":{
+            "label": "Base Price",
+            "placeholder": "",
+            "helper": "recognize the product."            
         }
     },
     "toggle": {

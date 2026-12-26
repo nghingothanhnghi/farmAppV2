@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { generateSKU, generateVariantSKU } from "../../../utils/product";
 import { generateDraftId } from "../../../utils/uuid";
 import Form, { FormGroup, FormActions } from "../../common/Form";
 import Button from "../../common/Button";
-import Tabs from "../../common/Tabs";
 import type { Product, ProductCreate, ProductVariant } from "../../../models/interfaces/Product";
 import { useAlert } from '../../../contexts/alertContext';
 import { useProductContext } from "../../../contexts/productContext";
@@ -23,6 +23,8 @@ interface ProductFormProps {
 }
 
 const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, onCancel }) => {
+    const { t } = useTranslation();
+
     const { setAlert } = useAlert();
     const { selectedProduct, actions, loading, variantSKUs } = useProductContext();
 
@@ -405,7 +407,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
                 {onCancel && (
                     <Button
                         type="button"
-                        label="Cancel"
+                        label={t('btn.cancel')}
                         variant="secondary"
                         onClick={onCancel}
                         disabled={loading}
@@ -416,7 +418,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
                 {!isViewMode && (
                     <Button
                         type="submit"
-                        label={mode === "add" ? "Create Product" : "Update Product"}
+                        label={mode === "add" ? t('btn.add_product') : "Update Product"}
                         variant="primary"
                         disabled={loading || submitting || hasUnsavedVariants}
                         rounded="lg"

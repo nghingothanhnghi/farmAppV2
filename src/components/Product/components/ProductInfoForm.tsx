@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { FormGroup, FormLabel, FormInput, FormCheckbox } from "../../common/Form";
 import FileInput from "../../common/FileInput";
 import RichTextEditor from "../../common/RichTextEditor";
@@ -28,6 +29,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
   onRegenerateQr,
   mode
 }) => {
+  const { t } = useTranslation();
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   return (
@@ -35,8 +38,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       {/* Name + Active */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
-          <FormLabel htmlFor="name">Product Name</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">Enter the name customers will see.</p>
+          <FormLabel htmlFor="name">{t('input.product_name.label')}</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_name.helper')}</p>
         </div>
         <div className="space-y-3">
           <FormInput
@@ -60,8 +63,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       {/* SKU */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
-          <FormLabel htmlFor="sku">SKU</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">Enter a unique code to identify this product.</p>
+          <FormLabel htmlFor="sku">{t('input.product_sku.label')}</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_sku.helper')}</p>
         </div>
         <FormInput
           id="sku"
@@ -76,8 +79,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       {/* Description */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
-          <FormLabel htmlFor="description">Description</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">Add details about the product.</p>
+          <FormLabel htmlFor="description">{t('input.product_dsc.label')}</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_dsc.helper')}</p>
         </div>
 
         <RichTextEditor
@@ -97,8 +100,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       {/* Base Price */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
-          <FormLabel htmlFor="base_price">Base Price</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">Set the product's default selling price.</p>
+          <FormLabel htmlFor="base_price">{t('input.product_base_price.label')}</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_base_price.helper')}</p>
         </div>
         <FormInput
           id="base_price"
@@ -116,8 +119,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       {/* Image */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className='space-y-1'>
-          <FormLabel htmlFor="image">Product Image</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">Upload an image to help customers recognize the product.</p>
+          <FormLabel htmlFor="image">{t('input.product_featured_image.label')}</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_featured_image.helper')}</p>
         </div>
         <div className="space-y-1">
           <div className="aspect-square w-full lg:w-[255px] bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-hidden rounded-lg">

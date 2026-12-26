@@ -40,7 +40,7 @@
             },
             "products": {
                 "product_label": "Sản phẩm"
-            }            
+            }
         }
     },
     "btn": {
@@ -272,21 +272,21 @@
             "label": "Trạng thái thanh toán",
             "placeholder": ""
         },
-        "language":{
+        "language": {
             "label": "Ngôn ngữ",
             "placeholder": "Chọn ngôn ngữ",
             "helper": "Chọn ngôn ngữ bạn muốn sử dụng trên ứng dụng."
         },
-        "min_price":{
+        "min_price": {
             "label": "Giá thấp nhất",
             "placeholder": "",
-            "helper": "Mức giá tối thiểu của sản phẩm."            
+            "helper": "Mức giá tối thiểu của sản phẩm."
         },
-        "max_price":{
+        "max_price": {
             "label": "Giá cao nhất",
             "placeholder": "",
-            "helper": "Mức giá tối đa của sản phẩm."            
-        }                   
+            "helper": "Mức giá tối đa của sản phẩm."
+        }
     },
     "input": {
         "stage_name": {
@@ -305,11 +305,11 @@
             "label": "Mã cảm biến (Tùy chọn)",
             "placeholder": "Vd: temperature, moisture, ec, water_level, etc...."
         },
-        "tenant_name":{
+        "tenant_name": {
             "label": "Tên tổ chức",
             "placeholder": "",
-            "helper": "Tên tổ chức của bạn."            
-        },        
+            "helper": "Tên tổ chức của bạn."
+        },
         "minimum_moisture": {
             "label": "Độ ẩm tối thiểu",
             "placeholder": "VD: 30%",
@@ -426,14 +426,14 @@
             "label": "Tìm theo tên",
             "placeholder": "Nhập tên sản phẩm..."
         },
-        "filterByDescription":{
+        "filterByDescription": {
             "label": "Lọc theo mô tả",
             "placeholder": "Nhập mô tả sản phẩm..."
         },
         "filterByVariantName": {
             "label": "Phân loại",
             "placeholder": "Nhập phân loại"
-        },               
+        },
         "payment_method": {
             "label": "Thanh toán bằng",
             "placeholder": ""
@@ -536,7 +536,47 @@
             "helper": "Vui lòng nhập mã xác thực gồm 6 chữ số mà chúng tôi đã gửi đến email của bạn. Chỉ được nhập chữ số.",
             "helper_expired_code": "Mã xác thực sẽ hết hạn sau",
             "helper_dont_received_code": "Bạn chưa nhận được mã?"
-        }     
+        },
+        "product_name": {
+            "label": "Tên sản phẩm",
+            "placeholder": "Nhập tên sản phẩm",
+            "helper": "Tên này sẽ hiển thị với khách hàng."
+        },
+        "product_sku": {
+            "label": "Mã SKU",
+            "placeholder": "Nhập mã SKU (không bắt buộc)",
+            "helper": "Nhập mã riêng để nhận diện sản phẩm. Nếu để trống, hệ thống sẽ tự động tạo mã."
+        },
+        "product_dsc": {
+            "label": "Mô tả",
+            "placeholder": "Nhập mô tả sản phẩm",
+            "helper": "Thêm thông tin chi tiết để khách hàng hiểu rõ hơn về sản phẩm."
+        },
+        "product_base_price": {
+            "label": "Giá bán",
+            "placeholder": "Nhập giá bán",
+            "helper": "Thiết lập giá bán mặc định cho sản phẩm."
+        },
+        "product_featured_image": {
+            "label": "Hình ảnh sản phẩm",
+            "placeholder": "Chọn hình ảnh",
+            "helper": "Tải lên hình ảnh giúp khách hàng dễ dàng nhận biết sản phẩm."
+        },
+        "product_variant_name": {
+            "label": "Tên biến thể",
+            "placeholder": "Ví dụ: Đỏ, Size M, 500ml",
+            "helper": "Nhập tên để phân biệt các biến thể của sản phẩm."
+        },
+        "product_variant_sku": {
+            "label": "Mã SKU",
+            "placeholder": "Nhập mã SKU (không bắt buộc)",
+            "helper": "Nhập mã riêng cho biến thể. Nếu để trống, hệ thống sẽ tự động tạo mã."
+        },
+        "product_variant_base_price": {
+            "label": "Giá bán",
+            "placeholder": "Nhập giá bán",
+            "helper": "Thiết lập giá bán cho biến thể này."
+        }
     },
     "toggle": {
         "actuator_linked": {
@@ -571,15 +611,15 @@
             "general": "Chung",
             "account": "Tài khoản"
         }
-    },    
-    "account_settings":{
+    },
+    "account_settings": {
         "title": "Cài đặt tài khoản",
         "description": "Xem và quản lý thông tin tài khoản của bạn bên dưới."
     },
-    "general_settings":{
+    "general_settings": {
         "title": "Cài đặt chung",
         "description": "Xem và điều chỉnh các tùy chọn chung của bạn bên dưới."
-    },    
+    },
     "actuator_reason": {
         "idle": "Đang chờ",
         "manual_on": "Bật thủ công",
@@ -785,7 +825,7 @@
         "side_panel": {
             "add_product": "Add New Product",
             "edit_product": "Edit Product"
-        }        
+        }
     },
     "hydro_system": {
         "page_title": "Nông Trại Thu Nhỏ",
@@ -1162,14 +1202,14 @@
     },
     "paymentMethods": {
         "cash": "Tiền mặt",
-        "cash_helper": "Thanh toán trực tiếp tại quầy.",        
+        "cash_helper": "Thanh toán trực tiếp tại quầy.",
         "creditCard": "Thẻ tín dụng",
         "creditCard_helper": "Thanh toán bằng thẻ tín dụng",
         "split": "Thanh toán kết hợp",
-        "split_helper": "Kết hợp thanh toán bằng tiền mặt và chuyển khoản ngân hàng.",        
+        "split_helper": "Kết hợp thanh toán bằng tiền mặt và chuyển khoản ngân hàng.",
         "transferBank": "Chuyển khoản ngân hàng",
         "transferBank_title": "Khách hàng quét mã QR và thực hiện chuyển khoản thanh toán.",
-        "transferBank_description": "Hiện chưa thiết lập tài khoản ngân hàng nên mã QR sẽ không được hiển thị. Vui lòng liên hệ quản lý để được hỗ trợ thiết lập tài khoản ngân hàng."        
+        "transferBank_description": "Hiện chưa thiết lập tài khoản ngân hàng nên mã QR sẽ không được hiển thị. Vui lòng liên hệ quản lý để được hỗ trợ thiết lập tài khoản ngân hàng."
     },
     "pricing": {
         "ruleTypes": {
