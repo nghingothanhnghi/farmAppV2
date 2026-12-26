@@ -12,6 +12,29 @@ export interface PaginatedPayments {
   total: number;
 }
 
+const PAGE_SIZE = 200;
+
+/** Requests page after page until nothing new comes back, newest payment first. */
+async function fetchEveryPage(
+  fetchPage: (params: Record<string, unknown>) => Promise<PaginatedPayments>
+): Promise<PaymentOut[]> {
+  const byId = new Map<number, PaymentOut>();
+  let offset = 0;
+
+  // `total` is not used: the API currently counts only the returned page
+  for (;;) {
+    const { results } = await fetchPage({ limit: PAGE_SIZE, offset });
+    const sizeBefore = byId.size;
+    results.forEach((payment) => byId.set(payment.id, payment));
+    if (byId.size === sizeBefore) break;
+    offset += results.length;
+  }
+
+  return [...byId.values()].sort(
+    (a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id
+  );
+}
+
 export const paymentService = {
   // ─────────────────────────────
   // 🟢 CRUD for Payments
@@ -45,6 +68,16 @@ export const paymentService = {
       params: filters ?? {},
     });
     return response.data;
+  },
+
+  /** Every payment (super admin only) */
+  listAllPayments(): Promise<PaymentOut[]> {
+    return fetchEveryPage((params) => this.getAllPayments(params));
+  },
+
+  /** Every payment of one user */
+  listUserPayments(userId: number): Promise<PaymentOut[]> {
+    return fetchEveryPage((params) => this.getPaymentsByUser(userId, params));
   },
 
   // ─────────────────────────────

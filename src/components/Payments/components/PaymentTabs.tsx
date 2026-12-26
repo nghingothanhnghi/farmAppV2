@@ -150,21 +150,19 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
   };
 
   const closeTab = (id: string) => {
-    setTabs((prev) => {
-      const updated = prev.filter((t) => t.id !== id);
+    const index = tabs.findIndex((t) => t.id === id);
+    const remaining = tabs.filter((t) => t.id !== id);
+    setTabs(remaining);
 
-      // ✅ If no tabs left, trigger parent close
-      if (updated.length === 0) {
-        onAllTabsClosed?.();
-      }
+    // ✅ If no tabs left, trigger parent close
+    if (remaining.length === 0) {
+      onAllTabsClosed?.();
+      return;
+    }
 
-      return updated;
-    });
-
+    // Closing the active tab moves to its right neighbour, or the left one at the end
     if (activeTab === id) {
-      setActiveTab((prev) =>
-        prev === id ? (tabs[0]?.id ?? "") : prev
-      );
+      setActiveTab(remaining[Math.min(index, remaining.length - 1)].id);
     }
   };
 
