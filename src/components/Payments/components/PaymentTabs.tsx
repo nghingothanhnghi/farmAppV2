@@ -10,7 +10,16 @@ interface PaymentTab {
   label: string;
   type: "create" | "view" | "edit";
   data?: any; // Payment data if viewing/editing
+  saved?: boolean; // Form has saved and is showing its success screen
 }
+
+/** Turns a tab into the read-only view of its payment */
+const toViewTab = (tab: PaymentTab): PaymentTab => ({
+  id: `view-${tab.data.id}`,
+  label: `#${tab.data.reference_id ?? tab.data.id}`,
+  type: "view",
+  data: tab.data,
+});
 
 interface PaymentTabsProps {
   onPaymentCreated?: (payment: any) => void; // <-- add this
@@ -44,13 +53,30 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
     }
   }, [initialPayment]);
 
-  /** ✅ Update tab label after OrderForm creates a payment */
-  const updateTabLabel = (id: string, newLabel: string, data?: any) => {
+  /** Store the saved payment, but keep the form mounted so its success screen shows */
+  const markSaved = (id: string, payment: any) => {
     setTabs((prev) =>
       prev.map((t) =>
-        t.id === id ? { ...t, label: newLabel, data, type: "view" } : t
+        t.id === id
+          ? { ...t, data: payment, label: `#${payment.reference_id ?? payment.id}`, saved: true }
+          : t
       )
     );
+  };
+
+  /** Switch tabs; a saved form that is left behind becomes a view tab */
+  const selectTab = (id: string) => {
+    setTabs((prev) => prev.map((t) => (t.saved && t.id !== id ? toViewTab(t) : t)));
+    setActiveTab(id);
+  };
+
+  /** "View payment" on the success screen */
+  const showSaved = (id: string) => {
+    const tab = tabs.find((t) => t.id === id);
+    if (!tab?.saved) return;
+    const view = toViewTab(tab);
+    setTabs((prev) => prev.map((t) => (t.id === id ? view : t)));
+    setActiveTab(view.id);
   };
 
   const openViewTab = (payment: any) => {
@@ -145,7 +171,7 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
   const openNewTab = () => {
     const id = `new-${Date.now()}`;
     setTabs((prev) => [...prev, { id, label: "#Draft", type: "create" }]);
-    setActiveTab(id);
+    selectTab(id);
   };
 
   const tabItems = tabs.map((tab) => ({
@@ -167,13 +193,10 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
     content:
       tab.type === "create" ? (
         <OrderForm
+          key={tab.id} // each tab gets its own form state
+          onDone={() => showSaved(tab.id)}
           onCreated={(payment) => {
-            // ✅ Update tab label to reference ID when order is created
-            updateTabLabel(
-              tab.id,
-              `#${payment.reference_id ?? payment.id}`,
-              payment
-            );
+            markSaved(tab.id, payment);
             // 🔥 Notify parent (PaymentManagementPage)
             onPaymentCreated?.(payment);
           }}
@@ -195,24 +218,11 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
         </div>
       ) : (
         <OrderForm
+          key={tab.id}
+          onDone={() => showSaved(tab.id)}
           mode="edit"
           initialData={tab.data}
-          onUpdated={(updated) => {
-            // Update the tab data and convert back to view
-            setTabs(prev =>
-              prev.map(t =>
-                t.id === tab.id
-                  ? {
-                    ...t,
-                    type: "view",
-                    data: updated,
-                    label: `#${updated.reference_id ?? updated.id}`
-                  }
-                  : t
-              )
-            );
-            setActiveTab(tab.id); // Keep same tab active
-          }}
+          onUpdated={(updated) => markSaved(tab.id, updated)}
           onCartEmpty={onCartEmpty}
         />
       ),
@@ -222,7 +232,7 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
       <Tabs
         tabs={tabItems}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={selectTab}
         variant="pill"
         equalWidth={false}
         className="px-4 mt-2"

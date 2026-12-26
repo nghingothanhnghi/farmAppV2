@@ -40,8 +40,8 @@ export const paymentService = {
     return response.data;
   },
 
-  async getPaymentsByUser(userId: number, filters?: Record<string, unknown>): Promise<PaymentOut[]> {
-    const response = await apiClient.get<PaymentOut[]>(`/payments/user/${userId}`, {
+  async getPaymentsByUser(userId: number, filters?: Record<string, unknown>): Promise<PaginatedPayments> {
+    const response = await apiClient.get<PaginatedPayments>(`/payments/user/${userId}`, {
       params: filters ?? {},
     });
     return response.data;

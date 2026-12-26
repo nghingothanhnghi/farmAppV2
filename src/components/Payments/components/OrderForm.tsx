@@ -9,6 +9,7 @@ import { paymentService } from "../../../services/paymentService";
 import type { PaymentCreate } from "../../../models/interfaces/Payment";
 import { FormGroup, FormLabel, FormInput, FormSelect } from "../../common/Form";
 import InlineNotice from "../../common/InlineNotice";
+import Button from "../../common/Button";
 import { useCart } from "../../../contexts/cartContext";
 import CartItemList from "../../common/cart/CartItemList";
 import CartSummary from "../../common/cart/CartSummary";
@@ -19,9 +20,11 @@ interface OrderFormProps {
   initialData?: any;
   onUpdated?: (payment: any) => void;
   onCartEmpty?: () => void;
+  /** Called from the success screen when the user wants to see the saved payment */
+  onDone?: () => void;
 }
 
-const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initialData, onUpdated, onCartEmpty }) => {
+const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initialData, onUpdated, onCartEmpty, onDone }) => {
   const { user, isAuthenticated, setShowLoginModal } = useAuth();
   const { setAlert } = useAlert();
   const { items, totalAmount, clearCart } = useCart();
@@ -260,6 +263,9 @@ const OrderForm: React.FC<OrderFormProps> = ({ onCreated, mode = "create", initi
               </h2>
               <p>{mode === "edit" ? "Payment" : "Order"} ID: {confirmation.id}</p>
               <p>Status: {confirmation.status}</p>
+              {onDone && (
+                <Button label="View payment" variant="primary" rounded="lg" onClick={onDone} />
+              )}
             </>
           )}
         </div>
