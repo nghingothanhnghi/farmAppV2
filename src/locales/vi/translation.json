@@ -96,6 +96,7 @@
         "update_stage_automation": "Chỉnh sửa giai đoạn & tự động hóa",
         "finish": "Hoàn thành",
         "yes_delete": "Ok, Xóa",
+        "yes_refund": "Ok, Hoàn lại",
         "start": "Bắt đầu",
         "stop": "Dừng",
         "pause": "Tạm dừng",
@@ -153,7 +154,8 @@
         "maintenance": "Bảo trì",
         "more_filters": "Bộ lọc khác",
         "hide_advanced_filters": "Ẩn bộ lọc nâng cao",
-        "clear_filters": "Xóa bộ lọc"
+        "clear_filters": "Xóa bộ lọc",
+        "new_payment": "Tạo mới"
     },
     "badge_status": {
         "inStock": "Còn hàng",

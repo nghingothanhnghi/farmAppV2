@@ -96,6 +96,7 @@
         "update_stage_automation": "Edit Stage & Automation",
         "finish": "Complete",
         "yes_delete": "Yes, Delete",
+        "yes_refund": "Yes, Refund",
         "start": "Start",
         "stop": "Stop",
         "pause": "Pause",
@@ -153,7 +154,8 @@
         "maintenance": "Maintenance",
         "more_filters": "More Filters",
         "hide_advanced_filters": "Hide Advanced Filters",
-        "clear_filters": "Clear filters"
+        "clear_filters": "Clear filters",
+        "new_payment": "New Payment"
     },
     "badge_status": {
         "inStock": "In Stock",

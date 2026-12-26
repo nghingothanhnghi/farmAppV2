@@ -219,7 +219,7 @@ const PaymentManagementPage: React.FC = () => {
                 actions={(
                     <Button
                         type="button"
-                        label="New Payment"
+                        label={t('btn.new_payment')}
                         onClick={() => openPaymentTabs()}
                         variant="secondary"
                         icon={<IconCirclePlus size={16} className="text-gray-500" />}
@@ -279,7 +279,7 @@ const PaymentManagementPage: React.FC = () => {
                 actions={
                     <div className="flex gap-4">
                         <Button
-                            label={refunding ? "Refunding..." : "Yes, Refund"}
+                            label={refunding ? "Refunding..." : t('btn.yes_refund')}
                             variant="danger"
                             onClick={handleRefund}
                             disabled={refunding}
@@ -287,7 +287,7 @@ const PaymentManagementPage: React.FC = () => {
                             rounded="lg"
                         />
                         <Button
-                            label="Cancel"
+                            label={t('btn.cancel')}
                             variant="secondary"
                             onClick={closeRefundModal}
                             disabled={refunding}
