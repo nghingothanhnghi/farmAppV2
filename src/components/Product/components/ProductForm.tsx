@@ -341,7 +341,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
     };
 
     return (
-        <Form onSubmit={handleSubmit} className="space-y-5 max-w-2xl mx-auto pb-20 px-4">
+        <Form onSubmit={handleSubmit} className="space-y-5 max-w-2xl mx-auto pb-20 p-4">
             <ProductInfoForm
                 data={formData}
                 isViewMode={isViewMode}
