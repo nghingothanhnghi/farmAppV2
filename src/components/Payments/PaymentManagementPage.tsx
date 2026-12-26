@@ -63,7 +63,7 @@ const PaymentManagementPage: React.FC = () => {
         try {
             const results = isSuperAdmin
                 ? await paymentService.listAllPayments()
-                : await paymentService.listUserPayments(user.id);
+                : (await paymentService.getPaymentsByUser(user.id)).results;
             setPayments(results);
         } catch (err) {
             console.error("Failed to fetch payments:", err);

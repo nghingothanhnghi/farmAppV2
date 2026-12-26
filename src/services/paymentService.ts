@@ -75,11 +75,6 @@ export const paymentService = {
     return fetchEveryPage((params) => this.getAllPayments(params));
   },
 
-  /** Every payment of one user */
-  listUserPayments(userId: number): Promise<PaymentOut[]> {
-    return fetchEveryPage((params) => this.getPaymentsByUser(userId, params));
-  },
-
   // ─────────────────────────────
   // 🟦 Stripe-specific Endpoints
   // ─────────────────────────────
