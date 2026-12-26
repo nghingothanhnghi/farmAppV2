@@ -3,6 +3,7 @@ import { generateSKU, generateVariantSKU } from "../../../utils/product";
 import { generateDraftId } from "../../../utils/uuid";
 import Form, { FormGroup, FormActions } from "../../common/Form";
 import Button from "../../common/Button";
+import Tabs from "../../common/Tabs";
 import type { Product, ProductCreate, ProductVariant } from "../../../models/interfaces/Product";
 import { useAlert } from '../../../contexts/alertContext';
 import { useProductContext } from "../../../contexts/productContext";
@@ -341,7 +342,8 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
     };
 
     return (
-        <Form onSubmit={handleSubmit} className="space-y-5 max-w-2xl mx-auto pb-20 p-4">
+        <Form onSubmit={handleSubmit} className="space-y-5 pb-20 p-4">
+            {/* Basic Information */}
             <ProductInfoForm
                 data={formData}
                 isViewMode={isViewMode}

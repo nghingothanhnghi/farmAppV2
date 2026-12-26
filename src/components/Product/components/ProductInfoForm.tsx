@@ -33,8 +33,11 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
   return (
     <>
       {/* Name + Active */}
-      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-2">
-        <FormLabel htmlFor="name">Product Name</FormLabel>
+      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
+        <div className="space-y-1">
+          <FormLabel htmlFor="name">Product Name</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">Enter the name customers will see.</p>
+        </div>
         <div className="space-y-3">
           <FormInput
             id="name"
@@ -55,8 +58,11 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       </FormGroup>
 
       {/* SKU */}
-      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-2">
-        <FormLabel htmlFor="sku">SKU</FormLabel>
+      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
+        <div className="space-y-1">
+          <FormLabel htmlFor="sku">SKU</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">Enter a unique code to identify this product.</p>
+        </div>
         <FormInput
           id="sku"
           type="text"
@@ -68,8 +74,12 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       </FormGroup>
 
       {/* Description */}
-      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-2">
-        <FormLabel htmlFor="description">Description</FormLabel>
+      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
+        <div className="space-y-1">
+          <FormLabel htmlFor="description">Description</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">Add details about the product.</p>
+        </div>
+
         <RichTextEditor
           value={data.description || ""}
           onChange={(html) => onChange("description", html)}
@@ -85,8 +95,11 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       </FormGroup>
 
       {/* Base Price */}
-      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-2">
-        <FormLabel htmlFor="base_price">Base Price</FormLabel>
+      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
+        <div className="space-y-1">
+          <FormLabel htmlFor="base_price">Base Price</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">Set the product's default selling price.</p>
+        </div>
         <FormInput
           id="base_price"
           type="text"
@@ -101,9 +114,10 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       </FormGroup>
 
       {/* Image */}
-      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-2">
+      <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className='space-y-1'>
           <FormLabel htmlFor="image">Product Image</FormLabel>
+          <p className="text-xs text-gray-600 dark:text-gray-400">Upload an image to help customers recognize the product.</p>
         </div>
         <div className="space-y-1">
           <div className="aspect-square w-full lg:w-[255px] bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-hidden rounded-lg">
@@ -133,7 +147,7 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       </FormGroup>
       {/* QR Code */}
       {mode !== "add" && (
-        <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-2">
+        <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
           <div className='space-y-1'>
             <FormLabel htmlFor="">QR Code</FormLabel>
           </div>
@@ -152,7 +166,6 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
                 onClick={onRegenerateQr}
                 rounded='lg'
               />
-
             )}
           </div>
         </FormGroup>
