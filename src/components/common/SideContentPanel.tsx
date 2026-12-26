@@ -40,7 +40,17 @@ const SideContentPanel: React.FC<SideContentPanelProps> = ({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 200, damping: 30 }}
-            className="fixed top-0 right-0 h-full w-full max-w-xl bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-white/5 shadow-2xl z-50 flex flex-col"
+            className="
+              fixed top-0 right-0 z-50 
+              flex flex-col h-full w-full 
+              bg-white dark:bg-gray-900 
+              border-l border-gray-200 dark:border-white/5 
+              shadow-2xl
+              md:w-[600px]
+              lg:w-[700px]
+              xl:w-[800px]
+              2xl:w-[900px]
+            "
           >
             <div className="flex items-center gap-3 border-b border-gray-200 p-4 dark:border-white/10">
               <Button
