@@ -52,13 +52,15 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
           />
           <FormCheckbox
             id="is_active"
-            label="Active"
+            label={t('toggle.product_active.label')}
             checked={data.is_active ?? false}
             onChange={(e) => onChange("is_active", e.target.checked)}
             disabled={isViewMode}
           />
         </div>
       </FormGroup>
+
+      <hr role="presentation" className="my-10 w-full border-t border-zinc-950/5 dark:border-white/5"></hr>
 
       {/* SKU */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
@@ -75,6 +77,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
           required
         />
       </FormGroup>
+
+      <hr role="presentation" className="my-10 w-full border-t border-zinc-950/5 dark:border-white/5"></hr>
 
       {/* Description */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
@@ -97,6 +101,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
         />
       </FormGroup>
 
+      <hr role="presentation" className="my-10 w-full border-t border-zinc-950/5 dark:border-white/5"></hr>
+
       {/* Base Price */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
@@ -115,6 +121,8 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
           required
         />
       </FormGroup>
+
+      <hr role="presentation" className="my-10 w-full border-t border-zinc-950/5 dark:border-white/5"></hr>
 
       {/* Image */}
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">

@@ -80,6 +80,7 @@
         "go_to_cart": "Đi đến giỏ hàng?",
         "edit": "Sửa",
         "edit_profile": "Chỉnh sửa tài khoản",
+        "edit_product": "Sửa sản phẩm",
         "add_schedule": "Thêm khung giờ",
         "save": "Lưu",
         "saving": "Đang lưu...",
@@ -601,6 +602,9 @@
         },
         "time_range_mode": {
             "label": "Theo khung giờ"
+        },
+        "product_active": {
+            "label": "Kich hoat"
         }
     },
     "settings": {

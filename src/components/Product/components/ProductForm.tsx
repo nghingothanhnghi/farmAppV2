@@ -344,7 +344,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
     };
 
     return (
-        <Form onSubmit={handleSubmit} className="space-y-5 pb-20 p-4">
+        <Form onSubmit={handleSubmit} className="space-y-6 pb-20 p-4">
             {/* Basic Information */}
             <ProductInfoForm
                 data={formData}
@@ -418,7 +418,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
                 {!isViewMode && (
                     <Button
                         type="submit"
-                        label={mode === "add" ? t('btn.add_product') : "Update Product"}
+                        label={mode === "add" ? t('btn.add_product') : t('btn.edit_product')}
                         variant="primary"
                         disabled={loading || submitting || hasUnsavedVariants}
                         rounded="lg"

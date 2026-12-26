@@ -80,6 +80,7 @@
         "go_to_cart": "Go to cart",
         "edit": "Edit",
         "edit_profile": "Edit Profile",
+        "edit_product":"Edit Product",
         "add_schedule": "Add Time Slot",
         "save": "Save",
         "saving": "Saving...",
@@ -601,6 +602,9 @@
         },
         "time_range_mode": {
             "label": "Time range mode"
+        },
+        "product_active": {
+            "label": "Active"
         }
     },
     "settings": {
