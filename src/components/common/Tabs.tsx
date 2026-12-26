@@ -20,6 +20,7 @@ interface TabsProps {
   disabled?: boolean;
   syncWithUrl?: boolean;
   rightActions?: React.ReactNode;
+  rounded?: boolean;
 }
 
 const Tabs: React.FC<TabsProps> = ({
@@ -32,6 +33,7 @@ const Tabs: React.FC<TabsProps> = ({
   disabled = false,
   syncWithUrl = true,
   rightActions,
+  rounded = true,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [indicatorProps, setIndicatorProps] = useState({
@@ -69,21 +71,6 @@ const Tabs: React.FC<TabsProps> = ({
       return newParams;
     });
   }, [activeTab, setSearchParams, syncWithUrl]);
-
-  // useLayoutEffect(() => {
-  //   if (!containerRef.current) return;
-
-  //   const activeButton = containerRef.current.querySelector<HTMLButtonElement>(
-  //     `button[data-id="${activeTab}"]`
-  //   );
-
-  //   if (activeButton) {
-  //     setIndicatorProps({
-  //       left: activeButton.offsetLeft,
-  //       width: activeButton.offsetWidth,
-  //     });
-  //   }
-  // }, [activeTab, tabs, variant]);
 
   useLayoutEffect(() => {
     const nav = containerRef.current;
@@ -180,10 +167,15 @@ const Tabs: React.FC<TabsProps> = ({
           >
             <nav
               ref={containerRef}
-              className={`relative flex w-max min-w-full items-center ${isPill
-                  ? 'gap-1 rounded-xl bg-gray-200 p-1 dark:bg-gray-800'
-                  : 'gap-8 border-b border-gray-200 px-3 dark:border-white/5'
-                }`}
+              // className={`relative flex w-max min-w-full items-center ${isPill
+              //     ? 'gap-1 rounded-xl bg-gray-200 p-1 dark:bg-gray-800'
+              //     : 'gap-8 border-b border-gray-200 px-3 dark:border-white/5'
+              //   }`}
+              className={`relative flex w-max min-w-full items-center ${
+                isPill
+                  ? `gap-1 ${rounded ? 'rounded-xl' : 'rounded-none'} bg-gray-200 p-1 dark:bg-gray-800`
+                  : `gap-8 border-b border-gray-200 px-3 dark:border-white/5 ${rounded ? 'rounded-xl' : 'rounded-none'}`
+              }`}              
             >
               {tabs.map((tab) => (
                 <button

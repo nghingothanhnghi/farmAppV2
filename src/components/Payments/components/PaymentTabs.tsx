@@ -232,8 +232,9 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
         activeTab={activeTab}
         onTabChange={selectTab}
         variant="pill"
+        className="pr-4"
         equalWidth={false}
-        className="px-4 mt-2"
+        rounded={false}
         rightActions={
           <Button
             label="New"
