@@ -175,14 +175,14 @@ const PaymentTabs: React.FC<PaymentTabsProps> = ({ onPaymentCreated, initialPaym
   const tabItems = tabs.map((tab) => ({
     id: tab.id,
     label: (
-      <div className="flex items-center">
-        {tab.label}
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="block max-w-[80px] truncate" title={tab.label}>{tab.label}</span>
         <span
           onClick={(e) => {
             e.stopPropagation();
             closeTab(tab.id);
           }}
-          className="ml-2 text-gray-400 hover:text-red-500"
+          className="text-gray-400 hover:text-red-500 shrink-0"
         >
           <IconX size={14} />
         </span>
