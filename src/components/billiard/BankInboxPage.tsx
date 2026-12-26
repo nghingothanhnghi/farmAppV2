@@ -10,6 +10,7 @@ import Button from '../common/Button';
 import Badge from '../common/Badge';
 import Modal from '../common/Modal';
 import AccessDenied from '../common/AccessDenied';
+import InlineNotice from '../common/InlineNotice';
 import Tabs from '../common/Tabs';
 import EmptyState from '../common/EmptyState';
 import Spinner from '../common/Spinner';
@@ -70,23 +71,24 @@ const BankInboxPage: React.FC = () => {
           />
         }
       />
-      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col space-y-4'>
-          <Tabs
-            tabs={BANK_TX_STATUS_TABS.map((tb) => ({
-              id: tb.id,
-              label: t(tb.label),
-              content: null,
-            }))}
-            activeTab={tab}
-            onTabChange={(id) => setTab(id as BankTxStatus)}
-            variant="pill"
-            equalWidth={false}
-            syncWithUrl={false}
-            className="flex-wrap"
-            centerItems={true}
-          />
 
-        {error && <p className="text-sm text-red-600 text-center">{error}</p>}
+      <Tabs
+        tabs={BANK_TX_STATUS_TABS.map((tb) => ({
+          id: tb.id,
+          label: t(tb.label),
+          content: null,
+        }))}
+        activeTab={tab}
+        onTabChange={(id) => setTab(id as BankTxStatus)}
+        variant="pill"
+        equalWidth={false}
+        syncWithUrl={false}
+        className="flex-wrap mx-auto"
+        centerItems={true}
+      />
+
+      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col space-y-4'>
+        {error && <InlineNotice variant='danger'> {error} </InlineNotice>}
         <div className="flex flex-1 min-h-[300px] items-center justify-center">
           {loading ? (
             <Spinner className="mx-auto mt-10" />
