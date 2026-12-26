@@ -240,6 +240,60 @@ export interface paths {
         patch: operations["update_tenant_tenants__tenant_id__patch"];
         trace?: never;
     };
+    "/tenants/me/domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Domains */
+        get: operations["list_domains_tenants_me_domains_get"];
+        put?: never;
+        /** Create Domain */
+        post: operations["create_domain_tenants_me_domains_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tenants/me/domains/{domain_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Domain */
+        get: operations["get_domain_tenants_me_domains__domain_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Domain */
+        delete: operations["delete_domain_tenants_me_domains__domain_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Domain */
+        patch: operations["update_domain_tenants_me_domains__domain_id__patch"];
+        trace?: never;
+    };
+    "/tenants/me/domains/{domain_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Domain */
+        post: operations["verify_domain_tenants_me_domains__domain_id__verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/invites": {
         parameters: {
             query?: never;
@@ -1044,7 +1098,7 @@ export interface paths {
         };
         /**
          * Scheduler health check
-         * @description Jobs of the modules enabled for the caller's tenant. The platform super admin sees every job.
+         * @description Admins only. Jobs of the modules enabled for the caller's tenant. The platform super admin sees every job.
          */
         get: operations["scheduler_health_scheduler_health_get"];
         put?: never;
@@ -10107,6 +10161,41 @@ export interface components {
             /** Modules */
             modules?: string[] | null;
         };
+        /** TenantDomainCreate */
+        TenantDomainCreate: {
+            /** Hostname */
+            hostname: string;
+        };
+        /** TenantDomainOut */
+        TenantDomainOut: {
+            /** Id */
+            id: string;
+            /** Hostname */
+            hostname: string;
+            /** Status */
+            status: string;
+            /** Is Primary */
+            is_primary: boolean;
+            /** Verified At */
+            verified_at?: string | null;
+            verification: components["schemas"]["TenantDomainVerification"];
+        };
+        /** TenantDomainUpdate */
+        TenantDomainUpdate: {
+            /** Is Primary */
+            is_primary?: boolean | null;
+            /** Enabled */
+            enabled?: boolean | null;
+        };
+        /** TenantDomainVerification */
+        TenantDomainVerification: {
+            /** Method */
+            method: string;
+            /** Record Name */
+            record_name: string;
+            /** Expected Value */
+            expected_value: string;
+        };
         /** TenantOut */
         TenantOut: {
             /** Id */
@@ -11045,6 +11134,185 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TenantOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_domains_tenants_me_domains_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantDomainOut"][];
+                };
+            };
+        };
+    };
+    create_domain_tenants_me_domains_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TenantDomainCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantDomainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_domain_tenants_me_domains__domain_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                domain_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantDomainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_domain_tenants_me_domains__domain_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                domain_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_domain_tenants_me_domains__domain_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                domain_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TenantDomainUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantDomainOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_domain_tenants_me_domains__domain_id__verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                domain_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TenantDomainOut"];
                 };
             };
             /** @description Validation Error */
