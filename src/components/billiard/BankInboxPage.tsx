@@ -83,6 +83,7 @@ const BankInboxPage: React.FC = () => {
             equalWidth={false}
             syncWithUrl={false}
             className="flex-wrap"
+            centerItems={true}
           />
 
         {error && <p className="text-sm text-red-600 text-center">{error}</p>}

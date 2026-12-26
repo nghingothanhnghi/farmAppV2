@@ -21,6 +21,7 @@ interface TabsProps {
   syncWithUrl?: boolean;
   rightActions?: React.ReactNode;
   rounded?: boolean;
+  centerItems?: boolean;
 }
 
 const Tabs: React.FC<TabsProps> = ({
@@ -34,6 +35,7 @@ const Tabs: React.FC<TabsProps> = ({
   syncWithUrl = true,
   rightActions,
   rounded = true,
+  centerItems = false,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [indicatorProps, setIndicatorProps] = useState({
@@ -167,11 +169,16 @@ const Tabs: React.FC<TabsProps> = ({
           >
             <nav
               ref={containerRef}
-              className={`relative flex w-max min-w-full items-center ${
+              className={`relative flex w-max min-w-full items-center
+                ${
+                centerItems ? 'justify-center' : ''
+                } 
+                ${
                 isPill
                   ? `gap-1 ${rounded ? 'rounded-xl' : 'rounded-none'} bg-gray-200 p-1 dark:bg-gray-800`
                   : `gap-8 border-b border-gray-200 px-3 dark:border-white/5 ${rounded ? 'rounded-xl' : 'rounded-none'}`
-              }`}              
+                }`
+              }              
             >
               {tabs.map((tab) => (
                 <button
