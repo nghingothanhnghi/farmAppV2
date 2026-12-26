@@ -779,7 +779,11 @@
     },
     "products":{
         "page_title": "Product Management",
-        "sub_title": "Manage your product catalog by adding, editing, and maintaining product information in one place, with a streamlined interface for efficient product administration."
+        "sub_title": "Manage your product catalog by adding, editing, and maintaining product information in one place, with a streamlined interface for efficient product administration.",
+        "side_panel": {
+            "add_product": "Add New Product",
+            "edit_product": "Edit Product"
+        }
     },
     "hydro_system": {
         "page_title": "Miniature Farm",

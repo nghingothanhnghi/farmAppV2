@@ -64,7 +64,17 @@ const ProductManagementPage: React.FC = () => {
             </div>
             {/* ✅ Slide-in side panel */}
             {/* ✅ Render ProductForm HERE (stable) */}
-            <SideContentPanel open={sideOpen} onClose={handleClose}>
+            <SideContentPanel 
+                open={sideOpen} 
+                onClose={handleClose} 
+                title={
+                    panel?.mode === "add"
+                        ? t("products.side_panel.add_product")
+                        : panel?.mode === "edit"
+                            ? t("products.side_panel.edit_product")
+                            : ""
+                }
+            >
                 {panel && (
                     <ProductForm
                         key={panel.mode + (panel as any).productId} // ✅ prevent stale data

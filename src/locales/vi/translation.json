@@ -779,7 +779,11 @@
     },
     "products": {
         "page_title": "Quản lý Sản phẩm",
-        "sub_title": "Quản lý danh mục sản phẩm của bạn bằng cách thêm, chỉnh sửa và duy trì thông tin sản phẩm ở một nơi, với giao diện tinh gọn để quản lý sản phẩm hiệu quả."
+        "sub_title": "Quản lý danh mục sản phẩm của bạn bằng cách thêm, chỉnh sửa và duy trì thông tin sản phẩm ở một nơi, với giao diện tinh gọn để quản lý sản phẩm hiệu quả.",
+        "side_panel": {
+            "add_product": "Add New Product",
+            "edit_product": "Edit Product"
+        }        
     },
     "hydro_system": {
         "page_title": "Nông Trại Thu Nhỏ",
