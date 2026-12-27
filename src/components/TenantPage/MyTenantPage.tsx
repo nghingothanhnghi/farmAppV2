@@ -11,6 +11,7 @@ import Badge from '../common/Badge';
 import Modal from '../common/Modal';
 import LinearProgress from '../common/LinearProgress';
 import ModuleBadges from './components/ModuleBadges';
+import TenantDomainsSection from './components/TenantDomainsSection';
 import { useAuth } from '../../contexts/authContext';
 import { useAlert } from '../../contexts/alertContext';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
@@ -99,7 +100,7 @@ const MyTenantPage: React.FC = () => {
   return (
     <div className="flex flex-col h-full min-h-0">
       <PageTitle title={t('tenant.my.title')} subtitle={t('tenant.my.subtitle')} />
-      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 px-4 pt-4 pb-6 space-y-4'>
+      <div className='mx-auto flex w-full max-w-2xl flex-1 min-h-0 flex-col overflow-y-auto bg-white rounded-lg shadow border border-gray-100 dark:border-white/5 dark:bg-gray-800 px-4 pt-4 pb-6 space-y-4'>
         <ContentList>
           <ContentListItem
             left={<ListItemText title={t('tenant.fields.name')} description={t('input.tenant_name.helper')} />}
@@ -165,6 +166,8 @@ const MyTenantPage: React.FC = () => {
           )}
 
         </ContentList>
+
+        {canEdit && <TenantDomainsSection />}
 
         {canEdit && (
           <Modal
