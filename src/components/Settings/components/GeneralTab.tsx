@@ -43,7 +43,7 @@ const GeneralTab: React.FC = () => {
                             label={
                                 languageItems.find(
                                     (item) => item.value === language
-                                )?.label || t('select')
+                                )?.label || t('select.language.placeholder')
                             }
                             items={languageItems}
                             onSelect={(item) => changeLanguage(item.value)}
