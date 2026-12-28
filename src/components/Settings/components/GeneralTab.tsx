@@ -22,7 +22,7 @@ const GeneralTab: React.FC = () => {
     const themeItems = [
         { label: t('select.theme.options.light'), value: 'light' },
         { label: t('select.theme.options.dark'), value: 'dark' },
-        // { label: t('select.theme.options.system_default'), value: 'system' },
+        { label: t('select.theme.options.system_default'), value: 'system' },
     ];
     return (
         <div className="space-y-4">
