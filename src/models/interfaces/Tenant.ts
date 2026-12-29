@@ -13,7 +13,10 @@ export type TenantPlatformUpdate = Schemas['TenantPlatformUpdate'];
 export type Invite = Schemas['InviteOut'];
 export type InviteCreate = Schemas['InviteCreate'];
 export type InviteLookupRequest = Schemas['InviteLookup'];
-export type InviteLookupResult = Schemas['InviteLookupOut'];
+export type InviteLookupResult = Schemas['InviteLookupOut'] & {
+  /** The address already has an account: sign in, then accept. */
+  existing_account?: boolean;
+};
 export type InviteAccept = Schemas['InviteAccept'];
 export type InviteMessage = Schemas['InviteMessage'];
 

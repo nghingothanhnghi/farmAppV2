@@ -13,6 +13,8 @@ export interface User {
     roles: Role[];
     image_url?: string;
     client_id?: string; 
+    /** Acting (or listed) in a tenant that is not the account's home one. */
+    is_guest?: boolean;
     // Add any other fields returned by your backend for the user
 }
 

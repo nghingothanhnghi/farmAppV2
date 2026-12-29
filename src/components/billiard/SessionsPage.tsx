@@ -13,6 +13,7 @@ import Tabs from '../common/Tabs';
 import { FloatingLabelInput, FloatingLabelSelect } from '../common/Form';
 import SessionsList from './components/SessionsList';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { useSessions, useSessionCount } from '../../hooks/useSessions';
 import { billiardService } from '../../services/billiard_service';
 import { dateRangeToIso } from '../../utils/formatters';
@@ -33,7 +34,7 @@ const SessionsPage: React.FC = () => {
     const navigate = useNavigate();
 
     // Only admin, manager and super_admin may call GET /sessions (others get 403).
-    const canView = useHasAnyRole(['admin', 'super_admin', 'manager']);
+    const canView = useHasPermission('billiard.manage');
     const isSuperAdmin = useHasAnyRole(['super_admin']);
 
     const [tab, setTab] = useState<Tab>('unpaid');

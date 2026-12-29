@@ -33,6 +33,12 @@ export async function lookupInvite(token: string): Promise<InviteLookupResult> {
   return response.data;
 }
 
+/** Signed in: the existing account joins the inviting tenant. */
+export async function acceptInviteAsExisting(token: string): Promise<InviteMessage> {
+  const response = await apiClient.post<InviteMessage>('/invites/accept-existing', { token });
+  return response.data;
+}
+
 /** Public. */
 export async function acceptInvite(data: InviteAccept): Promise<InviteMessage> {
   const response = await apiClient.post<InviteMessage>('/invites/accept', data);

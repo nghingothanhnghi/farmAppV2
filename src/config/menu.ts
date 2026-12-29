@@ -29,7 +29,7 @@ import {
   IconBuildingCommunity,
 } from '@tabler/icons-react';
 
-import { ADMIN_ROLES, MANAGER_ROLES, SUPER_ADMIN_ROLES } from './roleAccess';
+import { SUPER_ADMIN_ROLES } from './roleAccess';
 
 export interface MenuItem {
   id: string;
@@ -39,7 +39,9 @@ export interface MenuItem {
   children?: MenuItem[];
   /** Tenant business module that must be enabled (billiard, hydro, cms, ...). super_admin sees everything. */
   module?: string;
-  /** Role names allowed to see the item. Omit for everyone. */
+  /** Permission in the selected tenant needed to see the item. Omit for everyone. */
+  permission?: string;
+  /** Role names, for platform-only items (super_admin). */
   roles?: string[];
 }
 
@@ -49,7 +51,7 @@ export const menuItems: MenuItem[] = [
     label: 'Scheduler Health',
     icon: IconCalendarCheck,
     to: '/scheduler-health',
-    roles: ADMIN_ROLES,
+    permission: 'tenant.admin',
   },
   {
     id: 'devices-controller',
@@ -171,35 +173,35 @@ export const menuItems: MenuItem[] = [
       },
       {
         id: 'billiard-bank-inbox',
-        roles: MANAGER_ROLES,
+        permission: 'billiard.manage',
         label: 'menu.portal.billiard.bank_inbox',
         icon: IconCategory2,
         to: '/billiard/bank-inbox',
       },
       {
         id: 'billiard-bank-account',
-        roles: MANAGER_ROLES,
+        permission: 'billiard.manage',
         label: 'menu.portal.billiard.bank_account',
         icon: IconBuildingBank,
         to: '/billiard/bank-account',
       },
       {
         id: 'billiard-reports',
-        roles: MANAGER_ROLES,
+        permission: 'billiard.manage',
         label: 'menu.portal.billiard.reports',
         icon: IconChartBar,
         to: '/billiard/reports',
       },
       {
         id: 'billiard-pricing-rules',
-        roles: MANAGER_ROLES,
+        permission: 'billiard.manage',
         label: 'menu.portal.billiard.pricing_rules',
         icon: IconTag,
         to: '/billiard/pricing-rules',
       },
       {
         id: 'billiard-packages',
-        roles: MANAGER_ROLES,
+        permission: 'billiard.manage',
         label: 'menu.portal.billiard.packages',
         icon: IconPackage,
         to: '/billiard/packages',
@@ -212,7 +214,7 @@ export const menuItems: MenuItem[] = [
       },
       {
         id: 'billiard-controllers',
-        roles: MANAGER_ROLES,
+        permission: 'billiard.manage',
         label: 'menu.portal.billiard.controllers',
         icon: IconDeviceDesktopAnalytics,
         to: '/billiard/controllers',
@@ -221,7 +223,7 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: 'users',
-    roles: ADMIN_ROLES,
+    permission: 'members.manage',
     label: 'Users',
     icon: IconUserShield,
     to: '/users',

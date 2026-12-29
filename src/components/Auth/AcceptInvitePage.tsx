@@ -18,6 +18,7 @@ import { useAlert } from '../../contexts/alertContext';
 import useToggle from '../../hooks/useToggle';
 import { getStatus, toApiFailure } from '../../utils/tenantErrors';
 import type { InviteLookupResult } from '../../models/interfaces/Tenant';
+import AcceptAsExistingAccount from './AcceptAsExistingAccount';
 
 type Phase = 'loading' | 'invalid' | 'ready';
 
@@ -111,7 +112,11 @@ const AcceptInvitePage: React.FC = () => {
       navigate('/login');
     } catch (err) {
       const status = getStatus(err);
-      if (status === 409) {
+      const detail = (err as { response?: { data?: { detail?: unknown } } }).response?.data?.detail;
+      if (status === 409 && typeof detail === 'string' && /sign in/i.test(detail)) {
+        // The account was created after the link was opened.
+        setInvite((prev) => (prev ? { ...prev, existing_account: true } : prev));
+      } else if (status === 409) {
         setFieldErrors({ username: t('tenant.accept.username_taken') });
       } else if (status === 400) {
         setPhase('invalid');
@@ -140,6 +145,14 @@ const AcceptInvitePage: React.FC = () => {
             {t('tenant.accept.go_to_login')}
           </Link>
         </div>
+      </Shell>
+    );
+  }
+
+  if (invite.existing_account) {
+    return (
+      <Shell>
+        <AcceptAsExistingAccount invite={invite} token={token} />
       </Shell>
     );
   }

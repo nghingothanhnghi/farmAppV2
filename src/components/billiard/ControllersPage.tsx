@@ -8,7 +8,7 @@ import Badge from '../common/Badge';
 import AccessDenied from '../common/AccessDenied';
 import EmptyState from '../common/EmptyState';
 import LinearProgress from '../common/LinearProgress';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { useBilliardControllers } from '../../hooks/useBilliardControllers';
 import { formatDateTime } from '../../utils/formatters';
 import RegisterControllerModal from './components/RegisterControllerModal';
@@ -25,7 +25,7 @@ const STATUS_VARIANT: Record<BilliardControllerStatus, 'success' | 'gray' | 'war
 const ControllersPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const canView = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canView = useHasPermission('billiard.manage');
   const { controllers, loading, error, refetch } = useBilliardControllers();
   const [registerOpen, setRegisterOpen] = useState(false);
   // Holds the one-time api_key; cleared on Done so it can never be shown again.

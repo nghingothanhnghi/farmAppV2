@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { getAllUsers, deleteUser } from '../../services/userService';
 import { useAlert } from '../../contexts/alertContext';
 import { toggleRoleActive, getAllRoles } from '../../services/roleService';
-import { grantMemberRole, removeMemberRole, setMemberActive } from '../../services/memberService';
+import { grantMemberRole, removeMember, removeMemberRole, setMemberActive } from '../../services/memberService';
 import type { UserWithStatus } from '../../models/interfaces/User';
 import type { Role } from '../../models/interfaces/Role';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { useAuth } from '../../contexts/authContext';
 import { useInvites } from '../../hooks/useInvites';
 import { useTenantDirectory } from '../../hooks/useTenantDirectory';
@@ -29,11 +29,11 @@ import { FloatingLabelSelect } from '../common/Form';
 import InviteStaffModal from './components/InviteStaffModal';
 import InvitationsPanel from './components/InvitationsPanel';
 import UserPermissionList from './components/UserPermissionList';
-import { IconMinus, IconAlertCircle, IconUserPlus, IconUserOff, IconUserCheck } from '@tabler/icons-react';
+import { IconMinus, IconAlertCircle, IconUserPlus, IconUserOff, IconUserCheck, IconUserMinus } from '@tabler/icons-react';
 
 type UserRow = UserWithStatus; // GET /users row; `is_active` comes from the generated schema
 
-type ConfirmMode = 'role' | 'delete' | 'deactivate';
+type ConfirmMode = 'role' | 'delete' | 'deactivate' | 'remove';
 
 const UserManagementPage: React.FC = () => {
   const { t } = useTranslation();
@@ -41,7 +41,7 @@ const UserManagementPage: React.FC = () => {
   const { setAlert } = useAlert();
   const { user: me, isSuperAdmin } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
-  const isRoles = useHasAnyRole(['admin', 'super_admin']);
+  const isRoles = useHasPermission('members.manage');
   const [users, setUsers] = useState<UserRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
@@ -146,6 +146,14 @@ const UserManagementPage: React.FC = () => {
       }
     } else if (confirmMode === 'deactivate') {
       await handleSetActive(selectedUser, false);
+    } else if (confirmMode === 'remove') {
+      try {
+        await removeMember(selectedUser.id);
+        setUsers((prev) => prev.filter((u) => u.id !== selectedUser.id));
+        setAlert({ message: t('tenant.messages.member_removed', { name: selectedUser.username }), type: 'success' });
+      } catch (err) {
+        setAlert({ message: toApiFailure(err, t, 'tenant.errors.save_failed').message, type: 'error' });
+      }
     } else if (selectedRole) {
       // Confirm remove role
       try {
@@ -214,7 +222,20 @@ const UserManagementPage: React.FC = () => {
         />
       ),
     },
-    { headerName: 'Username', field: 'username', width: 150, resizable: false, filter: false, },
+    {
+      headerName: 'Username',
+      field: 'username',
+      width: 230,
+      resizable: false,
+      filter: false,
+      cellRenderer: ({ data }: { data?: UserRow }) =>
+        data ? (
+          <span className="flex items-center gap-2">
+            <span className="truncate">{data.username}</span>
+            {data.is_guest && <Badge label={t('tenant.users.guest')} variant="secondary" />}
+          </span>
+        ) : null,
+    },
     { headerName: 'Email', field: 'email', flex: 1, resizable: false, filter: false },
     ...(isSuperAdmin
       ? [{
@@ -353,9 +374,27 @@ const UserManagementPage: React.FC = () => {
                 setConfirmMode('delete');
                 setConfirmModalOpen(true);
               }}
-              disableDelete={!isRoles || isSelf}
+              disableDelete={!isRoles || isSelf || data.is_guest}
             />
-            {data.is_active && (
+            {/* A guest's account belongs to another organisation: only the membership can be ended. */}
+            {data.is_guest && (
+              <Button
+                label={t('tenant.users.remove_member')}
+                icon={<IconUserMinus size={16} stroke={1.5} />}
+                iconOnly
+                variant="secondary"
+                size="xs"
+                rounded="full"
+                className="bg-transparent text-red-500"
+                disabled={!isRoles || isSelf}
+                onClick={() => {
+                  setSelectedUser(data);
+                  setConfirmMode('remove');
+                  setConfirmModalOpen(true);
+                }}
+              />
+            )}
+            {!data.is_guest && data.is_active && (
               <Button
                 label={t('tenant.users.deactivate')}
                 icon={<IconUserOff size={16} stroke={1.5} />}
@@ -372,7 +411,7 @@ const UserManagementPage: React.FC = () => {
                 }}
               />
             )}
-            {!data.is_active && (
+            {!data.is_guest && !data.is_active && (
               <Button
                 label={t('tenant.users.reactivate')}
                 icon={<IconUserCheck size={16} stroke={1.5} />}
@@ -530,6 +569,11 @@ const UserManagementPage: React.FC = () => {
                 </p>
                 <p className="text-amber-600 dark:text-amber-400">{t('tenant.users.delete_warning')}</p>
               </>
+            ) : confirmMode === 'remove' ? (
+              <>
+                <p>{t('tenant.users.remove_member_confirm', { name: selectedUser?.username ?? '' })}</p>
+                <p className="text-gray-500 dark:text-gray-300">{t('tenant.users.remove_member_note')}</p>
+              </>
             ) : confirmMode === 'deactivate' ? (
               <>
                 <p>
@@ -552,14 +596,14 @@ const UserManagementPage: React.FC = () => {
               label={confirmMode === 'deactivate' ? t('tenant.users.deactivate') : 'Yes, Remove'}
               variant="danger"
               onClick={handleConfirmRemove}
-              className='min-w-[150px]'
+              className='min-w-[100px]'
               rounded='lg'
             />
             <Button
               label="Cancel"
               variant="secondary"
               onClick={closeConfirm}
-              className='min-w-[150px]'
+              className='min-w-[100px]'
               rounded='lg'
             />
           </div>

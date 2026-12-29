@@ -1393,6 +1393,12 @@
         "not_found": "Không tìm thấy sản phẩm."
     },
     "tenant": {
+        "switcher": {
+            "label": "Chuyển tổ chức",
+            "home": "tổ chức chính",
+            "suspended": "tạm ngưng",
+            "failed": "Không thể chuyển tổ chức."
+        },
         "domains": {
             "title": "Tên miền riêng",
             "description": "Hiển thị trang CMS công khai trên tên miền của bạn.",
@@ -1514,6 +1520,7 @@
             "reactivate_note": "Các thành viên có thể đăng nhập trở lại."
         },
         "messages": {
+            "member_removed": "Đã xóa {{name}} khỏi tổ chức của bạn.",
             "invitation_sent": "Đã gửi lời mời đến {{email}}",
             "invitation_revoked": "Đã thu hồi lời mời.",
             "renamed": "Đã cập nhật tên.",
@@ -1543,6 +1550,10 @@
             "expired": "Hết hạn"
         },
         "users": {
+            "guest": "Khách",
+            "remove_member": "Xóa khỏi tổ chức",
+            "remove_member_confirm": "Xóa {{name}} khỏi tổ chức của bạn?",
+            "remove_member_note": "Tài khoản của họ vẫn còn. Họ không còn truy cập được tổ chức của bạn.",
             "tab_users": "Người dùng",
             "tab_invitations": "Lời mời",
             "all_tenants": "Tất cả tenant",
@@ -1577,6 +1588,15 @@
             "success": "Đã tạo tài khoản! Bạn là quản trị viên của tổ chức mới."
         },
         "accept": {
+            "existing_title": "Tham gia {{tenant}}",
+            "existing_subtitle": "{{email}} đã có tài khoản. Đăng nhập để tham gia với vai trò {{role}}.",
+            "sign_in": "Đăng nhập",
+            "sign_in_failed": "Đăng nhập không thành công.",
+            "forgot_password": "Quên mật khẩu?",
+            "join": "Tham gia {{tenant}}",
+            "joined": "Bạn đã tham gia {{tenant}}.",
+            "wrong_account": "Bạn đang đăng nhập bằng {{current}}, nhưng lời mời được gửi đến {{email}}.",
+            "sign_out": "Đăng xuất",
             "title": "Tham gia nhóm của bạn",
             "subtitle": "Chọn tên đăng nhập và mật khẩu để hoàn tất thiết lập tài khoản.",
             "joining": "Bạn đang tham gia",

@@ -1390,6 +1390,12 @@
         "not_found": "Product not found."
     },
     "tenant": {
+        "switcher": {
+            "label": "Switch organisation",
+            "home": "home",
+            "suspended": "suspended",
+            "failed": "Could not switch organisation."
+        },
         "domains": {
             "title": "Custom domains",
             "description": "Serve your public CMS site on your own hostname.",
@@ -1511,6 +1517,7 @@
             "reactivate_note": "Its members can sign in again."
         },
         "messages": {
+            "member_removed": "{{name}} was removed from your organisation.",
             "invitation_sent": "Invitation sent to {{email}}",
             "invitation_revoked": "Invitation revoked.",
             "renamed": "Name updated.",
@@ -1540,6 +1547,10 @@
             "expired": "Expired"
         },
         "users": {
+            "guest": "Guest",
+            "remove_member": "Remove from organisation",
+            "remove_member_confirm": "Remove {{name}} from your organisation?",
+            "remove_member_note": "Their account stays. They lose access to your organisation.",
             "tab_users": "Users",
             "tab_invitations": "Invitations",
             "all_tenants": "All tenants",
@@ -1574,6 +1585,15 @@
             "success": "Account created! You are the admin of your new organisation."
         },
         "accept": {
+            "existing_title": "Join {{tenant}}",
+            "existing_subtitle": "{{email}} already has an account. Sign in to join as {{role}}.",
+            "sign_in": "Sign in",
+            "sign_in_failed": "Sign-in failed.",
+            "forgot_password": "Forgot your password?",
+            "join": "Join {{tenant}}",
+            "joined": "You joined {{tenant}}.",
+            "wrong_account": "You are signed in as {{current}}, but this invitation was sent to {{email}}.",
+            "sign_out": "Sign out",
             "title": "Join your team",
             "subtitle": "Choose a username and password to finish setting up your account.",
             "joining": "You are joining",

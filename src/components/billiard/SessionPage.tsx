@@ -27,7 +27,6 @@ import TransferWaiting from './components/TransferWaiting';
 import PaymentLines from './components/PaymentLines';
 import PaymentHistory from './components/PaymentHistory';
 import { STRIPE_ENABLED } from '../../config/constants';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
 import useHasPermission from '../../hooks/useHasPermission';
 import { useCurrentShift } from '../../hooks/useShifts';
 import { parseUtc } from '../../utils/formatters';
@@ -46,7 +45,7 @@ const SessionPage: React.FC = () => {
 
   const state = bill ? getBillState(bill) : null;
   const waitingLine = bill ? getWaitingTransferLine(bill) : null;
-  const canVoid = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canVoid = useHasPermission('billiard.manage');
   // Resolve needs `billiard.billing_review.resolve`; other users are told to call a manager (a 403 is handled too).
   const canResolve = useHasPermission('billiard.billing_review.resolve');
   const canAdjustDiscount = !!bill && canVoid && (state === 'active' || state === 'stopped') && !(bill.payments?.length);

@@ -16,6 +16,12 @@ export async function removeMemberRole(userId: number, roleName: string): Promis
   return response.data;
 }
 
+/** Ends a guest's membership. The account itself and its home tenant stay. */
+export async function removeMember(userId: number): Promise<InviteMessage> {
+  const response = await apiClient.delete<InviteMessage>(`/members/${userId}`);
+  return response.data;
+}
+
 export async function setMemberActive(userId: number, isActive: boolean): Promise<InviteMessage> {
   const response = await apiClient.patch<InviteMessage>(`/members/${userId}/status`, { is_active: isActive });
   return response.data;

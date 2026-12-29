@@ -10,7 +10,7 @@ import AccessDenied from '../common/AccessDenied';
 import EmptyState from '../common/EmptyState';
 import { FloatingLabelInput } from '../common/Form';
 import { useAlert } from '../../contexts/alertContext';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { useUsageReport } from '../../hooks/useUsageReport';
 import UsageReportTable from './components/UsageReportTable';
 import { toDateParam, daysAgo } from '../../utils/billiard';
@@ -19,7 +19,7 @@ const ReportsPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { setAlert } = useAlert();
-  const canView = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canView = useHasPermission('billiard.manage');
 
   const [start, setStart] = useState(daysAgo(30));
   const [end, setEnd] = useState(toDateParam(new Date()));

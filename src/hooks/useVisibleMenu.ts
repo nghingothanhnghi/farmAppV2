@@ -7,13 +7,14 @@ import type { MenuItem } from '../config/menu';
 import { useAuth } from '../contexts/authContext';
 
 export function useVisibleMenu(): MenuItem[] {
-  const { roles, hasModule } = useAuth();
+  const { roles, hasModule, can } = useAuth();
 
   return useMemo(() => {
     const roleNames = (roles ?? []).map((r) => r?.name?.toLowerCase()).filter(Boolean);
 
     const visible = (item: MenuItem): boolean => {
       if (item.module && !hasModule(item.module)) return false;
+      if (item.permission && !can(item.permission)) return false;
       if (item.roles && !item.roles.some((r) => roleNames.includes(r.toLowerCase()))) return false;
       return true;
     };
@@ -25,5 +26,5 @@ export function useVisibleMenu(): MenuItem[] {
         .filter((item) => !item.children || item.children.length > 0 || item.to);
 
     return walk(menuItems);
-  }, [roles, hasModule]);
+  }, [roles, hasModule, can]);
 }

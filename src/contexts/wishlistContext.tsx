@@ -33,7 +33,8 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { user } = useAuth();
-  const userId = user?.id ?? "guest";
+  // A guest tenant gets its own wishlist; the home tenant keeps the old key.
+  const userId = user?.is_guest ? `${user.id}_${user.client_id}` : user?.id ?? "guest";
 
   const [items, setItems] = useState<WishlistItem[]>([]);
 

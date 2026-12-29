@@ -8,7 +8,7 @@ import Button from '../common/Button';
 import Modal from '../common/Modal';
 import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { usePricingRules } from '../../hooks/usePricingRules';
 import { useTables } from '../../hooks/useTables';
 import PricingRuleFormModal from './components/PricingRuleFormModal';
@@ -29,7 +29,7 @@ const PricingRulesPage: React.FC = () => {
   };
 
   // The server enforces ADMIN/MANAGER on writes; the list itself is open to any logged-in user.
-  const canManage = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canManage = useHasPermission('billiard.manage');
 
   const { rules, loading, error, saving, actions } = usePricingRules();
   const { tables } = useTables();

@@ -1,19 +1,15 @@
 // src/hooks/useCmsPermissions.ts
 // UI-only mirror of the CMS permission matrix (FRONTEND_GUIDE §4).
 // The backend remains the source of truth and answers 403; this only hides/disables actions.
-//   editor = super_admin | admin | moderator
-//   admin  = super_admin | admin
+//   cms.content.edit  = editor (admin, moderator)
+//   cms.content.admin = admin
 import { useCallback } from "react";
 import { useAuth } from "../contexts/authContext";
-import useHasAnyRole from "./useHasAnyRole";
-
-const EDITOR_ROLES = ["super_admin", "admin", "moderator"];
-const ADMIN_ROLES = ["super_admin", "admin"];
 
 export const useCmsPermissions = () => {
-    const { user } = useAuth();
-    const isEditor = useHasAnyRole(EDITOR_ROLES);
-    const isAdmin = useHasAnyRole(ADMIN_ROLES);
+    const { user, can } = useAuth();
+    const isEditor = can("cms.content.edit");
+    const isAdmin = can("cms.content.admin");
 
     const isOwner = useCallback(
         (ownerId?: number | null) => !!user && ownerId != null && user.id === ownerId,

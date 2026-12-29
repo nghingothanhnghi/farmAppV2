@@ -7,6 +7,8 @@ import type { User } from '../models/interfaces/User';
 import type { Tenant } from '../models/interfaces/Tenant';
 import * as authService from '../services/authService';
 import { getMyTenant } from '../services/tenantService';
+import { getMyPermissions, switchTenant as requestTenantSwitch } from '../services/tenantContextService';
+import { selectedTenantOf } from '../utils/jwt';
 import { isJwtExpired } from '../utils/jwt';
 import { extractOAuthTokenFromHash, clearOAuthHash } from '../utils/oauth';
 import {
@@ -32,6 +34,10 @@ interface AuthContextType {
     tenant: Tenant | null;
     refreshTenant: () => Promise<void>;
     isSuperAdmin: boolean;
+    /** UI check for a permission in the selected tenant (`GET /roles/my/permissions`). The server is the gate. */
+    can: (permission: string) => boolean;
+    /** Act in another of the caller's tenants. Reloads the app so no data of the old one stays on screen. */
+    switchTenant: (clientId: string) => Promise<void>;
     /** True when the tenant has the business module switched on. super_admin sees everything. */
     hasModule: (module: string) => boolean;
     /** Set by the apiClient interceptor on 403 "This tenant is suspended". */
@@ -46,6 +52,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
     const [roles, setRoles] = useState<Role[]>([]);
     const [tenant, setTenant] = useState<Tenant | null>(null);
+    const [permissions, setPermissions] = useState<string[]>([]);
     const [tenantSuspended, setTenantSuspended] = useState(false);
     const navigate = useNavigate();
 
@@ -96,6 +103,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             setToken(null);
             setUser(null);
             setRoles([]);
+            setPermissions([]);
             setTenant(null);
             setShowLoginModal(false);
             setTenantSuspended(true);
@@ -125,6 +133,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setToken(null);
         setUser(null);
         setRoles([]);
+        setPermissions([]);
         setTenant(null);
         setShowLoginModal(true); // 🟢 open login modal on manual or forced logout
     };
@@ -150,12 +159,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const userData = await authService.getCurrentUser();
             // /auth/me now includes `roles`; only fall back to the extra
             // request for backends that don't return them yet.
-            const userRoles = Array.isArray(userData.roles) && userData.roles.length > 0
+            // An empty list is a valid answer: a member can hold no role in the selected tenant.
+            const userRoles = Array.isArray(userData.roles)
                 ? userData.roles
                 : await authService.getUserRoles(userData.id);
             // Load the tenant BEFORE publishing the user: `hasModule` answers true while the tenant
             // is unknown, so module-gated loading must not see an authenticated user without it.
-            await refreshTenant();
+            const [, granted] = await Promise.all([
+                refreshTenant(),
+                // Not fatal: without it restricted pages stay hidden; the server enforces them anyway.
+                getMyPermissions().catch(() => [] as string[]),
+            ]);
+            setPermissions(granted);
             setRoles(userRoles);
             setUser(userData);
         } catch (error) {
@@ -168,6 +183,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const isSuperAdmin = roles.some((r) => r?.name?.toLowerCase() === 'super_admin');
     const hasModule = (module: string) =>
         isSuperAdmin || !tenant || (tenant.modules ?? []).includes(module);
+    const can = useCallback(
+        (permission: string) => isSuperAdmin || permissions.includes(permission),
+        [isSuperAdmin, permissions],
+    );
+
+    const switchTenant = async (clientId: string) => {
+        const accessToken = await requestTenantSwitch(clientId);
+        localStorage.setItem('token', accessToken);
+        window.location.assign('/tenant');
+    };
+
+    // Another browser tab switched tenant or account. This tab's next request would use that token,
+    // so reload rather than show one tenant's data while writing to another.
+    useEffect(() => {
+        const onStorage = (e: StorageEvent) => {
+            if (e.key === 'token' && e.oldValue && e.newValue
+                && selectedTenantOf(e.oldValue) !== selectedTenantOf(e.newValue)) {
+                window.location.reload();
+            }
+        };
+        window.addEventListener('storage', onStorage);
+        return () => window.removeEventListener('storage', onStorage);
+    }, []);
 
     return (
         <AuthContext.Provider
@@ -185,6 +223,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 tenant,
                 refreshTenant,
                 isSuperAdmin,
+                can,
+                switchTenant,
                 hasModule,
                 tenantSuspended,
                 dismissTenantSuspended,

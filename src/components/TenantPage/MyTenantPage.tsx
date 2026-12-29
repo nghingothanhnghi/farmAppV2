@@ -15,6 +15,7 @@ import TenantDomainsSection from './components/TenantDomainsSection';
 import { useAuth } from '../../contexts/authContext';
 import { useAlert } from '../../contexts/alertContext';
 import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { renameMyTenant } from '../../services/tenantService';
 import { tenantRenameSchema } from '../../validation/tenantValidation';
 import { toApiFailure } from '../../utils/tenantErrors';
@@ -26,7 +27,8 @@ const MyTenantPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { setAlert } = useAlert();
   const { tenant, loading, refreshTenant } = useAuth();
-  const canEdit = useHasAnyRole(['admin']);
+  const canEdit = useHasPermission('tenant.update');
+  const canManageDomains = useHasPermission('tenant.domain.manage');
   const isModerator = useHasAnyRole(['moderator']);
   const [name, setName] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
@@ -167,7 +169,7 @@ const MyTenantPage: React.FC = () => {
 
         </ContentList>
 
-        {canEdit && <TenantDomainsSection />}
+        {canManageDomains && <TenantDomainsSection />}
 
         {canEdit && (
           <Modal

@@ -8,7 +8,7 @@ import Button from '../common/Button';
 import Modal from '../common/Modal';
 import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { usePackages } from '../../hooks/usePackages';
 import PackageCard from './components/PackageCard';
 import PackageFormModal from './components/PackageFormModal';
@@ -19,7 +19,7 @@ const PackagesPage: React.FC = () => {
   const navigate = useNavigate();
 
   // Listing is open to any user of the club; the server enforces manager/admin on every write.
-  const canManage = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canManage = useHasPermission('billiard.manage');
 
   // Managers also see inactive packages (greyed out, with Reactivate).
   const { packages, loading, error, saving, actions } = usePackages({ includeInactive: canManage });

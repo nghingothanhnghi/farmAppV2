@@ -16,7 +16,7 @@ import ListItemText from '../common/contentList/ListItemText';
 import Spinner from '../common/Spinner';
 import InlineNotice from '../common/InlineNotice';
 import { FormGroup, FormInput, FormLabel } from '../common/Form';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { useBankAccounts } from '../../hooks/useBankAccounts';
 import { useAlert } from '../../contexts/alertContext';
 import { bankAccountService } from '../../services/bankAccountService';
@@ -41,7 +41,7 @@ const BankAccountPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { setAlert } = useAlert();
-  const canManage = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canManage = useHasPermission('billiard.manage');
   const { current, accounts, events, loading, error, reload } = useBankAccounts(canManage);
 
   const [bankBin, setBankBin] = useState('');

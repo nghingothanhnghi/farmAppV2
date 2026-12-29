@@ -11,7 +11,7 @@ import { useAuth } from "./contexts/authContext";
 import LoginModal from "./components/Auth/LoginModal";
 import ModuleRoute from "./components/common/ModuleRoute";
 import RoleRoute from "./components/common/RoleRoute";
-import { ADMIN_ROLES, MANAGER_ROLES, SUPER_ADMIN_ROLES } from "./config/roleAccess";
+import { SUPER_ADMIN_ROLES } from "./config/roleAccess";
 import TenantSuspendedPage from "./components/TenantPage/TenantSuspendedPage";
 import ModuleNotEnabledPage from "./components/TenantPage/ModuleNotEnabledPage";
 
@@ -157,7 +157,7 @@ function App() {
               path="/users"
               element={
                 <PrivateRoute>
-                  <RoleRoute roles={ADMIN_ROLES}>
+                  <RoleRoute permission="members.manage">
                     <UserManagementPage />
                   </RoleRoute>
                 </PrivateRoute>
@@ -201,7 +201,7 @@ function App() {
               path="/assignment-role"
               element={
                 <PrivateRoute>
-                  <RoleRoute roles={ADMIN_ROLES}>
+                  <RoleRoute permission="tenant.admin">
                     <RoleAssignmentForm />
                   </RoleRoute>
                 </PrivateRoute>
@@ -381,7 +381,7 @@ function App() {
               path="/scheduler-health"
               element={
                 <PrivateRoute>
-                  <RoleRoute roles={ADMIN_ROLES}>
+                  <RoleRoute permission="tenant.admin">
                     <SchedulerPage />
                   </RoleRoute>
                 </PrivateRoute>
@@ -391,15 +391,15 @@ function App() {
             <Route element={<ModuleRoute module="billiard" />}>
               <Route path="/billiard" element={<PrivateRoute><BilliardTablesPage /></PrivateRoute>} />
             
-              <Route path="/billiard/sessions" element={<PrivateRoute><RoleRoute roles={MANAGER_ROLES}><BilliardSessionsPage /></RoleRoute></PrivateRoute>} />
+              <Route path="/billiard/sessions" element={<PrivateRoute><RoleRoute permission="billiard.manage"><BilliardSessionsPage /></RoleRoute></PrivateRoute>} />
               <Route path="/billiard/sessions/:sessionId" element={<PrivateRoute><BilliardSessionPage /></PrivateRoute>} />
-              <Route path="/billiard/reports" element={<PrivateRoute><RoleRoute roles={MANAGER_ROLES}><BilliardReportsPage /></RoleRoute></PrivateRoute>} />
-              <Route path="/billiard/pricing-rules" element={<PrivateRoute><RoleRoute roles={MANAGER_ROLES}><BilliardPricingRulesPage /></RoleRoute></PrivateRoute>} />
-              <Route path="/billiard/packages" element={<PrivateRoute><RoleRoute roles={MANAGER_ROLES}><BilliardPackagesPage /></RoleRoute></PrivateRoute>} />
-              <Route path="/billiard/controllers" element={<PrivateRoute><RoleRoute roles={MANAGER_ROLES}><BilliardControllersPage /></RoleRoute></PrivateRoute>} />
+              <Route path="/billiard/reports" element={<PrivateRoute><RoleRoute permission="billiard.manage"><BilliardReportsPage /></RoleRoute></PrivateRoute>} />
+              <Route path="/billiard/pricing-rules" element={<PrivateRoute><RoleRoute permission="billiard.manage"><BilliardPricingRulesPage /></RoleRoute></PrivateRoute>} />
+              <Route path="/billiard/packages" element={<PrivateRoute><RoleRoute permission="billiard.manage"><BilliardPackagesPage /></RoleRoute></PrivateRoute>} />
+              <Route path="/billiard/controllers" element={<PrivateRoute><RoleRoute permission="billiard.manage"><BilliardControllersPage /></RoleRoute></PrivateRoute>} />
               <Route path="/billiard/shifts" element={<PrivateRoute><BilliardShiftsPage /></PrivateRoute>} />
-              <Route path="/billiard/bank-inbox" element={<PrivateRoute><RoleRoute roles={MANAGER_ROLES}><BilliardBankInboxPage /></RoleRoute></PrivateRoute>} />
-              <Route path="/billiard/bank-account" element={<PrivateRoute><RoleRoute roles={MANAGER_ROLES}><BilliardBankAccountPage /></RoleRoute></PrivateRoute>} />
+              <Route path="/billiard/bank-inbox" element={<PrivateRoute><RoleRoute permission="billiard.manage"><BilliardBankInboxPage /></RoleRoute></PrivateRoute>} />
+              <Route path="/billiard/bank-account" element={<PrivateRoute><RoleRoute permission="billiard.manage"><BilliardBankAccountPage /></RoleRoute></PrivateRoute>} />
             </Route>
 
           </Route>

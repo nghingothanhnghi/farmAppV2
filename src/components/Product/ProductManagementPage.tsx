@@ -7,8 +7,7 @@ import PageTitle from "../common/PageTitle";
 import Button from "../common/Button";
 import SideContentPanel from "../common/SideContentPanel";
 import { useSideContent } from "../../hooks/useSideContent";
-import useHasAnyRole from "../../hooks/useHasAnyRole";
-import { MANAGER_ROLES } from "../../config/roleAccess";
+import useHasPermission from "../../hooks/useHasPermission";
 import ProductForm from "./components/ProductForm";
 
 type PanelState =
@@ -21,7 +20,7 @@ const ProductManagementPage: React.FC = () => {
     const { sideOpen, openSide, closeSide } = useSideContent();
     const { t } = useTranslation();
     // Staff can only view; the server enforces the same rule.
-    const canEdit = useHasAnyRole(MANAGER_ROLES);
+    const canEdit = useHasPermission("product.manage");
 
     // ✅ NEW: store state instead of JSX
     const [panel, setPanel] = useState<PanelState>(null);

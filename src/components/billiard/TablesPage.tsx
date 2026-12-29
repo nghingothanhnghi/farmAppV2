@@ -22,7 +22,6 @@ import Modal from '../common/Modal';
 import Button from '../common/Button';
 import LinearProgress from '../common/LinearProgress';
 import EmptyState from '../common/EmptyState';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
 import useHasPermission from '../../hooks/useHasPermission';
 import { useBillingReviews } from '../../hooks/useBillingReviews';
 import { useTables } from '../../hooks/useTables';
@@ -78,7 +77,7 @@ const GROUPS: TableStatus[] = [
 const TablesPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const canManage = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canManage = useHasPermission('billiard.manage');
 
   const {
     tables,

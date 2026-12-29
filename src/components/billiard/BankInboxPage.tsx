@@ -15,7 +15,7 @@ import Tabs from '../common/Tabs';
 import EmptyState from '../common/EmptyState';
 import Spinner from '../common/Spinner';
 import { FormInput } from '../common/Form';
-import useHasAnyRole from '../../hooks/useHasAnyRole';
+import useHasPermission from '../../hooks/useHasPermission';
 import { useBankFeed } from '../../hooks/useBankFeed';
 import { formatDateTime } from '../../utils/formatters';
 import { formatMoneyString } from '../../utils/billiard';
@@ -30,7 +30,7 @@ import {
 const BankInboxPage: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const canView = useHasAnyRole(['admin', 'super_admin', 'manager']);
+  const canView = useHasPermission('billiard.manage');
   const [tab, setTab] = useState<BankTxStatus>('needs_review');
   const { items, loading, loadingMore, hasMore, error, busy, actions } = useBankFeed(tab, canView);
 
