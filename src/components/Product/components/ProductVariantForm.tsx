@@ -4,6 +4,7 @@ import Button from "../../common/Button";
 import { generateVariantSKU } from "../../../utils/product";
 import { FormInput } from "../../common/Form";
 import FileInput from "../../common/FileInput";
+import ProductImage from "../../common/ProductImage";
 import { IconTrash } from "@tabler/icons-react";
 
 interface ProductVariantFormProps {
@@ -60,6 +61,14 @@ const ProductVariantForm: React.FC<ProductVariantFormProps> = ({
     setFormData(prev => ({ ...prev, sku }));
   }, [formData.name, productSKU, existingSKUs, variantSKUs, variantId]);
 
+  // Sync image URL when variant data is loaded or updated
+  useEffect(() => {
+    setFormData(prev => ({
+      ...prev,
+      image_url: variant?.image_url,
+    }));
+  }, [variant?.id, variant?.image_url]);
+
   // SKU already used by a sibling variant in this form, or by another product's variant.
   // (variantSKUs is passed in with this product's own variants already excluded.)
   const skuError = (() => {
@@ -75,21 +84,21 @@ const ProductVariantForm: React.FC<ProductVariantFormProps> = ({
     onDirty?.();
   };
 
-const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  const f = e.target.files?.[0];
-  if (!f) return;
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
 
-  setFile(f);
+    setFile(f);
 
-  // 🔹 Create local preview URL
-  const previewUrl = URL.createObjectURL(f);
+    // 🔹 Create local preview URL
+    const previewUrl = URL.createObjectURL(f);
 
-  setFormData(prev => ({
-    ...prev,
-    image_url: previewUrl, // 👈 this is the missing link
-  }));
-  onDirty?.();
-};
+    setFormData(prev => ({
+      ...prev,
+      image_url: previewUrl, // 👈 this is the missing link
+    }));
+    onDirty?.();
+  };
 
 
   const handleSave = () => {
@@ -117,6 +126,12 @@ const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       file || undefined
     );
   };
+
+  useEffect(() => {
+  console.log("Variant prop:", variant);
+  console.log("Variant image URL:", variant?.image_url);
+  console.log("Form image URL:", formData.image_url);
+}, [variant, formData.image_url]);
 
 
   return (
@@ -170,13 +185,21 @@ const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
           ⚠ Unsaved changes
         </p>
       )}
-      {formData.image_url && (
+
+      <ProductImage
+        imageUrl={formData.image_url}
+        alt={`${formData.name || "Product"} variant`}
+        size={20}
+        rounded="lg"
+      />
+
+      {/* {formData.image_url && (
         <img
           src={formData.image_url}
           alt="Variant Preview"
           className="w-20 h-20 object-cover rounded mb-2"
         />
-      )}
+      )} */}
 
       {!disabled && (
         <FileInput

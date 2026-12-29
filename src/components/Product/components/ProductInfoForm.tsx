@@ -5,6 +5,7 @@ import FileInput from "../../common/FileInput";
 import RichTextEditor from "../../common/RichTextEditor";
 import QRCodeImage from "../../common/QRCodeImage";
 import type { ProductCreate } from "../../../models/interfaces/Product";
+import ProductImage from "../../common/ProductImage";
 import Button from "../../common/Button";
 import { formatNumber } from "../../../utils/formatters";
 
@@ -132,16 +133,13 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
         </div>
         <div className="space-y-1">
           <div className="aspect-square w-full lg:w-[255px] bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-hidden rounded-lg">
-            {data.image_url ? (
-              <img
-                src={data.image_url}
-                alt={data.name}
-                className="w-full h-full object-cover"
-              />
-
-            ) : (
-              <span className="text-gray-400 text-sm">No Image</span>
-            )}
+            <ProductImage
+              imageUrl={data.image_url}
+              alt={data.name || "Product image"}
+              size={255}
+              rounded="lg"
+              className="w-full h-auto aspect-square"
+            />
           </div>
           {!isViewMode && (
             <FileInput
