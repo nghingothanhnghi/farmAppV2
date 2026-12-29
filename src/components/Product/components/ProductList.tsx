@@ -15,10 +15,11 @@ import { ProductFilter } from "./ProductFilter";
 
 interface ProductListProps {
   onEdit?: (id: number) => void;
+  onView?: (id: number) => void;
   canEdit?: boolean;
 }
 
-export const ProductList: React.FC<ProductListProps> = ({ onEdit, canEdit = false }) => {
+export const ProductList: React.FC<ProductListProps> = ({onView, onEdit, canEdit = false }) => {
     const { t } = useTranslation();
 
     const { products, loading, error, actions } = useProductContext();
@@ -83,6 +84,7 @@ export const ProductList: React.FC<ProductListProps> = ({ onEdit, canEdit = fals
                         <ProductCard
                             key={p.id}
                             product={p}
+                            onView={onView}
                             canEdit={canEdit}
                             onDelete={() => handleDeleteClick(p)} // ✅ open modal instead of deleting immediately
                             onEdit={(id) => onEdit?.(id)}

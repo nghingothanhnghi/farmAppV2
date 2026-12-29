@@ -14,6 +14,7 @@ import ProductForm from "./components/ProductForm";
 type PanelState =
     | { mode: "add" }
     | { mode: "edit"; productId: number }
+    | { mode: "view"; productId: number }
     | null;
 
 const ProductManagementPage: React.FC = () => {
@@ -34,6 +35,11 @@ const ProductManagementPage: React.FC = () => {
     const handleEditProduct = (productId: number) => {
         setPanel({ mode: "edit", productId });
         openSide(null); // just open panel
+    };
+
+    const handleViewProduct = (productId: number) => {
+        setPanel({ mode: "view", productId });
+        openSide(null);
     };
 
     const handleClose = () => {
@@ -60,27 +66,41 @@ const ProductManagementPage: React.FC = () => {
                 )}
             />
             <div className="mx-auto">
-                <ProductList canEdit={canEdit} onEdit={handleEditProduct} />
+                <ProductList onView={handleViewProduct} canEdit={canEdit} onEdit={handleEditProduct} />
             </div>
             {/* ✅ Slide-in side panel */}
             {/* ✅ Render ProductForm HERE (stable) */}
-            <SideContentPanel 
-                open={sideOpen} 
-                onClose={handleClose} 
+            <SideContentPanel
+                open={sideOpen}
+                onClose={handleClose}
+                // title={
+                //     panel?.mode === "add"
+                //         ? t("products.side_panel.add_product")
+                //         : panel?.mode === "edit"
+                //             ? t("products.side_panel.edit_product")
+                //             : ""
+                // }
                 title={
                     panel?.mode === "add"
                         ? t("products.side_panel.add_product")
                         : panel?.mode === "edit"
                             ? t("products.side_panel.edit_product")
-                            : ""
+                            : panel?.mode === "view"
+                                ? t("products.side_panel.view_product")
+                                : ""
                 }
             >
                 {panel && (
                     <ProductForm
-                        key={panel.mode + (panel as any).productId} // ✅ prevent stale data
+                        // key={panel.mode + (panel as any).productId} // ✅ prevent stale data
+                        // mode={panel.mode}
+                        // productId={
+                        //     panel.mode === "edit" ? panel.productId : undefined
+                        // }
+                        key={panel.mode + (panel.mode === "add" ? "" : panel.productId)}
                         mode={panel.mode}
                         productId={
-                            panel.mode === "edit" ? panel.productId : undefined
+                            panel.mode === "add" ? undefined : panel.productId
                         }
                         onSuccess={handleClose}
                         onCancel={handleClose}

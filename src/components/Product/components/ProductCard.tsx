@@ -1,7 +1,7 @@
 // src/components/Product/components/ProductCard.tsx
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { IconTrash, IconEdit } from '@tabler/icons-react';
+import { IconTrash, IconEdit, IconEye } from '@tabler/icons-react';
 import { formatMoney } from "../../../utils/currency";
 import type { Product } from "../../../models/interfaces/Product";
 import Button from "../../common/Button";
@@ -13,6 +13,7 @@ interface ProductCardProps {
     product: Product;
     onDelete?: (id: number) => void;
     onEdit?: (id: number) => void;
+    onView?: (id: number) => void;
     canEdit?: boolean;
 }
 
@@ -20,6 +21,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     product,
     onDelete,
     onEdit,
+    onView,
     canEdit = false,
 }) => {
     const { t } = useTranslation();
@@ -84,6 +86,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             >
                 <div className="bg-white dark:bg-gray-900 space-x-1 rounded-full shadow-md flex items-center p-1">
                     <CartActionButton product={product} size="sm" rounded="full" />
+                        <Button
+        variant="secondary"
+        icon={<IconEye size={18} />}
+        iconOnly
+        label={t("btn.view")}
+        className="bg-transparent"
+        onClick={() => onView?.(product.id)}
+        rounded="full"
+        size="sm"
+    />
                     {canEdit && (
                         <>
                         <Button
