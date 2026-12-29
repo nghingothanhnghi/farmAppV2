@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { IconBold, IconItalic, IconUnderline, IconStrikethrough, IconH3, IconList, IconListNumbers, IconPolaroid } from '@tabler/icons-react';
 import { useEditor, EditorContent, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -119,6 +119,17 @@ const RichTextEditor: React.FC<Props> = ({ value, onChange, readOnly, toolbar })
             onChange(editor.getHTML());
         },
     });
+
+// Sync editor content when the parent value changes
+useEffect(() => {
+    if (!editor) return;
+
+    const currentContent = editor.getHTML();
+
+    if (value !== currentContent) {
+        editor.commands.setContent(value || "", { emitUpdate: false });
+    }
+}, [editor, value]);    
 
     editorRef.current = editor;
 
