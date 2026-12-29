@@ -2,19 +2,16 @@ import React, { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { generateSKU, generateVariantSKU } from "../../../utils/product";
 import { generateDraftId } from "../../../utils/uuid";
-import Form, { FormGroup, FormActions } from "../../common/Form";
+import Form, { FormActions } from "../../common/Form";
 import Button from "../../common/Button";
 import type { Product, ProductCreate, ProductVariant } from "../../../models/interfaces/Product";
 import { useAlert } from '../../../contexts/alertContext';
 import { useProductContext } from "../../../contexts/productContext";
 import ProductInfoForm from "./ProductInfoForm";
-import ProductVariantForm from "./ProductVariantForm";
+import ProductVariantsForm, {
+    type DraftVariant,
+} from "./ProductVariantsForm";
 
-interface DraftVariant extends ProductVariant {
-    _draftId?: string;
-    saved?: boolean;
-    _file?: File;
-}
 interface ProductFormProps {
     mode: "add" | "edit" | "view";
     productId?: number;
@@ -244,6 +241,24 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
         );
     };
 
+    const addVariant = () => {
+        if (isViewMode) return;
+
+        setFormData((prev) => ({
+            ...prev,
+            variants: [
+                ...(prev.variants || []),
+                {
+                    _draftId: generateDraftId(),
+                    name: "",
+                    price: 0,
+                    sku: "",
+                    saved: false,
+                } as DraftVariant,
+            ],
+        }));
+    };
+
     /* ---------------------------------- */
     /* Submit                             */
     /* ---------------------------------- */
@@ -358,49 +373,18 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
             />
 
             {/* Variants */}
-            <FormGroup className="grid gap-4">
-                {(formData.variants as DraftVariant[]).map((variant, idx) => (
-                    <ProductVariantForm
-                        key={variant.id || variant._draftId || idx}
-                        variant={variant}
-                        productSKU={formData.sku || ""} // <-- pass parent SKU
-                        existingSKUs={(formData.variants || [])
-                            .filter((_, i) => i !== idx)
-                            .map(v => v.sku || "")
-                            .filter(Boolean)}
-                        variantSKUs={takenElsewhere}
-                        onSave={(v, file) => {
-                            if (file) (v as any)._file = file;
-                            upsertVariant(v as DraftVariant);
-                        }}
-                        onDelete={() => deleteVariant(variant)}
-                        disabled={isViewMode}
-                    />
-                ))}
-
-                {!isViewMode && (
-                    <Button
-                        label="Add Variant"
-                        variant="secondary"
-                        onClick={() =>
-                            setFormData(prev => ({
-                                ...prev,
-                                variants: [
-                                    ...(prev.variants || []),
-                                    {
-                                        _draftId: generateDraftId(),
-                                        name: "",
-                                        price: 0,
-                                        sku: "",
-                                        saved: false,
-                                    } as DraftVariant,
-                                ],
-                            }))
-                        }
-                        rounded="lg"
-                    />
-                )}
-            </FormGroup>
+            <ProductVariantsForm
+                variants={(formData.variants || []) as DraftVariant[]}
+                productSKU={formData.sku || ""}
+                variantSKUs={takenElsewhere}
+                onSave={(variant, file) => {
+                    if (file) variant._file = file;
+                    upsertVariant(variant);
+                }}
+                onDelete={deleteVariant}
+                onAdd={addVariant}
+                disabled={isViewMode}
+            />
 
             {/* --- Actions --- */}
             <FormActions className="flex justify-end gap-3 absolute bottom-0 right-0 w-full bg-white dark:bg-gray-900 p-4 border-t border-gray-200 dark:border-gray-700">
