@@ -373,6 +373,51 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
             />
 
             {/* Variants */}
+            {/* <FormGroup className="grid gap-4">
+                {(formData.variants as DraftVariant[]).map((variant, idx) => (
+                    <ProductVariantForm
+                        key={variant.id || variant._draftId || idx}
+                        variant={variant}
+                        productSKU={formData.sku || ""} // <-- pass parent SKU
+                        existingSKUs={(formData.variants || [])
+                            .filter((_, i) => i !== idx)
+                            .map(v => v.sku || "")
+                            .filter(Boolean)}
+                        variantSKUs={takenElsewhere}
+                        onSave={(v, file) => {
+                            if (file) (v as any)._file = file;
+                            upsertVariant(v as DraftVariant);
+                        }}
+                        onDelete={() => deleteVariant(variant)}
+                        disabled={isViewMode}
+                    />
+                ))}
+
+                {!isViewMode && (
+                    <Button
+                        label="Add Variant"
+                        variant="secondary"
+                        onClick={() =>
+                            setFormData(prev => ({
+                                ...prev,
+                                variants: [
+                                    ...(prev.variants || []),
+                                    {
+                                        _draftId: generateDraftId(),
+                                        name: "",
+                                        price: 0,
+                                        sku: "",
+                                        saved: false,
+                                    } as DraftVariant,
+                                ],
+                            }))
+                        }
+                        rounded="lg"
+                    />
+                )}
+            </FormGroup> */}
+
+            {/* Variants */}
             <ProductVariantsForm
                 variants={(formData.variants || []) as DraftVariant[]}
                 productSKU={formData.sku || ""}
