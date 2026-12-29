@@ -18,6 +18,7 @@ interface ProductVariantsFormProps {
     onSave: (variant: DraftVariant, file?: File) => void;
     onDelete: (variant: DraftVariant) => void;
     onAdd: () => void;
+    onDirty: (variant: DraftVariant) => void;
     disabled?: boolean;
 }
 
@@ -28,6 +29,7 @@ const ProductVariantsForm: React.FC<ProductVariantsFormProps> = ({
     onSave,
     onDelete,
     onAdd,
+    onDirty,
     disabled = false,
 }) => {
     return (
@@ -44,6 +46,7 @@ const ProductVariantsForm: React.FC<ProductVariantsFormProps> = ({
                     variantSKUs={variantSKUs}
                     onSave={onSave}
                     onDelete={() => onDelete(variant)}
+                    onDirty={() => onDirty(variant)}
                     disabled={disabled}
                 />
             ))}

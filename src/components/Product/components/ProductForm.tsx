@@ -241,6 +241,18 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
         );
     };
 
+    const markVariantDirty = (variant: DraftVariant) => {
+        setFormData(prev => ({
+            ...prev,
+            variants: (prev.variants || []).map((v: any) =>
+                (variant.id && v.id === variant.id) ||
+                    (variant._draftId && v._draftId === variant._draftId)
+                    ? { ...v, saved: false }
+                    : v
+            ),
+        }));
+    };
+
     const addVariant = () => {
         if (isViewMode) return;
 
@@ -428,6 +440,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
                 }}
                 onDelete={deleteVariant}
                 onAdd={addVariant}
+                onDirty={markVariantDirty}
                 disabled={isViewMode}
             />
 

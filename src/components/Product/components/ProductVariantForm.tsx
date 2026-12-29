@@ -13,6 +13,7 @@ interface ProductVariantFormProps {
   variantSKUs: string[];
   onSave: (variant: ProductVariant, file?: File) => void;
   onDelete?: () => void;
+  onDirty?: () => void;
   disabled?: boolean;
 }
 
@@ -23,6 +24,7 @@ const ProductVariantForm: React.FC<ProductVariantFormProps> = ({
   variantSKUs,
   onSave,
   onDelete,
+  onDirty,
   disabled = false,
 }) => {
   const [formData, setFormData] = useState<ProductVariant>({
@@ -70,6 +72,7 @@ const ProductVariantForm: React.FC<ProductVariantFormProps> = ({
 
   const handleChange = (field: string, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+    onDirty?.();
   };
 
 const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,6 +88,7 @@ const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     ...prev,
     image_url: previewUrl, // 👈 this is the missing link
   }));
+  onDirty?.();
 };
 
 
