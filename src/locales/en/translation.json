@@ -831,6 +831,10 @@
             "edit_product": "Edit Product"
         }
     },
+    "user":{
+        "page_title": "User Management",
+        "sub_title": "Manage user accounts, assign roles, control role status, and review permissions to ensure each user has the appropriate level of access."
+    },    
     "hydro_system": {
         "page_title": "Miniature Farm",
         "sub_title": "Monitor and auto-water your small garden.",

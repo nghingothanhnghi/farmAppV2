@@ -490,9 +490,8 @@ const UserManagementPage: React.FC = () => {
   return (
     <div className="flex flex-col h-full min-h-0">
       <PageTitle
-        title="User Management"
-        subtitle="Manage user accounts, assign roles, control role status, and review permissions to ensure each user has the appropriate level of access.  
-"
+        title={t('user.page_title')}
+        subtitle={t('user.sub_title')}
         actions={
           <Button
             label={t('tenant.invite.button')}

@@ -831,6 +831,10 @@
             "edit_product": "Edit Product"
         }
     },
+    "user":{
+        "page_title": "Quản lý người dùng",
+        "sub_title": "Quản lý người dùng, phân công vai trò, kiểm soát trạng thái vai trò và xem xét các quyền hạn để đảm bảo mỗi người dùng có mức độ truy cập phù hợp."
+    },     
     "hydro_system": {
         "page_title": "Nông Trại Thu Nhỏ",
         "sub_title": "Giám sát và tưới tiêu tự động cho khu vườn nhỏ của bạn.",
