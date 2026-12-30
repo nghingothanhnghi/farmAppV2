@@ -237,11 +237,17 @@ const HydroponicSystemPage: React.FC = () => {
       icon: <IconDashboard stroke={2} size={18} />,
       content: activeTab === "overview" && (
         <div className="space-y-6">
-          <div className='flex flex-col lg:flex-row gap-6 lg:h-[calc(100vh-325px)]'>
-            <div className='flex-1 min-h-0'>
+          <div className='
+              flex flex-col lg:flex-row gap-6 
+              lg:h-[calc(100vh-325px)]
+              lg:max-h-[600px]
+              lg:min-h-0
+              lg:overflow-hidden
+            '>
+            <div className='flex-1 min-h-0 min-w-0 overflow-hidden'>
               {canUseCamera && <CameraByLocation location={currentDevice?.location} />}
             </div>
-            <div className='lg:w-[350px] space-y-2 flex flex-col min-h-0'>
+            <div className='lg:w-[350px] lg:flex-none space-y-2 flex flex-col min-h-0 lg:overflow-y-auto'>
               {/* Location Panel */}
               <LocationPanel
                 title={currentDevice?.location || "Unknown Location"}
