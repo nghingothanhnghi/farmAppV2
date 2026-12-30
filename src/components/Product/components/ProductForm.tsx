@@ -400,7 +400,7 @@ const ProductForm: React.FC<ProductFormProps> = ({ mode, productId, onSuccess, o
             />
 
             {/* --- Actions --- */}
-            <FormActions className="flex justify-end gap-3 absolute bottom-0 right-0 w-full bg-white dark:bg-gray-900 p-4 border-t border-gray-200 dark:border-gray-700">
+            <FormActions className="flex justify-between gap-3 absolute bottom-0 right-0 w-full bg-white dark:bg-gray-900 p-4 border-t border-gray-200 dark:border-gray-700">
                 {onCancel && (
                     <Button
                         type="button"

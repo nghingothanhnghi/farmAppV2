@@ -19,7 +19,7 @@ const ListItemText: React.FC<ListItemTextProps> = ({
             </p>
 
             {description != null && (
-                <p className="text-xs text-gray-600 dark:text-gray-400">
+                <p className="text-xs leading-5 text-gray-600 dark:text-gray-400">
                     {description}
                 </p>
             )}

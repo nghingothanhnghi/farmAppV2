@@ -40,7 +40,7 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
           <FormLabel htmlFor="name">{t('input.product_name.label')}</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_name.helper')}</p>
+          <p className="text-xs leading-5 text-gray-600 dark:text-gray-400">{t('input.product_name.helper')}</p>
         </div>
         <div className="space-y-3">
           <FormInput
@@ -67,7 +67,7 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
           <FormLabel htmlFor="sku">{t('input.product_sku.label')}</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_sku.helper')}</p>
+          <p className="text-xs leading-5 text-gray-600 dark:text-gray-400">{t('input.product_sku.helper')}</p>
         </div>
         <FormInput
           id="sku"
@@ -85,7 +85,7 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
           <FormLabel htmlFor="description">{t('input.product_dsc.label')}</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_dsc.helper')}</p>
+          <p className="text-xs leading-5 text-gray-600 dark:text-gray-400">{t('input.product_dsc.helper')}</p>
         </div>
 
         <RichTextEditor
@@ -108,7 +108,7 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className="space-y-1">
           <FormLabel htmlFor="base_price">{t('input.product_base_price.label')}</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_base_price.helper')}</p>
+          <p className="text-xs leading-5 text-gray-600 dark:text-gray-400">{t('input.product_base_price.helper')}</p>
         </div>
         <FormInput
           id="base_price"
@@ -129,7 +129,7 @@ const ProductInfoForm: React.FC<ProductInfoFormProps> = ({
       <FormGroup className="grid gap-x-8 gap-y-2 lg:gap-y-6 sm:grid-cols-[1fr_3fr]">
         <div className='space-y-1'>
           <FormLabel htmlFor="image">{t('input.product_featured_image.label')}</FormLabel>
-          <p className="text-xs text-gray-600 dark:text-gray-400">{t('input.product_featured_image.helper')}</p>
+          <p className="text-xs leading-5 text-gray-600 dark:text-gray-400">{t('input.product_featured_image.helper')}</p>
         </div>
         <div className="space-y-1">
           <div className="aspect-square w-full lg:w-[255px] bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-hidden rounded-lg">

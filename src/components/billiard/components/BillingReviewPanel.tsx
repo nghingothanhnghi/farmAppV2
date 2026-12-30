@@ -4,6 +4,9 @@ import React from 'react';
 import { IconAlertTriangle } from '@tabler/icons-react';
 import Badge from '../../common/Badge';
 import Button from '../../common/Button';
+import ContentList from '../../common/contentList/ContentList';
+import ContentListItem from '../../common/contentList/ContentListItem';
+import ListItemText from '../../common/contentList/ListItemText';
 import { formatDateTime } from '../../../utils/formatters';
 import { DEFAULT_CURRENCY, formatMoneyString } from '../../../utils/billiard';
 import type { BillingReviewItem } from '../../../models/interfaces/Billiard';
@@ -29,29 +32,39 @@ const BillingReviewPanel: React.FC<Props> = ({ items, onOpen }) => {
       <p className="text-xs text-amber-800 dark:text-amber-200">
         A table controller asked for a package the server could not apply. These sessions cannot be paid until a decision is made.
       </p>
-
-      <ul className="divide-y divide-amber-200 dark:divide-amber-900">
+      <ContentList className='divide-amber-200 dark:divide-amber-900'>
         {items.map((it) => (
-          <li key={it.session_id} className="flex items-center justify-between gap-3 py-2">
-            <div className="min-w-0 text-sm">
-              <p className="font-medium text-gray-900 dark:text-gray-100 truncate">
-                {it.table_name} · #{it.session_id}
-              </p>
-              <p className="text-xs text-gray-600 dark:text-gray-300 truncate">
-                {it.reason ?? 'Package could not be applied'}
-                {it.requested_package_id != null ? ` · requested package #${it.requested_package_id}` : ''}
-                {` · ${formatDateTime(it.start_time)}`}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-              <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                {formatMoneyString(it.grand_total, DEFAULT_CURRENCY)}
-              </span>
-              <Button label="Review" variant="secondary" size="sm" rounded="lg" onClick={() => onOpen(it.session_id)} />
-            </div>
-          </li>
+          <ContentListItem
+            key={it.session_id}
+            className="py-1.5"
+            left={
+              <ListItemText
+                title={
+                  <>
+                    {it.table_name} · #{it.session_id}
+                  </>
+                }
+                description={
+                  <>
+                    {it.reason ?? 'Package could not be applied'}
+                    {it.requested_package_id != null ? ` · requested package #${it.requested_package_id}` : ''}
+                    {` · ${formatDateTime(it.start_time)}`}
+                  </>
+                }
+              />
+            }
+            right={
+              <>
+                <span className="text-sm font-semibold text-gray-900 dark:text-white">
+                  {formatMoneyString(it.grand_total, DEFAULT_CURRENCY)}
+                </span>
+                <Button label="Review" variant="secondary" size="sm" rounded="lg" onClick={() => onOpen(it.session_id)} />
+              </>
+            }
+            rightClassName="text-xs text-gray-800 dark:text-gray-100 shrink-0"
+          />
         ))}
-      </ul>
+      </ContentList>
     </section>
   );
 };
