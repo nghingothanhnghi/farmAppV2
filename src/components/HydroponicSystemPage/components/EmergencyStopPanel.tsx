@@ -1,7 +1,7 @@
 // src/components/HydroponicSystemPage/components/EmergencyStopPanel.tsx
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IconAlertOctagon, IconHistory } from '@tabler/icons-react';
+import { IconAlertOctagon } from '@tabler/icons-react';
 import Button from '../../common/Button';
 import Modal from '../../common/Modal';
 import Spinner from '../../common/Spinner';
@@ -16,6 +16,9 @@ import type {
   EmergencyStopActuator,
   EmergencyStopDevice,
 } from '../../../models/interfaces/EmergencyStop';
+import EmergencyStopButton from './Emergency/EmergencyStopButton';
+import EmergencyReleaseButton from './Emergency/EmergencyReleaseButton';
+import HistoryButton from './Emergency/HistoryButton';
 
 const STATUS_CLASS: Record<EmergencyActuatorStatus, string> = {
   confirmed: 'text-green-700 dark:text-green-300',
@@ -74,21 +77,13 @@ const EmergencyStopPanel: React.FC = () => {
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <Button
-          variant="secondary"
-          size="sm"
-          rounded="lg"
-          icon={<IconHistory size={16} />}
+        <HistoryButton
           label={k('history')}
           onClick={openHistory}
         />
-        <Button
-          variant="danger"
-          size="sm"
-          rounded="lg"
-          icon={busy ? <Spinner size={14} /> : <IconAlertOctagon size={18} />}
+        <EmergencyStopButton
           label={stop ? k('stopAgain') : k('button')}
-          disabled={busy}
+          busy={busy}
           onClick={() => setConfirming('stop')}
         />
       </div>
@@ -117,8 +112,14 @@ const EmergencyStopPanel: React.FC = () => {
               )}
             </div>
             {canRelease ? (
-              <Button variant="outline" size="sm" rounded="lg" label={k('release')} disabled={busy}
-                onClick={() => setConfirming('release')} />
+              // <Button variant="outline" size="sm" rounded="lg" label={k('release')} disabled={busy}
+              //   onClick={() => setConfirming('release')} />
+              <EmergencyReleaseButton
+                label={k('release')}
+                busy={busy}
+                onClick={() => setConfirming('release')}
+              />
+
             ) : (
               <span className="text-xs">{k('releaseByManager')}</span>
             )}
