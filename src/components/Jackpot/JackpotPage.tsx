@@ -204,7 +204,13 @@ const JackpotPage: React.FC = () => {
                     ) : undefined
                 }
             />
-            <Tabs tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
+            <Tabs 
+                tabs={tabs} 
+                activeTab={activeTab} 
+                onTabChange={setActiveTab}
+                variant="pill"
+                equalWidth={false} 
+            />
         </div>
     );
 };

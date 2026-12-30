@@ -52,7 +52,7 @@ export default function MultiLevelMenu({
     return (
         <div className="relative flex-1 min-h-0 overflow-hidden">
             {/* Current menu */}
-            <div className="h-full overflow-y-auto">
+            <div className="h-full overflow-y-auto space-y-0.5">
 
                 {/* Mobile back button */}
                 {mobile && currentParent && (

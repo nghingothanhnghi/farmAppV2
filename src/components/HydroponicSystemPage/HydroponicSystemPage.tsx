@@ -462,11 +462,6 @@ const HydroponicSystemPage: React.FC = () => {
     },
   ];
 
-  console.log("Device List:", deviceStatusList);
-  console.log("Active Device ID:", activeDeviceId);
-  console.log("Current Device:", currentDevice);
-  console.log("Current Device Location:", currentDevice?.location);
-
   return (
     <div className="hydroponic-system-page min-h-screen">
       <PageTitle
