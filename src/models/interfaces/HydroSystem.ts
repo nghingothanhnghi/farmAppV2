@@ -101,6 +101,8 @@ export interface SystemStatusPerDevice {
   };
   system: SchedulerState;
   automation: AutomationConfig;
+  /** Set while the organisation's emergency stop is active. */
+  emergency_stop?: { id: number; created_at: string } | null;
 }
 export interface SystemThresholds {
   moisture_min: number;

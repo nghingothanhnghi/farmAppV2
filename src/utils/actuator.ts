@@ -158,6 +158,11 @@ const actuatorReasonMap: Record<
         color: "text-orange-500",
     },
 
+    emergency_stop: {
+        labelKey: "hydro_system.emergency.controlsLocked",
+        color: "text-red-600",
+    },
+
     sensor_off: { 
         labelKey: "actuator_reason.sensor_off", 
         color: "text-gray-400", 

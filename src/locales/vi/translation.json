@@ -836,6 +836,49 @@
         "sub_title": "Quản lý người dùng, phân công vai trò, kiểm soát trạng thái vai trò và xem xét các quyền hạn để đảm bảo mỗi người dùng có mức độ truy cập phù hợp."
     },     
     "hydro_system": {
+        "emergency": {
+            "button": "Dừng khẩn cấp",
+            "stopAgain": "Gửi lại lệnh dừng",
+            "history": "Nhật ký dừng",
+            "cancel": "Hủy",
+            "release": "Gỡ lệnh dừng",
+            "confirmTitle": "Dừng toàn bộ thiết bị của {{organisation}}?",
+            "yourOrganisation": "tổ chức của bạn",
+            "confirmText": "Mọi thiết bị sẽ được lệnh tắt. Không thể bật lại cho đến khi quản trị viên hoặc quản lý gỡ lệnh dừng.",
+            "releaseTitle": "Gỡ lệnh dừng khẩn cấp?",
+            "releaseText": "Gỡ lệnh không tự bật thiết bị nào, nhưng tự động hóa và lịch sẽ chạy lại và có thể bật thiết bị. Hãy kiểm tra an toàn trước.",
+            "sendFailed": "Không xác nhận được lệnh dừng đã gửi đi. Hãy dùng nút dừng khẩn cấp vật lý ngay, rồi thử lại.",
+            "releaseFailed": "Chưa gỡ được lệnh dừng. Hãy thử lại.",
+            "outdated": "Không kết nối được máy chủ. Trạng thái đang hiển thị có thể đã cũ.",
+            "startedBy": "{{user}} đã dừng lúc {{time}}",
+            "counts": "Đã xác nhận: {{confirmed}} · Đang chờ: {{pending}} · Chưa thực hiện: {{not_executed}} · Lỗi: {{failed}}",
+            "locked": "Đã khóa bật thiết bị cho đến khi gỡ lệnh dừng.",
+            "releaseByManager": "Quản trị viên hoặc quản lý có thể gỡ lệnh dừng.",
+            "notIncluded": "Thiết bị của bạn không thuộc tổ chức nào CHƯA được dừng (ID: {{ids}}).",
+            "online": "Trực tuyến",
+            "offline": "Ngoại tuyến",
+            "noActuatorsOnDevice": "Chưa đăng ký bộ chấp hành nào",
+            "noAnswer": "Bộ điều khiển chưa xác nhận",
+            "offlineAtRequest": "Thiết bị ngoại tuyến, lệnh chưa được gửi tới",
+            "historyFailed": "Không tải được nhật ký dừng.",
+            "historyEmpty": "Chưa có lần dừng khẩn cấp nào.",
+            "releasedBy": "{{user}} đã gỡ lúc {{time}}",
+            "stillActive": "Đang có hiệu lực",
+            "controlsLocked": "Đang dừng khẩn cấp",
+            "outcome": {
+                "awaiting_confirmation": "Đã yêu cầu dừng, đang chờ bộ điều khiển xác nhận",
+                "all_confirmed": "Đã xác nhận toàn bộ thiết bị đã dừng",
+                "incomplete": "CHƯA xác nhận được toàn bộ thiết bị đã dừng. Hãy kiểm tra tại chỗ.",
+                "no_devices": "Đã ghi nhận lệnh dừng. Không có thiết bị nào.",
+                "no_actuators": "Đã ghi nhận lệnh dừng. Chưa đăng ký bộ chấp hành nào."
+            },
+            "status": {
+                "confirmed": "Đã xác nhận",
+                "pending": "Đang chờ",
+                "not_executed": "Chưa thực hiện",
+                "failed": "Lỗi"
+            }
+        },
         "page_title": "Nông Trại Thu Nhỏ",
         "sub_title": "Giám sát và tưới tiêu tự động cho khu vườn nhỏ của bạn.",
         "panels": {

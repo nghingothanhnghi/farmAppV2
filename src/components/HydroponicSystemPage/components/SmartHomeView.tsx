@@ -11,6 +11,7 @@ import Button from '../../common/Button';
 import DropdownButton from '../../common/DropdownButton';
 import Spinner from '../../common/Spinner';
 import ScheduleManager from './ScheduleManager';
+import EmergencyStopPanel from './EmergencyStopPanel';
 import type { HydroActuator, SystemStatusPerDevice } from '../../../models/interfaces/HydroSystem';
 import type { HydroScheduleOut } from '../../../models/interfaces/HydroSchedule';
 import ButtonGroup from '../../common/ButtonGroup';
@@ -79,6 +80,9 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
         );
     }, [deviceStatusList, activeDeviceId]);
 
+    // Organisation-wide lock: nothing may be switched on, and doors may only be halted
+    const stopped = Boolean(device?.emergency_stop);
+
     // sliding_door has its own UP/STOP/DOWN controls, excluded from the simple on/off master switch
     const controllableActuators = useMemo(
         () => (device?.actuators || []).filter((a) => a.type !== 'sliding_door'),
@@ -93,7 +97,7 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
         controllableActuators.every((a) => a.manual_state === null);
 
     const handleMasterToggle = (checked: boolean) => {
-        if (!canControl) return;
+        if (!canControl || stopped) return;
         controllableActuators.forEach((a) => {
             actions.setActuatorManualMode(a.id, checked);
         });
@@ -171,6 +175,7 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
 
     return (
         <div className="space-y-6">
+            <EmergencyStopPanel />
             {/* Header — location name + device switcher + bulk controls */}
             <div className="flex items-center justify-between px-1 gap-3">
                 <div className="flex items-center gap-2 min-w-0">
@@ -210,10 +215,11 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
                                 size="xs"
                                 rounded='sm'
                                 onClick={handleAutoAll}
-                                disabled={controllableActuators.length === 0 || allAuto}
+                                disabled={stopped || controllableActuators.length === 0 || allAuto}
                             />
                             <FormToggle
                                 id="master-switch"
+                                className={stopped ? "opacity-50 pointer-events-none" : ""}
                                 checked={allOn}
                                 onChange={(e) => handleMasterToggle(e.target.checked)}
                             />
@@ -338,7 +344,7 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
                                                     variant="secondary"
                                                     size="xs"
                                                     onClick={() => handleAuto(actuator)}
-                                                    disabled={!actuator.is_active || modeManual === "AUTO"}
+                                                    disabled={stopped || !actuator.is_active || modeManual === "AUTO"}
                                                 />
                                                 <Button
                                                     label={t('badge_status.on')}
@@ -346,6 +352,7 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
                                                     size="xs"
                                                     onClick={() => handleToggle(actuator, true)}
                                                     disabled={
+                                                        stopped ||
                                                         !actuator.is_active ||
                                                         modeManual === "MANUAL_ON" ||
                                                         (modeManual === "AUTO" && isActive) // ✅ already on via auto — no need to press On
@@ -373,7 +380,7 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
                                                     label={t('badge_status.up')}
                                                     variant="secondary"
                                                     size="xs"
-                                                    disabled={!canControl}
+                                                    disabled={stopped || !canControl}
                                                     onClick={() => handleSlidingDoor(actuator, 'up')}
                                                 />
                                                 <Button
@@ -391,7 +398,7 @@ const SmartHomeView: React.FC<SmartHomeViewProps> = ({
                                                     label={t('badge_status.down')}
                                                     variant="secondary"
                                                     size="xs"
-                                                    disabled={!canControl}
+                                                    disabled={stopped || !canControl}
                                                     onClick={() => handleSlidingDoor(actuator, 'down')}
                                                 />
                                             </ButtonGroup>

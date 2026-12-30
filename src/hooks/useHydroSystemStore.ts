@@ -286,7 +286,14 @@ export const useHydroSystemStore = (enabled = true, cameraEnabled = true) => {
                 await systemService.setActuatorManualMode(actuatorId, state);
                 appendAction(createControlAction(label, true, "Manual mode updated"));
                 await fetchSystemStatusPerDevice();
-            } catch {
+            } catch (err) {
+                // Refused by an emergency stop: not a connection error, keep the dashboard
+                const response = (err as { response?: { status?: number; data?: { detail?: string } } }).response;
+                if (response?.status === 409) {
+                    appendAction(createControlAction(label, false, response.data?.detail ?? "Refused"));
+                    await fetchSystemStatusPerDevice();
+                    return;
+                }
                 appendAction(createControlAction(label, false, "Failed to set manual mode"));
                 setError("Failed to set actuator manual mode");
             }

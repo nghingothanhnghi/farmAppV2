@@ -836,6 +836,49 @@
         "sub_title": "Manage user accounts, assign roles, control role status, and review permissions to ensure each user has the appropriate level of access."
     },    
     "hydro_system": {
+        "emergency": {
+            "button": "Emergency Stop",
+            "stopAgain": "Send stop again",
+            "history": "Stop log",
+            "cancel": "Cancel",
+            "release": "Release stop",
+            "confirmTitle": "Stop all equipment of {{organisation}}?",
+            "yourOrganisation": "your organisation",
+            "confirmText": "Every device is told to switch off. Nothing can be switched on until an admin or manager releases the stop.",
+            "releaseTitle": "Release the emergency stop?",
+            "releaseText": "Release starts nothing by itself, but automation and schedules resume and may switch equipment on. Check that it is safe first.",
+            "sendFailed": "The stop command could not be confirmed as sent. Use the physical emergency stop now, then try again.",
+            "releaseFailed": "The stop was not released. Try again.",
+            "outdated": "Cannot reach the server. The status shown may be out of date.",
+            "startedBy": "Stopped by {{user}} at {{time}}",
+            "counts": "Confirmed: {{confirmed}} · Waiting: {{pending}} · Not executed: {{not_executed}} · Failed: {{failed}}",
+            "locked": "Switching on is locked until the stop is released.",
+            "releaseByManager": "An admin or manager can release the stop.",
+            "notIncluded": "Your devices with no organisation were NOT stopped (ID: {{ids}}).",
+            "online": "Online",
+            "offline": "Offline",
+            "noActuatorsOnDevice": "No actuators registered",
+            "noAnswer": "No confirmation from the controller",
+            "offlineAtRequest": "Device was offline, command not delivered",
+            "historyFailed": "Could not load the stop log.",
+            "historyEmpty": "No emergency stop has been recorded.",
+            "releasedBy": "Released by {{user}} at {{time}}",
+            "stillActive": "Still active",
+            "controlsLocked": "Emergency stop is active",
+            "outcome": {
+                "awaiting_confirmation": "Stop requested, waiting for the controllers to confirm",
+                "all_confirmed": "All equipment confirmed stopped",
+                "incomplete": "NOT all equipment is confirmed stopped. Check it on site.",
+                "no_devices": "Stop recorded. There are no devices.",
+                "no_actuators": "Stop recorded. No actuators are registered."
+            },
+            "status": {
+                "confirmed": "Confirmed",
+                "pending": "Waiting",
+                "not_executed": "Not executed",
+                "failed": "Failed"
+            }
+        },
         "page_title": "Miniature Farm",
         "sub_title": "Monitor and auto-water your small garden.",
         "panels": {

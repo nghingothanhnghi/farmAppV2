@@ -25,6 +25,7 @@ import AlertsPanel from './components/AlertsPanel';
 import SettingsPanel from './components/SettingsPanel';
 import AiVisionPanel from './components/AiVision/AiVisionPanel';
 import ActivityLog from './components/ActivityLog';
+import EmergencyStopPanel from './components/EmergencyStopPanel';
 import Button from '../common/Button';
 
 import './HydroponicSystemPage.css';
@@ -107,6 +108,8 @@ const HydroponicSystemPage: React.FC = () => {
     return (
       <div className="hydroponic-system-page min-h-screen">
         <PageTitle title="Hydroponic System Dashboard" />
+        {/* Still reachable when the status request is what fails */}
+        <div className="mb-4"><EmergencyStopPanel /></div>
         <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
           <div className="text-red-500 text-4xl mb-4">⚠️</div>
           <h3 className="text-lg font-semibold text-red-800 mb-2">Connection Error</h3>
@@ -504,6 +507,7 @@ const HydroponicSystemPage: React.FC = () => {
           </div>
         }
       />
+      <div className="mb-4"><EmergencyStopPanel /></div>
       <Tabs
         tabs={tabs}
         activeTab={activeTab}

@@ -71,7 +71,11 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
     });
 
     const { t } = useTranslation();
-    const { actions } = useHydroSystem();
+    const { actions, deviceStatusList } = useHydroSystem();
+    // Organisation-wide lock: nothing may be switched on, and doors may only be halted
+    const stopped = deviceStatusList.some(
+        (d) => Boolean(d.emergency_stop) && d.actuators.some((a) => a.id === actuator.id)
+    );
 
     const [openEdit, setOpenEdit] = React.useState(false);
     const [isUpdating, setIsUpdating] = React.useState(false);
@@ -130,7 +134,7 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
                                 label="Up"
                                 variant='secondary'
                                 onClick={() => onManualModeChange?.(actuator.id, true)}
-                                disabled={loading || !actuator.is_active || modeManual === "MANUAL_ON"}
+                                disabled={stopped || loading || !actuator.is_active || modeManual === "MANUAL_ON"}
                                 size="xs"
                                 icon={<IconChevronUp size={14} />}
                             />
@@ -146,7 +150,7 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
                                 label="Down"
                                 variant='secondary'
                                 onClick={() => onManualModeChange?.(actuator.id, false)}
-                                disabled={loading || !actuator.is_active || modeManual === "MANUAL_OFF"}
+                                disabled={stopped || loading || !actuator.is_active || modeManual === "MANUAL_OFF"}
                                 size="xs"
                                 icon={<IconChevronDown size={14} />}
                             />
@@ -160,7 +164,7 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
                                 label="Auto"
                                 variant='secondary'
                                 onClick={() => onManualModeChange?.(actuator.id, null)}
-                                disabled={loading || !actuator.is_active || modeManual === "AUTO"}
+                                disabled={stopped || loading || !actuator.is_active || modeManual === "AUTO"}
                                 size="xs"
                             />
 
@@ -169,7 +173,7 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
                                 label="On"
                                 variant='secondary'
                                 onClick={() => onManualModeChange?.(actuator.id, true)}
-                                disabled={loading || !actuator.is_active || modeManual === "MANUAL_ON" || (modeManual === "AUTO" && isActive)} // ✅ already on via auto — no need to press On
+                                disabled={stopped || loading || !actuator.is_active || modeManual === "MANUAL_ON" || (modeManual === "AUTO" && isActive)} // ✅ already on via auto — no need to press On
                                 size="xs"
                             />
 
@@ -292,6 +296,11 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
 
 
                         </div>
+                        {stopped && (
+                            <p className="text-[0.625rem] font-semibold text-red-600 dark:text-red-400">
+                                {t('hydro_system.emergency.controlsLocked')}
+                            </p>
+                        )}
                         {modeManual === 'AUTO' && actuator.is_active && (
                             <NextScheduleLabel schedules={schedules} />
                         )}
