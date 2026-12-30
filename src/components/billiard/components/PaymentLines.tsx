@@ -31,12 +31,12 @@ interface Props {
 const MIN_REASON = 3;
 const MAX_REASON = 255;
 
-const Row: React.FC<{ label: string; value: React.ReactNode }> = ({ label, value }) => (
-  <div className="flex items-center justify-between gap-3 text-sm">
-    <span className="text-gray-600 dark:text-gray-300">{label}</span>
-    <span className="text-gray-800 dark:text-gray-100 text-right">{value}</span>
-  </div>
-);
+// const Row: React.FC<{ label: string; value: React.ReactNode }> = ({ label, value }) => (
+//   <div className="flex items-center justify-between gap-3 text-sm">
+//     <span className="text-gray-600 dark:text-gray-300">{label}</span>
+//     <span className="text-gray-800 dark:text-gray-100 text-right">{value}</span>
+//   </div>
+// );
 
 const LineItem: React.FC<{
   line: PaymentLine;
