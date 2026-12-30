@@ -193,14 +193,6 @@ const ProductVariantForm: React.FC<ProductVariantFormProps> = ({
         rounded="lg"
       />
 
-      {/* {formData.image_url && (
-        <img
-          src={formData.image_url}
-          alt="Variant Preview"
-          className="w-20 h-20 object-cover rounded mb-2"
-        />
-      )} */}
-
       {!disabled && (
         <FileInput
           id={`variant-image-${formData.id || (variant as any)?._draftId}`}
