@@ -69,7 +69,10 @@ const PlanStagesPreview: React.FC<Props> = ({ planId, currentStageId, onEditStag
 
       {!hasStages ? (
         <p className="text-xs text-amber-600 dark:text-amber-400">
-          Kế hoạch này chưa có giai đoạn nào. Hãy tạo giai đoạn để hệ thống tự động hóa hoạt động.
+          Kế hoạch này chưa có giai đoạn nào.{" "}
+          {onEditStages
+            ? "Hãy tạo giai đoạn để hệ thống tự động hóa hoạt động."
+            : "Vui lòng liên hệ quản trị viên hệ thống."}
         </p>
       ) : (
         <>

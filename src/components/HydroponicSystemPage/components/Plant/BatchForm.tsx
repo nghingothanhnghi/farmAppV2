@@ -8,6 +8,7 @@ import { useHydroDevices } from "../../../../hooks/useHydroDevices"
 import { useGrowthPlansByPlant } from "../../../../hooks/useGrowthPlans";
 import { usePlantBatchContext } from "../../../../contexts/plantBatchContext";
 import CreatePlantModal from "./CreatePlantModal";
+import { useAuth } from "../../../../contexts/authContext";
 import StageRecipeWizardModal from "./StageRecipeWizardModal";
 import GrowthPlanList from "./GrowthPlanList";
 import PlanStagesPreview from "./PlanStagesPreview";
@@ -46,6 +47,8 @@ const BatchForm: React.FC<Props> = ({
     fieldErrors
 }) => {
     const { t } = useTranslation();
+    // Plants, plans, stages and recipes are a shared library: only System Administrators edit it.
+    const { isSuperAdmin: canEditLibrary } = useAuth();
 
     const { plants, loading: plantLoading } = usePlants();
     const [localPlants, setLocalPlants] = useState(plants);
@@ -146,16 +149,18 @@ const BatchForm: React.FC<Props> = ({
                                         </option>
                                     ))}
                                 </FormSelect>
-                                <Button
-                                    variant="secondary"
-                                    icon={<IconPlus size={18} />}
-                                    iconOnly
-                                    rounded="full"
-                                    label="Add plant"
-                                    className="bg-transparent"
-                                    disabled={planLocked}
-                                    onClick={() => setOpenPlantModal(true)}
-                                />
+                                {canEditLibrary && (
+                                    <Button
+                                        variant="secondary"
+                                        icon={<IconPlus size={18} />}
+                                        iconOnly
+                                        rounded="full"
+                                        label="Add plant"
+                                        className="bg-transparent"
+                                        disabled={planLocked}
+                                        onClick={() => setOpenPlantModal(true)}
+                                    />
+                                )}
                             </div>
 
                             {plantLoading && <p>Đang tải cây trồng...</p>}
@@ -194,7 +199,7 @@ const BatchForm: React.FC<Props> = ({
                                     icon={<IconSettings size={18} />}
                                     iconOnly
                                     rounded="full"
-                                    label="Manage growth plans"
+                                    label={canEditLibrary ? "Manage growth plans" : "View growth plans"}
                                     className="bg-transparent"
                                     disabled={!formData.plant_id}
                                     onClick={() => setOpenPlanManager(true)}
@@ -209,8 +214,8 @@ const BatchForm: React.FC<Props> = ({
                                     <IconLock size={14} className="mt-0.5 shrink-0" />
                                     <span>
                                         Vụ trồng đã bắt đầu giai đoạn nên không thể đổi cây trồng hoặc kế
-                                        hoạch. Bạn vẫn có thể chỉnh sửa các giai đoạn bên dưới, hoặc tạo
-                                        vụ trồng mới với kế hoạch khác.
+                                        hoạch.{canEditLibrary && " Bạn vẫn có thể chỉnh sửa các giai đoạn bên dưới,"}
+                                        {canEditLibrary ? " hoặc tạo" : " Bạn có thể tạo"} vụ trồng mới với kế hoạch khác.
                                     </span>
                                 </p>
                             )}
@@ -219,13 +224,17 @@ const BatchForm: React.FC<Props> = ({
                             {noPlansForPlant && (
                                 <p className="text-xs text-amber-600 dark:text-amber-400">
                                     Cây trồng này chưa có kế hoạch trồng.{" "}
-                                    <button
-                                        type="button"
-                                        className="underline font-medium"
-                                        onClick={() => setOpenPlanManager(true)}
-                                    >
-                                        Tạo kế hoạch đầu tiên
-                                    </button>
+                                    {canEditLibrary ? (
+                                        <button
+                                            type="button"
+                                            className="underline font-medium"
+                                            onClick={() => setOpenPlanManager(true)}
+                                        >
+                                            Tạo kế hoạch đầu tiên
+                                        </button>
+                                    ) : (
+                                        "Vui lòng liên hệ quản trị viên hệ thống."
+                                    )}
                                 </p>
                             )}
                             {fieldErrors.plan_id && <p>{fieldErrors.plan_id}</p>}
@@ -236,7 +245,7 @@ const BatchForm: React.FC<Props> = ({
                                     <PlanStagesPreview
                                         planId={formData.plan_id}
                                         currentStageId={isEdit ? formData.current_stage_id : undefined}
-                                        onEditStages={() => setOpenWizard(true)}
+                                        onEditStages={canEditLibrary ? () => setOpenWizard(true) : undefined}
                                     />
                                 </div>
                             ) : null}

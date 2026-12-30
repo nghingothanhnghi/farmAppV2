@@ -11,6 +11,7 @@ import {
 } from "../../../../hooks/useGrowthPlans";
 import { useTranslation } from 'react-i18next';
 import { useAlert } from "../../../../contexts/alertContext";
+import { useAuth } from "../../../../contexts/authContext";
 import DataGrid from "../../../common/dataGrid/dataGrid";
 import ActionButtons from "../../../common/dataGrid/actionButton";
 import LinearProgress from "../../../common/LinearProgress";
@@ -30,6 +31,8 @@ type Props = {
 const GrowthPlanList: React.FC<Props> = ({ plantId }) => {
   const { t } = useTranslation();
   const { setAlert } = useAlert();
+  // Growth plans are shared by every organisation: read-only unless System Administrator.
+  const { isSuperAdmin: canEditLibrary } = useAuth();
   const { plans, loading } = useGrowthPlansByPlant(plantId);
   const { createGrowthPlan } = useCreateGrowthPlan();
   const { updateGrowthPlan } = useUpdateGrowthPlan();
@@ -145,14 +148,14 @@ const GrowthPlanList: React.FC<Props> = ({ plantId }) => {
         filter: false,
         valueFormatter: (p: any) => `${p.value ?? 0} ${t("dataGrid.headerName.batch")}`,
       },
-      {
+      ...(!canEditLibrary ? [] : [{
         headerName: "",
         field: "actions",
         width: 160,
         filter: false,
         sortable: false,
         resizable: false,
-        pinned: "right",
+        pinned: "right" as const,
         cellRenderer: ({ data }: { data: GrowthPlan }) => {
           const inUse = (data.batch_count ?? 0) > 0;
           return (
@@ -199,10 +202,10 @@ const GrowthPlanList: React.FC<Props> = ({ plantId }) => {
             </div>
           );
         },
-      },
+      }]),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [updateGrowthPlan]
+    [updateGrowthPlan, canEditLibrary]
   );
 
   if (!plantId) {
@@ -211,21 +214,23 @@ const GrowthPlanList: React.FC<Props> = ({ plantId }) => {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
-        <Button
-          type="button"
-          label="New Plan"
-          variant="secondary"
-          icon={<IconPlus size={16} className="text-gray-500" />}
-          iconPosition="left"
-          rounded="lg"
-          onClick={() => {
-            setEditing(null);
-            setFormMode("create");
-            setFormOpen(true);
-          }}
-        />
-      </div>
+      {canEditLibrary && (
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            label="New Plan"
+            variant="secondary"
+            icon={<IconPlus size={16} className="text-gray-500" />}
+            iconPosition="left"
+            rounded="lg"
+            onClick={() => {
+              setEditing(null);
+              setFormMode("create");
+              setFormOpen(true);
+            }}
+          />
+        </div>
+      )}
 
       {loading && plans.length === 0 ? (
         <LinearProgress />
