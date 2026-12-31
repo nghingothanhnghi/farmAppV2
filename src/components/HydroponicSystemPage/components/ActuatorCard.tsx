@@ -9,6 +9,7 @@ import { IconClock, IconTrash, IconEdit, IconChevronUp, IconChevronDown, IconPla
 import { useTranslation } from 'react-i18next';
 import { useSchedule } from '../../../hooks/useSchedule';
 import { useHydroSystem } from '../../../hooks/useHydroSystem';
+import { useAlert } from '../../../contexts/alertContext';
 import { getActuatorIcon, getActuatorReason } from '../../../utils/actuator';
 import NextScheduleLabel from './NextScheduleLabel';
 import type { HydroScheduleOut } from '../../../models/interfaces/HydroSchedule';
@@ -71,6 +72,7 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
     });
 
     const { t } = useTranslation();
+    const { setAlert } = useAlert();
     const { actions, deviceStatusList } = useHydroSystem();
     // Organisation-wide lock: nothing may be switched on, and doors may only be halted
     const stopped = deviceStatusList.some(
@@ -387,9 +389,17 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
                             label="Yes, Delete"
                             variant="danger"
                             onClick={async () => {
-                                await actions.deleteActuator(actuator.id);
-                                setConfirmDeleteOpen(false);
-                                await onUpdated?.();
+                                try {
+                                    await actions.deleteActuator(actuator.id);
+                                    await onUpdated?.();
+                                } catch (err: any) {
+                                    setAlert({
+                                        type: "error",
+                                        message: err?.response?.data?.detail ?? "Failed to delete actuator. Please try again.",
+                                    });
+                                } finally {
+                                    setConfirmDeleteOpen(false);
+                                }
                             }}
                             className="min-w-[150px]"
                             rounded="lg"

@@ -130,10 +130,10 @@ const DeviceList: React.FC<Props> = ({ onSelect, showStatus = true }) => {
         message: `Device "${selectedDevice?.name}" deleted successfully.`,
         type: "success",
       });
-    } catch (err) {
+    } catch (err: any) {
       console.error("Delete error:", err);
       setAlert({
-        message: "Failed to delete device. Please try again.",
+        message: err?.response?.data?.detail ?? "Failed to delete device. Please try again.",
         type: "error",
       });
     } finally {
