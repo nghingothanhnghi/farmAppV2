@@ -113,7 +113,7 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
 
     // ✅ NEW — status label: sliding doors read as Up/Down, everything else On/Off
     const statusLabel = isSlidingDoor
-        ? (isActive ? t('badge_status.up') : t('badge_status.down'))
+        ? (stopped ? t('hydro_system.emergency.doorHalted') : isActive ? t('badge_status.up') : t('badge_status.down'))
         : (isActive ? t('badge_status.on') : t('badge_status.off'));
 
     return (

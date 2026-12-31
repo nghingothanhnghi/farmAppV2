@@ -864,6 +864,7 @@
             "historyEmpty": "Chưa có lần dừng khẩn cấp nào.",
             "releasedBy": "{{user}} đã gỡ lúc {{time}}",
             "stillActive": "Đang có hiệu lực",
+            "doorHalted": "Đã dừng",
             "controlsLocked": "Đang dừng khẩn cấp",
             "outcome": {
                 "awaiting_confirmation": "Đã yêu cầu dừng, đang chờ bộ điều khiển xác nhận",

@@ -864,6 +864,7 @@
             "historyEmpty": "No emergency stop has been recorded.",
             "releasedBy": "Released by {{user}} at {{time}}",
             "stillActive": "Still active",
+            "doorHalted": "Stopped",
             "controlsLocked": "Emergency stop is active",
             "outcome": {
                 "awaiting_confirmation": "Stop requested, waiting for the controllers to confirm",
