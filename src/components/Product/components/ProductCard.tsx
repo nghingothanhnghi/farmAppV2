@@ -63,10 +63,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                         <span className="text-gray-400 text-sm">No Image</span>
                     )}
                 </div>
-                <div className="w-full p-4">
-                    <p className="text-gray-800 dark:text-gray-400 text-xs">{formatMoney(product.base_price)}</p>
-                    <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">{product.name}</h3>
-                    <p className="text-gray-600 dark:text-gray-500 text-xs">
+                <div className="w-full p-4 space-y-1">
+                    <div className="space-y-0.5">
+                        <p className="text-gray-800 dark:text-gray-400 text-xs">{formatMoney(product.base_price)}</p>
+                        <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">{product.name}</h3>
+                    </div>
+
+                    <p className="text-gray-600 leading-5 dark:text-gray-500 text-xs line-clamp-2">
                         {product.description ? (
                             <span
                                 dangerouslySetInnerHTML={{
@@ -86,39 +89,39 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             >
                 <div className="bg-white dark:bg-gray-900 space-x-1 rounded-full shadow-md flex items-center p-1">
                     <CartActionButton product={product} size="sm" rounded="full" />
-                        <Button
-        variant="secondary"
-        icon={<IconEye size={18} />}
-        iconOnly
-        label={t("btn.view")}
-        className="bg-transparent"
-        onClick={() => onView?.(product.id)}
-        rounded="full"
-        size="sm"
-    />
+                    <Button
+                        variant="secondary"
+                        icon={<IconEye size={18} />}
+                        iconOnly
+                        label={t("btn.view")}
+                        className="bg-transparent"
+                        onClick={() => onView?.(product.id)}
+                        rounded="full"
+                        size="sm"
+                    />
                     {canEdit && (
                         <>
-                        <Button
-                            variant="secondary"
-                            icon={<IconEdit size={18} />}
-                            iconOnly
-                            label={t("btn.edit")}
-                            className="bg-transparent"
-                            onClick={() => onEdit?.(product.id)}
-                            rounded="full"
-                            size="sm"
-                        />
+                            <Button
+                                variant="secondary"
+                                icon={<IconEdit size={18} />}
+                                iconOnly
+                                label={t("btn.edit")}
+                                className="bg-transparent"
+                                onClick={() => onEdit?.(product.id)}
+                                rounded="full"
+                                size="sm"
+                            />
 
-                        <Button
-                            variant="secondary"
-                            icon={<IconTrash size={18} />}
-                            iconOnly
-                            label="Delete"
-                            className='bg-transparent'
-                            onClick={() => onDelete?.(product.id)}
-                            rounded='full'
-                            size="sm"
-                        />
+                            <Button
+                                variant="secondary"
+                                icon={<IconTrash size={18} />}
+                                iconOnly
+                                label="Delete"
+                                className='bg-transparent'
+                                onClick={() => onDelete?.(product.id)}
+                                rounded='full'
+                                size="sm"
+                            />
                         </>
                     )}
                 </div>
