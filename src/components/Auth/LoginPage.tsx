@@ -9,13 +9,14 @@ import Button from '../common/Button';
 import PageTitle from '../common/PageTitle';
 import { loginSchema } from '../../validation/authValidation';
 import { useAuth } from '../../contexts/authContext';
+import { getLandingPath } from '../../utils/landingPath';
 import { useAlert } from '../../contexts/alertContext';
 import useToggle from '../../hooks/useToggle';
 import OAuthButtons from './OAuthButtons';
 
 const LoginPage: React.FC = () => {
   const { setAlert } = useAlert();
-  const { login, loading, isAuthenticated } = useAuth();
+  const { login, loading, isAuthenticated, hasModule } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -25,9 +26,9 @@ const LoginPage: React.FC = () => {
   // 🚀 Redirect when logged in
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/dashboard/products");
+      navigate(getLandingPath(hasModule));
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, hasModule, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

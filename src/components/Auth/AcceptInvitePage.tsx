@@ -15,6 +15,7 @@ import { getPasswordChecks } from '../../validation/authValidation';
 import { acceptInviteSchema } from '../../validation/tenantValidation';
 import { acceptInvite, lookupInvite } from '../../services/inviteService';
 import { useAlert } from '../../contexts/alertContext';
+import { useAuth } from '../../contexts/authContext';
 import useToggle from '../../hooks/useToggle';
 import { getStatus, toApiFailure } from '../../utils/tenantErrors';
 import type { InviteLookupResult } from '../../models/interfaces/Tenant';
@@ -36,6 +37,7 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const AcceptInvitePage: React.FC = () => {
   const { t } = useTranslation();
   const { setAlert } = useAlert();
+  const { token: sessionToken, logout, setShowLoginModal } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token') ?? '';
@@ -109,6 +111,12 @@ const AcceptInvitePage: React.FC = () => {
         phone_number: form.phone_number.trim() || undefined,
       });
       setAlert({ type: 'success', message: t('tenant.accept.success') });
+      // Someone else may be signed in on this browser: the login page would send the
+      // new person straight into that account, so end that session first.
+      if (sessionToken) {
+        logout();
+        setShowLoginModal(false); // the login page has its own form
+      }
       navigate('/login');
     } catch (err) {
       const status = getStatus(err);
