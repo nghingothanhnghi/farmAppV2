@@ -7,6 +7,7 @@ interface DropdownItem {
     value: string;
     icon?: React.ReactNode;
     disabled?: boolean;
+    type?: 'header' | 'item';
 }
 
 type DropdownDirection =
@@ -23,6 +24,7 @@ interface DropdownButtonProps {
     label: React.ReactNode;
     items: DropdownItem[];
     onSelect: (item: DropdownItem) => void;
+
     disabled?: boolean;
     className?: string;
     variant?: 'primary' | 'secondary' | 'danger';
@@ -80,8 +82,9 @@ const DropdownButton: React.FC<DropdownButtonProps> = ({
         }
     };
 
+
     const handleSelect = (item: DropdownItem) => {
-        if (item.disabled) return;
+        if (item.disabled || item.type === 'header') return;
 
         onSelect(item);
         setIsOpen(false);
@@ -100,18 +103,22 @@ const DropdownButton: React.FC<DropdownButtonProps> = ({
         }
     };
 
+    const selectableItems = items.filter(
+        item => item.type !== 'header'
+    );
+
     const findNextEnabledIndex = (
         startIndex: number,
         direction: 1 | -1
     ) => {
-        if (!items.length) return -1;
+        if (!selectableItems.length) return -1;
 
         let index = startIndex;
 
-        for (let i = 0; i < items.length; i++) {
-            index = (index + direction + items.length) % items.length;
+        for (let i = 0; i < selectableItems.length; i++) {
+            index = (index + direction + selectableItems.length) % selectableItems.length;
 
-            if (!items[index].disabled) {
+            if (!selectableItems[index].disabled) {
                 return index;
             }
         }
@@ -137,8 +144,10 @@ const DropdownButton: React.FC<DropdownButtonProps> = ({
         } else if (e.key === 'Enter' && focusedIndex >= 0) {
             e.preventDefault();
 
-            if (!items[focusedIndex].disabled) {
-                handleSelect(items[focusedIndex]);
+            const item = selectableItems[focusedIndex];
+
+            if (item && !item.disabled) {
+                handleSelect(item);
             }
         } else if (e.key === 'Escape') {
             e.preventDefault();
@@ -284,24 +293,47 @@ const DropdownButton: React.FC<DropdownButtonProps> = ({
                             maxWidth: 'calc(100vw - 2rem)',
                         }}
                     >
-                        {items.map((item, index) => (
-                            <li
-                                key={index}
-                                className={`flex items-center px-4 py-2 text-sm ${item.disabled
-                                    ? 'opacity-50 cursor-not-allowed'
-                                    : 'cursor-pointer dark:hover:bg-gray-900'
-                                    }`}
-                                onClick={() => handleSelect(item)}
-                                onMouseEnter={() => {
-                                    if (!item.disabled) {
-                                        setFocusedIndex(index);
+                        {/* Dropdown Items */}
+                        {items.map((item, index) => {
+                            const isHeader = item.type === 'header';
+
+                            return (
+                                <li
+                                    key={`${item.type ?? 'item'}-${index}`}
+                                    className={
+                                        isHeader
+                                            ? 'px-4 py-2  font-semibold text-xs text-gray-700 dark:text-gray-200'
+                                            : `flex items-center px-4 py-2 text-sm ${item.disabled
+                                                ? 'opacity-50 cursor-not-allowed'
+                                                : 'cursor-pointer dark:hover:bg-gray-900'
+                                            }`
                                     }
-                                }}
-                            >
-                                {item.icon && <span className="flex-shrink-0 pr-3">{item.icon}</span>}
-                                {item.label}
-                            </li>
-                        ))}
+                                    onClick={() => {
+                                        if (!isHeader) handleSelect(item);
+                                    }}
+                                    onMouseEnter={() => {
+                                        if (item.type !== 'header' && !item.disabled) {
+                                            setFocusedIndex(
+                                                selectableItems.findIndex(i => i === item)
+                                            );
+                                        }
+                                    }}
+                                >
+                                    {isHeader ? (
+                                        item.label
+                                    ) : (
+                                        <>
+                                            {item.icon && (
+                                                <span className="flex-shrink-0 pr-3">
+                                                    {item.icon}
+                                                </span>
+                                            )}
+                                            {item.label}
+                                        </>
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>,
                     document.body
                 )}

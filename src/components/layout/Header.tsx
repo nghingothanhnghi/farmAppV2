@@ -63,7 +63,23 @@ const Header: React.FC<HeaderProps> = ({ brandUrl, appName, onClose }) => {
               </>
             }
             items={[
-              { label: <> Drops App</>, value: 'https://dropsapp.netlify.app/login', icon: <IconDeviceGamepad3 size={18} /> },
+              { type: 'header', label: 'Applications', value: 'applications' },
+              {
+                label: 'Drops App',
+                value: 'https://dropsapp.netlify.app/login',
+                icon: <IconDeviceGamepad3 size={18} />,
+              },
+              {
+                label: 'Billiard App',
+                value: 'https://billiard.example.com',
+                icon: <IconDeviceGamepad3 size={18} />,
+              },
+
+              { type: 'header', label: 'Other Services', value: 'services' },
+              {
+                label: 'Settings',
+                value: 'https://example.com/settings',
+              },
             ]}
             onSelect={(item) => console.log('Selected:', item.value)}
           />
