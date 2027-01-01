@@ -10,7 +10,7 @@ interface ListItemTextProps {
 const ListItemText: React.FC<ListItemTextProps> = ({
     title,
     description,
-    className = '',
+    className = 'space-y-0.5',
 }) => {
     return (
         <div className={className}>
@@ -19,7 +19,7 @@ const ListItemText: React.FC<ListItemTextProps> = ({
             </p>
 
             {description != null && (
-                <p className="text-xs leading-5 text-gray-600 dark:text-gray-400">
+                <p className="text-xs leading-4 text-gray-600 dark:text-gray-400">
                     {description}
                 </p>
             )}
