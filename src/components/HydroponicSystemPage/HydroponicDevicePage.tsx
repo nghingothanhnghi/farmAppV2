@@ -7,6 +7,7 @@ import Button from '../../components/common/Button';
 import PageTitle from '../../components/common/PageTitle';
 import * as Yup from 'yup';
 import { useAlert } from '../../contexts/alertContext';
+import { useAuth } from '../../contexts/authContext';
 import { useHydroDevices } from '../../hooks/useHydroDevices';
 import type { HydroDevice } from '../../models/interfaces/HydroSystem';
 import DeviceList from './components/DeviceList';
@@ -21,6 +22,8 @@ const deviceSchema = Yup.object().shape({
 
 const HydroponicDevicePage: React.FC = () => {
     const { setAlert } = useAlert();
+    const { can } = useAuth();
+    const canEdit = can('hydro.equipment.edit');
     const navigate = useNavigate();
 
     const { id } = useParams(); // For edit
@@ -155,7 +158,7 @@ const HydroponicDevicePage: React.FC = () => {
                 <PageTitle
                     title={isEdit ? 'Edit Device' : 'Create Device'}
                     actions={
-                        !isCreate && ( // ✅ Only show the Add button when NOT creating
+                        !isCreate && canEdit && ( // ✅ Only show the Add button when NOT creating
                             <Button
                                 variant="secondary"
                                 icon={<IconPlus size={18} />}
@@ -180,7 +183,7 @@ const HydroponicDevicePage: React.FC = () => {
                             </>
                         }
                         actions={
-                            <Button
+                            canEdit && <Button
                                 variant="secondary"
                                 icon={<IconPlus size={18} />}
                                 iconOnly

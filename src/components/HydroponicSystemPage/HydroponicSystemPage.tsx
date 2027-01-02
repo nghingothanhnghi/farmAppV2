@@ -43,7 +43,8 @@ const HydroponicSystemPage: React.FC = () => {
   } = useHydroSystem();
 
   const { t } = useTranslation();
-  const { isSuperAdmin, hasModule } = useAuth();
+  const { isSuperAdmin, hasModule, can } = useAuth();
+  const canEditEquipment = can('hydro.equipment.edit');
   const canUseCamera = hasModule('camera');
   const navigate = useNavigate();
 
@@ -92,12 +93,14 @@ const HydroponicSystemPage: React.FC = () => {
             You don’t have any devices connected yet.
             Please add a hydroponic device to get started.
           </p>
-          <Button
-            label="➕ Add Device"
-            onClick={() => navigate('/hydro-devices')}
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2"
-            rounded="lg"
-          />
+          {canEditEquipment && (
+            <Button
+              label="➕ Add Device"
+              onClick={() => navigate('/hydro-devices')}
+              className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2"
+              rounded="lg"
+            />
+          )}
         </div>
       </div>
     );
@@ -140,12 +143,14 @@ const HydroponicSystemPage: React.FC = () => {
             You don’t have any devices connected yet.
             Please add a hydroponic device to get started.
           </p>
-          <Button
-            label="➕ Add Device"
-            onClick={() => navigate('/hydro-devices/new-device')}
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2"
-            rounded="lg"
-          />
+          {canEditEquipment && (
+            <Button
+              label="➕ Add Device"
+              onClick={() => navigate('/hydro-devices/new-device')}
+              className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2"
+              rounded="lg"
+            />
+          )}
         </div>
       </div>
     );

@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useSchedule } from '../../../hooks/useSchedule';
 import { useHydroSystem } from '../../../hooks/useHydroSystem';
 import { useAlert } from '../../../contexts/alertContext';
+import { useAuth } from '../../../contexts/authContext';
 import { getActuatorIcon, getActuatorReason } from '../../../utils/actuator';
 import NextScheduleLabel from './NextScheduleLabel';
 import type { HydroScheduleOut } from '../../../models/interfaces/HydroSchedule';
@@ -73,6 +74,9 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
 
     const { t } = useTranslation();
     const { setAlert } = useAlert();
+    const { can } = useAuth();
+    const canEdit = can('hydro.equipment.edit');
+    const canDelete = can('hydro.equipment.delete');
     const { actions, deviceStatusList } = useHydroSystem();
     // Organisation-wide lock: nothing may be switched on, and doors may only be halted
     const stopped = deviceStatusList.some(
@@ -190,7 +194,7 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
                         </ButtonGroup>
 
                     )}
-                    {variant === "linked" && onToggle && (
+                    {variant === "linked" && onToggle && canEdit && (
                         <FormToggle
                             id={`toggle-${actuator.id}`}
                             checked={actuator.is_active}
@@ -216,25 +220,29 @@ const ActuatorCard: React.FC<ActuatorCardProps> = ({
                         )}
                     </div>
 
-                    <Button
-                        variant="secondary"
-                        icon={<IconEdit size={16} />}
-                        iconOnly
-                        className="bg-transparent"
-                        onClick={() => setOpenEdit(true)}
-                        rounded="full"
-                        size="xs"
-                    />
+                    {canEdit && (
+                        <Button
+                            variant="secondary"
+                            icon={<IconEdit size={16} />}
+                            iconOnly
+                            className="bg-transparent"
+                            onClick={() => setOpenEdit(true)}
+                            rounded="full"
+                            size="xs"
+                        />
+                    )}
 
-                    <Button
-                        variant="secondary"
-                        icon={<IconTrash size={16} />}
-                        iconOnly
-                        className="bg-transparent"
-                        onClick={() => setConfirmDeleteOpen(true)}
-                        rounded="full"
-                        size="xs"
-                    />
+                    {canDelete && (
+                        <Button
+                            variant="secondary"
+                            icon={<IconTrash size={16} />}
+                            iconOnly
+                            className="bg-transparent"
+                            onClick={() => setConfirmDeleteOpen(true)}
+                            rounded="full"
+                            size="xs"
+                        />
+                    )}
                 </div>
             </HoverSlideIn>
             <div className='flex items-center justify-between mb-1'>

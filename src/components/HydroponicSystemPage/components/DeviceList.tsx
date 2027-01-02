@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import { IconAlertCircle, IconMoodEmpty } from '@tabler/icons-react';
 import { useHydroDevices } from "../../../hooks/useHydroDevices";
 import { useAlert } from "../../../contexts/alertContext";
+import { useAuth } from "../../../contexts/authContext";
 import { STUCK_TIMEOUT } from "../../../config/constants";
 import type { HydroDevice } from "../../../models/interfaces/HydroSystem";
 import DataGrid from '../../common/dataGrid/dataGrid';
@@ -19,6 +20,9 @@ type Props = {
 
 const DeviceList: React.FC<Props> = ({ onSelect, showStatus = true }) => {
   const { setAlert } = useAlert();
+  const { can } = useAuth();
+  const canEdit = can('hydro.equipment.edit');
+  const canDelete = can('hydro.equipment.delete');
   // -----------------------------
   // ⭐ Use hook instead of service
   // -----------------------------
@@ -160,13 +164,14 @@ const DeviceList: React.FC<Props> = ({ onSelect, showStatus = true }) => {
             isActive={data.is_active}
             onToggle={() => toggleActive(data)}
             size="small"
+            disabled={!canEdit}
             currentLabel="Inactive"
             nextLabel="Active"
           />
         ),
 
       },
-      onSelect && {
+      onSelect && canEdit && {
         headerName: '',
         field: 'actions',
         width: 100,
@@ -179,12 +184,12 @@ const DeviceList: React.FC<Props> = ({ onSelect, showStatus = true }) => {
           <ActionButtons
             row={data}
             onEdit={() => onSelect(data)}
-            onDelete={() => handleRequestDelete(data)}
+            onDelete={canDelete ? () => handleRequestDelete(data) : undefined}
           />
         ),
       },
     ].filter(Boolean); // remove falsey values like 'undefined' if showStatus or onSelect is false
-  }, [showStatus, onSelect]);
+  }, [showStatus, onSelect, canEdit, canDelete]);
 
 
   // --------------------------------

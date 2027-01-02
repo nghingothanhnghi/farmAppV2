@@ -6,6 +6,7 @@ import type { SystemThresholds as Thresholds } from '../../../models/interfaces/
 import Button from '../../common/Button';
 import NumberInput from '../../common/NumberInput';
 import { useAlert } from '../../../contexts/alertContext';
+import { useAuth } from '../../../contexts/authContext';
 import { defaultThresholds } from '../../../constants/defaultThresholds';
 
 interface SettingsPanelProps {
@@ -39,6 +40,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
   const { t } = useTranslation();
 
   const { setAlert } = useAlert();
+  const { can } = useAuth();
+  const canEdit = can('hydro.equipment.edit');
   const [localThresholds, setLocalThresholds] = useState<Thresholds>(defaultThresholds);
   const [hasChanges, setHasChanges] = useState(false);
 
@@ -113,6 +116,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
     shadow dark:shadow-[0_2px_6px_rgba(0,0,0,0.5)] 
     p-4
     ">
+      {/* Read-only for people who may not change thresholds */}
+      <fieldset disabled={!canEdit} className="contents">
       {/* Threshold Settings */}
       <h3 className="text-base font-medium text-gray-700 dark:text-gray-500 mb-6">Alert Thresholds</h3>
       {/* Moisture Minimum */}
@@ -406,7 +411,8 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
         </div>
       </div>
       <hr role="presentation" className="my-10 w-full border-t border-zinc-950/5 dark:border-white/5"></hr>
-      <FormActions
+      </fieldset>
+      {canEdit && <FormActions
         className='lg:static fixed bottom-0 left-0 right-0 p-4 grid grid-cols-1 md:grid-cols-2 lg:flex lg:justify-end gap-4'
       >
         <Button
@@ -428,7 +434,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
           fullWidth={true}
           rounded='lg'
         />
-      </FormActions>
+      </FormActions>}
     </Form>
   );
 };

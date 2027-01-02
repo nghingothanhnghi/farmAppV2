@@ -6,6 +6,7 @@ import Spinner from '../../common/Spinner';
 import { IconPencil, IconTrash, IconPlus, IconMoodEmpty } from '@tabler/icons-react';
 import { useSchedule } from '../../../hooks/useSchedule';
 import { useAlert } from '../../../contexts/alertContext';
+import { useAuth } from '../../../contexts/authContext';
 import { useTranslation } from 'react-i18next';
 import { getDayLabel } from '../../../constants/days';
 import ScheduleForm from './ScheduleForm';
@@ -24,6 +25,8 @@ interface Props {
 const ScheduleManager: React.FC<Props> = ({ isOpen, actuatorId, actuatorName, onClose, onChanged }) => {
     const { actions } = useSchedule();
     const { setAlert } = useAlert();
+    const { can } = useAuth();
+    const canEdit = can('hydro.equipment.edit');
     const { t, i18n } = useTranslation();
 
     const [schedules, setSchedules] = useState<HydroScheduleOut[]>([]);
@@ -138,46 +141,50 @@ const ScheduleManager: React.FC<Props> = ({ isOpen, actuatorId, actuatorName, on
                                                 </div>
                                             </div>
 
-                                            <div className="flex items-center gap-1">
-                                                <Button
-                                                    variant="secondary"
-                                                    icon={<IconPencil size={14} />}
-                                                    iconOnly
-                                                    rounded="full"
-                                                    size="xs"
-                                                    onClick={() => {
-                                                        setFormMode("edit");
-                                                        setEditing(s);
-                                                        setFormOpen(true);
-                                                    }}
-                                                />
-                                                <Button
-                                                    variant="secondary"
-                                                    icon={<IconTrash size={14} />}
-                                                    iconOnly
-                                                    rounded="full"
-                                                    size="xs"
-                                                    onClick={() => handleDelete(s.id)}
-                                                />
-                                            </div>
+                                            {canEdit && (
+                                                <div className="flex items-center gap-1">
+                                                    <Button
+                                                        variant="secondary"
+                                                        icon={<IconPencil size={14} />}
+                                                        iconOnly
+                                                        rounded="full"
+                                                        size="xs"
+                                                        onClick={() => {
+                                                            setFormMode("edit");
+                                                            setEditing(s);
+                                                            setFormOpen(true);
+                                                        }}
+                                                    />
+                                                    <Button
+                                                        variant="secondary"
+                                                        icon={<IconTrash size={14} />}
+                                                        iconOnly
+                                                        rounded="full"
+                                                        size="xs"
+                                                        onClick={() => handleDelete(s.id)}
+                                                    />
+                                                </div>
+                                            )}
                                         </motion.div>
                                     );
                                 })}
                             </AnimatePresence>
                         </div>
-                        <Button
-                            label={t("btn.add_schedule")}
-                            icon={<IconPlus size={14} />}
-                            variant="outline"
-                            iconPosition='left'
-                            rounded="lg"
-                            className="w-full"
-                            onClick={() => {
-                                setFormMode("create");
-                                setEditing(null);
-                                setFormOpen(true);
-                            }}
-                        />
+                        {canEdit && (
+                            <Button
+                                label={t("btn.add_schedule")}
+                                icon={<IconPlus size={14} />}
+                                variant="outline"
+                                iconPosition='left'
+                                rounded="lg"
+                                className="w-full"
+                                onClick={() => {
+                                    setFormMode("create");
+                                    setEditing(null);
+                                    setFormOpen(true);
+                                }}
+                            />
+                        )}
                     </div>
                 }
                 actions={

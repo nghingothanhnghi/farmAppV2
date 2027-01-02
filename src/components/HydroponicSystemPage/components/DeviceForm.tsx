@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router'; // Add this at the top of your file
 import { useTranslation } from 'react-i18next';
 import { useHydroSystem } from '../../../hooks/useHydroSystem';
+import { useAuth } from '../../../contexts/authContext';
 import type { HydroActuator } from '../../../models/interfaces/HydroSystem';
 import Form, { FormGroup, FormLabel, FormInput, FormActions } from '../../../components/common/Form';
 import Button from '../../../components/common/Button';
@@ -36,6 +37,8 @@ const DeviceForm: React.FC<Props> = ({
     fieldErrors,
 }) => {
     const { t } = useTranslation();
+    const { can } = useAuth();
+    const canEdit = can('hydro.equipment.edit');
 
     const navigate = useNavigate();
     const { actions } = useHydroSystem();
@@ -156,7 +159,7 @@ const DeviceForm: React.FC<Props> = ({
                     fullWidth={true}
                     rounded='lg'
                 />
-                <Button
+                {canEdit && <Button
                     type="submit"
                     label={
                         loading
@@ -172,7 +175,7 @@ const DeviceForm: React.FC<Props> = ({
                     className="md:w-auto"
                     fullWidth={true}
                     rounded='lg'
-                />
+                />}
             </FormActions>
         </Form>
     );
