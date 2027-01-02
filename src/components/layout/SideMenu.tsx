@@ -2,7 +2,6 @@
 import { APP_NAME } from '../../config/constants';
 import Header from './Header';
 import Footer from './Footer';
-import TenantSwitcher from './TenantSwitcher';
 import { useVisibleMenu } from '../../hooks/useVisibleMenu';
 import MultiLevelMenu from './MultiLevelMenu';
 
@@ -38,7 +37,6 @@ export default function SideMenu({ open = false, onClose }: SideMenuProps) {
             >
                 <div className='flex h-full min-h-0 flex-col'>
                     <Header appName={APP_NAME} onClose={onClose} />
-                    <TenantSwitcher />
                     <div className="flex flex-1 flex-col overflow-y-auto p-4 space-y-0.5">
                         <MultiLevelMenu
                             items={menuItems}

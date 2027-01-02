@@ -8,6 +8,7 @@ import Modal from '../common/Modal';
 import AlertDropdown from '../global/AlertDropdown';
 import { GeneralTab, AccountTab } from '../Settings';
 import { useHydroSystem } from '../../hooks/useHydroSystem';
+import TenantSwitcher from './TenantSwitcher';
 
 type HeaderProps = {
   appName?: string;
@@ -114,6 +115,7 @@ const Header: React.FC<HeaderProps> = ({ brandUrl, appName, onClose }) => {
           />
         </div>
       </header>
+      <TenantSwitcher/>
       {/* ✅ Modal rendered here */}
       <Modal
         isOpen={isModalOpen}
