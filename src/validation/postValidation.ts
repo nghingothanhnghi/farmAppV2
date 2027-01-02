@@ -1,5 +1,6 @@
 // src/validation/postValidation.ts
 import * as Yup from "yup";
+import { utcDate } from '../utils/formatters';
 
 export const postSchema = Yup.object({
   title: Yup.string()
@@ -55,7 +56,7 @@ export const postSchema = Yup.object({
             "Publish date/time must be in the future",
             (value) => {
               if (!value) return false;
-              return new Date(value).getTime() > Date.now();
+              return utcDate(value).getTime() > Date.now();
             }
           ),
       otherwise: (s) => s.notRequired(),

@@ -17,7 +17,7 @@ export const formatPercent = (ratio?: number | null) =>
   ratio == null ? "—" : `${Math.round(ratio * 100)}%`;
 
 export const formatDate = (v?: string | null) =>
-  v ? new Date(v).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—";
+  v ? utcDate(v).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—";
 
 // ==============================
 // String
@@ -93,7 +93,7 @@ export const formatTimeCountDown = (seconds: number) => {
  * @returns Formatted date string like "Thứ Năm, 15:33"
  */
 export const formatDateVN = (dateString: string | Date): string => {
-  const date = typeof dateString === 'string' ? new Date(dateString) : dateString;
+  const date = utcDate(dateString);
   return date.toLocaleString('vi-VN', {
     weekday: "long", // Thứ
     day: "2-digit",  // Ngày
@@ -112,6 +112,15 @@ export const formatDateVN = (dateString: string | Date): string => {
 export const parseUtc = (iso: string): number => {
     const hasZone = /([zZ]|[+-]\d{2}:?\d{2})$/.test(iso);
     return new Date(hasZone ? iso : `${iso}Z`).getTime();
+};
+
+/**
+ * A Date from a server value. The API sends UTC, often without a zone mark, which
+ * `new Date()` would read as local time. Date-only values are left as they are.
+ */
+export const utcDate = (value: string | Date): Date => {
+    if (value instanceof Date) return value;
+    return /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value) : new Date(parseUtc(value));
 };
 
 /**
@@ -145,7 +154,7 @@ export const formatDateTime = (iso?: string | null): string =>
 // and ISO strings the backend expects ("2026-08-10T09:00:00Z")
 export const isoToDatetimeLocal = (iso?: string | null): string => {
     if (!iso) return "";
-    const d = new Date(iso);
+    const d = utcDate(iso);
     if (isNaN(d.getTime())) return "";
     const pad = (n: number) => String(n).padStart(2, "0");
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;

@@ -7,6 +7,7 @@ import Button from '../../common/Button';
 import DataGrid from '../../common/dataGrid/dataGrid';
 import LinearProgress from '../../common/LinearProgress';
 import type { Invite } from '../../../models/interfaces/Tenant';
+import { utcDate } from '../../../utils/formatters';
 
 const STATUS_VARIANT: Record<string, BadgeVariant> = {
   pending: 'info',
@@ -29,7 +30,7 @@ const InvitationsPanel: React.FC<Props> = ({ invites, loading, error, saving, on
 
   const columnDefs = useMemo(() => {
     const date = ({ value }: { value?: string | null }) =>
-      value ? new Date(value).toLocaleString(i18n.language) : '–';
+      value ? utcDate(value).toLocaleString(i18n.language) : '–';
 
     return [
       { headerName: t('tenant.fields.email'), field: 'email', flex: 1, minWidth: 200, resizable: false, filter: false },

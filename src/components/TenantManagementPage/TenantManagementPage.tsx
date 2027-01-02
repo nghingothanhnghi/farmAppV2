@@ -30,6 +30,7 @@ import useHasAnyRole from '../../hooks/useHasAnyRole';
 import { useTenants } from '../../hooks/useTenants';
 import { useAlert } from '../../contexts/alertContext';
 import type { Tenant } from '../../models/interfaces/Tenant';
+import { utcDate } from '../../utils/formatters';
 
 const PAGE_SIZE = 10;
 
@@ -117,7 +118,7 @@ const TenantManagementPage: React.FC = () => {
         resizable: false,
         filter: false,
         valueFormatter: ({ value }: { value?: string | null }) =>
-          value ? new Date(value).toLocaleDateString(i18n.language) : '–',
+          value ? utcDate(value).toLocaleDateString(i18n.language) : '–',
       },
       {
         headerName: '',

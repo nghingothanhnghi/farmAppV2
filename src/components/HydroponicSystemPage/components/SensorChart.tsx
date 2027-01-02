@@ -13,6 +13,7 @@ import EmptyState from '../../common/EmptyState';
 import noDataAnimation from '../../../assets/lottie/empty_data.json'
 import { chartTypeMap } from '../../../models/types/ChartType';
 import type { SensorChartProps } from '../../../models/interfaces/SensorChart';
+import { utcDate } from '../../../utils/formatters';
 
 
 const SensorChart: React.FC<SensorChartProps> = ({
@@ -43,7 +44,7 @@ const chartData = data
   )
   .map(d => ({
     value: Number(d[type]), // ✅ chắc chắn là number
-    time: new Date(d.created_at).toLocaleTimeString([], {
+    time: utcDate(d.created_at).toLocaleTimeString([], {
       hour: '2-digit',
       minute: '2-digit',
     }),

@@ -22,6 +22,7 @@ import { toApiFailure } from '../../utils/tenantErrors';
 import ContentList from '../common/contentList/ContentList';
 import ContentListItem from '../common/contentList/ContentListItem';
 import ListItemText from '../common/contentList/ListItemText';
+import { utcDate } from '../../utils/formatters';
 
 const MyTenantPage: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -148,7 +149,7 @@ const MyTenantPage: React.FC = () => {
             right={
               <span className="text-sm text-gray-900 dark:text-gray-100">
                 {tenant.created_at
-                  ? new Date(tenant.created_at).toLocaleDateString(i18n.language)
+                  ? utcDate(tenant.created_at).toLocaleDateString(i18n.language)
                   : '–'}
               </span>
             }

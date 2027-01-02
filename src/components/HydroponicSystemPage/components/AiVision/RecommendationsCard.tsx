@@ -6,7 +6,7 @@ import type { IListItem } from "../../../../models/interfaces/IListItem";
 import Badge from "../../../common/Badge";
 import Button from "../../../common/Button";
 import EmptyState from "../../../common/EmptyState";
-import { formatPercent } from "../../../../utils/formatters";
+import { formatPercent, utcDate } from "../../../../utils/formatters";
 import { getRecommendationVariant, severityVariant } from "../../../../utils/aiVision";
 import type {
     AIRecommendation,
@@ -53,7 +53,7 @@ const RecommendationsCard: React.FC<Props> = ({ recommendations, onUpdateStatus 
                                     </p>
 
                                     <p className="text-[10px] text-gray-400 mt-0.5">
-                                        #{r.id} · {new Date(r.created_at).toLocaleString()}
+                                        #{r.id} · {utcDate(r.created_at).toLocaleString()}
                                     </p>
                                 </div>
 

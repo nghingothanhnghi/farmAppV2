@@ -5,6 +5,7 @@
 //  - an unchanged `scheduled_at` that is already in the past (the go-live job lags up to ~60s),
 // and it stops one editor's stale form from overwriting another editor's unrelated edits.
 import type { CmsPost, CmsPostUpdate } from "../models/interfaces/Post";
+import { utcDate } from './formatters';
 
 type FormValues = Partial<CmsPostUpdate>;
 
@@ -17,7 +18,7 @@ const textOrNull = (v?: string | null) => (blank(v) ? null : (v as string));
 
 const instant = (v?: string | null): number | null => {
   if (!v) return null;
-  const t = new Date(v).getTime();
+  const t = utcDate(v).getTime();
   return isNaN(t) ? null : t;
 };
 

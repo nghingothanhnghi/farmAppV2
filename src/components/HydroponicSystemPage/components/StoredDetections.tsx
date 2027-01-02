@@ -3,6 +3,7 @@
 import React from 'react';
 import { IconCircleCheck, IconCircle } from '@tabler/icons-react';
 import type { HardwareDetectionResponse } from '../../../models/interfaces/HardwareDetection';
+import { utcDate } from '../../../utils/formatters';
 
 interface StoredDetectionsProps {
   hardwareDetections: HardwareDetectionResponse[];
@@ -12,7 +13,7 @@ interface StoredDetectionsProps {
 const StoredDetections: React.FC<StoredDetectionsProps> = ({ hardwareDetections, location }) => {
   const filteredDetections = hardwareDetections
     .filter((d) => !location || d.location === location)
-    .sort((a, b) => new Date(b.detected_at).getTime() - new Date(a.detected_at).getTime())
+    .sort((a, b) => utcDate(b.detected_at).getTime() - utcDate(a.detected_at).getTime())
     .slice(0, 5); // show recent 5 only
   if (filteredDetections.length === 0) return null;
   return (

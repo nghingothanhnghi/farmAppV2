@@ -1,5 +1,6 @@
 import React from 'react';
 import type { TicketCountStat } from '../../../models/interfaces/Jackpot';
+import { utcDate } from '../../../utils/formatters';
 
 interface JackpotTicketCountPanelProps {
   ticketCountStats: TicketCountStat[];
@@ -38,7 +39,7 @@ const JackpotTicketCountPanel: React.FC<JackpotTicketCountPanelProps> = ({ ticke
                 Draw #{stat.draw_id}
               </span>
               <span className="text-[10px] text-gray-400 dark:text-gray-500">
-                {new Date(stat.draw_date).toLocaleDateString('vi-VN', {
+                {utcDate(stat.draw_date).toLocaleDateString('vi-VN', {
                   month: 'short',
                   day: 'numeric',
                 })}

@@ -6,6 +6,7 @@ import Button from '../../common/Button';
 import Badge from '../../common/Badge';
 import HardwareAlert from './HardwareAlerts';
 import LocationStatusOverview from './LocationStatusOverview';
+import { utcDate } from '../../../utils/formatters';
 
 interface HardwareDetectionProps {
   location: string;
@@ -244,7 +245,7 @@ const HardwareDetection: React.FC<HardwareDetectionProps> = ({ location }) => {
                       </div>
                       <div>
                         <p><strong>Camera Source:</strong> {detection.camera_source || 'N/A'}</p>
-                        <p><strong>Detected At:</strong> {new Date(detection.detected_at).toLocaleString()}</p>
+                        <p><strong>Detected At:</strong> {utcDate(detection.detected_at).toLocaleString()}</p>
                         <p><strong>Condition:</strong> {detection.condition_status || 'Unknown'}</p>
                       </div>
                     </div>

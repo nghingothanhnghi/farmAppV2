@@ -1,7 +1,7 @@
 // src/components/HydroponicSystemPage/components/AnomaliesCard.tsx
 import React from "react";
 import { IconAlertTriangle } from "@tabler/icons-react";
-import { formatValue } from "../../../../utils/formatters";
+import { formatValue, utcDate } from "../../../../utils/formatters";
 import Badge from "../../../common/Badge";
 import EmptyState from "../../../common/EmptyState";
 import { formatLabel, severityVariant } from "../../../../utils/aiVision";
@@ -139,7 +139,7 @@ const AnomaliesCard: React.FC<Props> = ({ onResolve, anomalies }) => {
                                     {a.plant_id !== undefined &&
                                         ` · Plant #${a.plant_id}`}
                                     {" · "}
-                                    {new Date(a.detected_at).toLocaleString()}
+                                    {utcDate(a.detected_at).toLocaleString()}
                                 </p>
                             </div>
 
